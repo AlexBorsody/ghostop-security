@@ -70,6 +70,17 @@ function renderEvidence(sample, session) {
     box.append(element("h3", "Vulnerability review"), element("p", "This view includes patch and configuration findings. Each proposed fix has an owner in the remediation queue."));
   } else {
     box.append(element("h3", sample.name), element("p", sample.context));
+    const {open, high, done} = totals(sample, session);
+    const medium = open - high;
+    const band = element("div", undefined, "issue-band");
+    band.setAttribute("aria-hidden", "true");
+    for (const [count, className] of [[high, "high-band"], [medium, "medium-band"], [done, "fixed-band"]]) {
+      if (count === 0) continue;
+      const segment = element("span", undefined, className);
+      segment.style.flexGrow = count;
+      band.append(segment);
+    }
+    box.append(band, element("small", high + " high priority · " + medium + " medium · " + done + " resolved", "issue-legend"));
     const last = session.lastScan ? session.lastScan.time.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}) + " · " + session.lastScan.open + " open at scan time" : "No simulation run this session";
     box.append(element("small", "Last simulated scan · " + last));
   }
@@ -187,7 +198,4 @@ byId("export").addEventListener("click", () => {
   session.notice = "Executive report exported for " + sample.name + ".";
   render();
 });
-const baseline = totals(samples.store,sessions.get("store")).score;
-byId("previewScore").textContent = baseline;
-byId("previewDial").style.setProperty("--score", baseline + "%");
 render();

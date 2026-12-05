@@ -15,6 +15,7 @@ GitHub Pages serves the root of `main` as static files. The page uses semantic H
 | `assets/samples.js` | Fictional business profiles, stable finding IDs, owner actions, inventories and observed controls |
 | `assets/console.js` | View selection, scoring, remediation state, scan simulation and text report download |
 | `assets/shield.svg`, `assets/founder-signature.svg`, `assets/logos/` | Site identity and local reference marks |
+| `assets/photos/` | Optimized local WebP stock photography |
 | `CNAME`, `.nojekyll` | Custom domain and plain static publishing |
 | `tests/responsive.html`, `tests/responsive.js` | Dependency-free browser regression suite |
 
@@ -36,7 +37,7 @@ Open `/tests/responsive.html` on the same server and choose **Run checks**. The 
 
 The **Browser checks** workflow also runs this suite in headless Chrome on a standard public GitHub runner when frontend files change. It serves the checkout on loopback and has read-only repository permissions. For the same check locally, install matching Chrome and ChromeDriver and run `python3 tests/check.py`.
 
-When extending the console, add fictional fixtures to `samples.js`, keep finding IDs stable within each profile and update the relevant score assertions. Keep marketing copy, simulated observations and current product capability distinct. Avoid adding credentials, intake fields for sensitive data or network scanning to this public demo. The assessment CTA uses the parent studio’s contact desk.
+When extending the console, add fictional fixtures to `samples.js`, keep finding IDs stable within each profile and update the relevant score assertions. Keep marketing copy, simulated observations and current product capability distinct. Avoid adding credentials, intake fields for sensitive data or network scanning to this public demo. Assessment and contact links open an email draft addressed to `leads@ghostop.ai`. The contact section displays the address for visitors using webmail.
 
 ## Deployment
 
@@ -54,3 +55,7 @@ When extending the console, add fictional fixtures to `samples.js`, keep finding
 Platform descriptions use vendor names for identification. Most SVG marks come from [Simple Icons](https://github.com/simple-icons/simple-icons), including the AWS mark from v10. The Azure mark comes from [Devicon](https://github.com/devicons/devicon) under the [included MIT license](assets/logos/DEVICON-LICENSE.txt). The Authorize.net mark comes from [Payment Icons](https://github.com/activemerchant/payment_icons) under its [included license](assets/logos/PAYMENT-ICONS-LICENSE.txt). Brand marks remain their respective owners’ trademarks.
 
 [Stripe card-testing prevention](https://docs.stripe.com/disputes/prevention/card-testing) · [HHS HIPAA Security Rule](https://www.hhs.gov/hipaa/for-professionals/security/index.html) · [PCI Security Standards Council](https://www.pcisecuritystandards.org/standards/pci-dss/)
+
+## Photography and AI tool marks
+
+The hero and coverage images are locally hosted WebP derivatives under the [Pexels license](https://www.pexels.com/license/). Source photographs: [café register](https://www.pexels.com/photo/woman-working-at-cash-register-13736388/), [card terminal](https://www.pexels.com/photo/close-up-of-a-barista-putting-a-card-to-a-payment-terminal-5242829/), [clinical imaging](https://www.pexels.com/photo/magnetic-resonance-imaging-machine-13176358/) and [network patch panel](https://www.pexels.com/photo/cables-plugged-into-patch-panel-5073493/). The ChatGPT, Claude and Microsoft Copilot reference marks are from [Lobe Icons](https://github.com/lobehub/lobe-icons), with its [MIT license](assets/logos/LOBE-ICONS-LICENSE.txt).

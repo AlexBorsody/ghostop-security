@@ -85,6 +85,20 @@ async function testViewport(width, height) {
   check(metrics()[3]===0,"Workflow leaked between businesses");
   select(byId("tenant"),"store");
   check(metrics()[3]===1,"Lost business workflow");
+  const disclosures = doc.querySelectorAll(".coverage-item details");
+  check(disclosures.length === 3, "Platform disclosures missing.");
+  for (const disclosure of disclosures) {
+    disclosure.querySelector("summary").click();
+    check(disclosure.open && disclosure.querySelector(".logos").getBoundingClientRect().width > 0, "Platforms did not expand.");
+    disclosure.querySelector("summary").click();
+  }
+  const aiMarks = [...doc.querySelectorAll("#ai-applications .ai-logo")];
+  check(aiMarks.map(mark => mark.textContent.trim()).join("|") === "ChatGPT|Claude|Microsoft Copilot", "AI tool marks missing.");
+  for (const mark of aiMarks) check(mark.getBoundingClientRect().width > 0, "Hidden AI mark.");
+  const address = doc.querySelector("#contact .contact-email").textContent.trim();
+  const mailLinks = [...doc.querySelectorAll('a[href^="mailto:"]')];
+  check(mailLinks.length >= 3 && mailLinks.every(link => link.href.split("?")[0] === "mailto:" + address), "Contact email mismatch.");
+  check(doc.querySelectorAll('img[src^="assets/photos/"]').length === 4, "Stock photos missing.");
   for (const img of doc.images) img.loading = "eager";
   await waitUntil(() => [...doc.images].every(img => img.complete && img.naturalWidth > 0),"Brand image failed to load.");
   for (const anchor of doc.querySelectorAll('a[href^="#"]')) check(doc.getElementById(anchor.hash.slice(1)), "Broken navigation " + anchor.hash);
