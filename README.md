@@ -51,6 +51,6 @@ When extending the console, add fictional fixtures to `samples.js`, keep finding
 
 ## Reference material and assets
 
-Platform descriptions use vendor names for identification. Most SVG marks come from [Simple Icons](https://github.com/simple-icons/simple-icons), including the AWS mark from v10. The Azure mark comes from [Devicon](https://github.com/devicons/devicon) under the [included MIT license](assets/logos/DEVICON-LICENSE.txt). Brand marks remain their respective owners’ trademarks. Authorize.net is identified by name.
+Platform descriptions use vendor names for identification. Most SVG marks come from [Simple Icons](https://github.com/simple-icons/simple-icons), including the AWS mark from v10. The Azure mark comes from [Devicon](https://github.com/devicons/devicon) under the [included MIT license](assets/logos/DEVICON-LICENSE.txt). The Authorize.net mark comes from [Payment Icons](https://github.com/activemerchant/payment_icons) under its [included license](assets/logos/PAYMENT-ICONS-LICENSE.txt). Brand marks remain their respective owners’ trademarks.
 
 [Stripe card-testing prevention](https://docs.stripe.com/disputes/prevention/card-testing) · [HHS HIPAA Security Rule](https://www.hhs.gov/hipaa/for-professionals/security/index.html) · [PCI Security Standards Council](https://www.pcisecuritystandards.org/standards/pci-dss/)

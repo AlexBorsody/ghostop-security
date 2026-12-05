@@ -72,6 +72,7 @@ section { padding: clamp(42px,6vw,84px) 0; border-top: 1px solid var(--edge); }
 .logos:not(:empty) { margin-top: 20px; }
 .logo { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 4px 7px; background: #1c2f35; border-radius: 4px; }
 .logo img { object-fit: contain; width: 17px; height: 17px; }
+.logo .gateway-mark { width: 36px; height: 22px; }
 .logo .mono { filter: invert(92%) sepia(6%) saturate(217%); }
 .ms { display: grid; grid-template-columns: repeat(2,7px); gap: 1px; }
 .ms i { height: 7px; background: #f25022; }
