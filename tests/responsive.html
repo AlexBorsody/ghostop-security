@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>GhostOp Security · browser checks</title>
+  <style>
+    body { margin: 24px; font: 16px/1.5 system-ui, sans-serif; }
+    output { display: block; white-space: pre-wrap; margin: 18px 0; }
+    .preview { max-width: 100%; overflow: auto; }
+    iframe { display: block; border: 0; }
+  </style>
+</head>
+<body>
+  <h1>Responsive console checks</h1>
+  <button id="run">Run checks</button>
+  <output id="result" aria-live="polite">Ready.</output>
+  <div class="preview"><iframe title="Homepage under test" src="../" width="390" height="844"></iframe></div>
+  <script type="module" src="./responsive.js"></script>
+</body>
+</html>

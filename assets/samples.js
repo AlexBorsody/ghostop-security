@@ -1,0 +1,95 @@
+// All names, versions, counts and observations in this file are fictional.
+// Finding IDs are stable across renders. Each business has independent workflow state.
+export const views = [
+  ["Overview", "Overview"], ["Patches", "Software & patches"],
+  ["Configuration", "Vulnerabilities"], ["Identity", "Identity & access"],
+  ["Payments", "Payment fraud"], ["Awareness", "Phishing training"],
+  ["Compliance", "Readiness"], ["AI", "AI governance"], ["Remediation", "Remediation"]
+];
+
+function finding(id, title, platform, priority, area, owner, action) {
+  return { id, title, platform, priority, area, owner, action };
+}
+
+export const samples = {
+  store: {
+    name: "Harbor Retail",
+    context: "An online retailer with a WordPress catalog and a Shopify store. A recent spike in declined checkout attempts needs review.",
+    inventory: [
+      ["Catalog plugin", "WordPress", "4.1 → 4.3", "Update due"],
+      ["Order connector", "WooCommerce", "2.8 → 2.8", "Current"],
+      ["Office laptops", "Endpoint fleet", "Build 24 → 24", "Current"]
+    ],
+    identity: [["Store administrators", "5 accounts", "4 enrolled in MFA"], ["Bookkeeping integration", "1 service account", "Owner assigned"]],
+    payments: [["Authorize.net", "46 small authorizations", "18 declined in a 10-minute window"], ["Shopify checkout", "2 alert rules", "No recipient for decline spikes"]],
+    awareness: [["Quarterly exercise", "18 of 24 reported", "3 clicked the sample link"], ["Follow-up training", "20 of 24 complete", "4 reminders due"]],
+    readiness: [["PCI DSS", "Payment-flow diagram", "Owner review due"], ["Cyber insurance", "Restore-test record", "Evidence requested"]],
+    ai: [["Support assistant", "Customer order notes", "Review retention with support lead"], ["Copy assistant", "Public product descriptions", "Approved use"]],
+    findings: [
+      finding("plugin","Plugin update overdue","WordPress","High","Patches","Web lead","Back up the catalog, test the patch on staging and verify checkout before release."),
+      finding("cards","Card-testing indicators in sample transactions","Authorize.net","High","Payments","Finance lead","Review the decline burst with the gateway and verify fraud-alert routing."),
+      finding("alerts","Fraud alerts not configured","Shopify","High","Payments","Store manager","Assign a recipient and test receipt of a sample alert."),
+      finding("mfa","Admin MFA not enforced","Google Workspace","High","Identity","IT lead","Review the administrator list and verify MFA enrollment."),
+      finding("restore","Backup restore not verified","Hosting","Medium","Configuration","Web lead","Document a successful restore of a test copy of the catalog."),
+      finding("training","Training overdue","Staff","Medium","Awareness","Office manager","Schedule the outstanding training and record completion."),
+      finding("evidence","Payment-flow diagram needs review","PCI DSS","Medium","Compliance","Finance lead","Confirm provider responsibilities and date the revised diagram."),
+      finding("retention","AI retention settings undocumented","Support assistant","Medium","AI","Support lead","Record the approved input types and retention settings.")
+    ]
+  },
+  clinic: {
+    name: "Bay Imaging",
+    context: "An outpatient imaging practice relies on vendor access and uninterrupted scheduling. Its director needs evidence that records and imaging workflows can be recovered.",
+    inventory: [
+      ["Scheduling workstations", "Clinical endpoints", "Build 11 → 12", "Update due"],
+      ["Imaging viewer", "PACS", "7.2 → 7.2", "Vendor baseline"],
+      ["Scheduling connector", "RIS / EHR", "3.1 → 3.1", "Current"]
+    ],
+    identity: [["Clinical administrators", "6 accounts", "4 enrolled in MFA"], ["Remote vendor access", "2 accounts", "1 review overdue"]],
+    payments: [["Patient billing", "Hosted payment link", "Provider-managed"], ["Sample day", "21 approved payments", "No small-charge cluster"]],
+    awareness: [["Quarterly exercise", "26 of 32 reported", "2 clicked the sample link"], ["Follow-up training", "28 of 32 complete", "4 reminders due"]],
+    readiness: [["HIPAA", "Vendor access review", "Owner sign-off due"], ["Cyber insurance", "Restore-test record", "Evidence requested"]],
+    ai: [["Dictation pilot", "Synthetic notes only", "Clinical review required"], ["General chat tools", "Patient information", "Use restricted"]],
+    findings: [
+      finding("patch","Unpatched workstation software","Endpoints","High","Patches","Clinical IT","Coordinate a maintenance window and validate the clinical workflow after patching."),
+      finding("remote","Remote access policy needs review","Clinical IT","High","Configuration","Vendor liaison","Review named vendor accounts and expiration dates."),
+      finding("mfa","Privileged MFA gap","Microsoft 365","High","Identity","IT lead","Verify administrator enrollment and retain the access review."),
+      finding("restore","Backup restore evidence missing","Backup service","High","Compliance","Practice manager","Arrange a vendor-supported recovery exercise and retain its results."),
+      finding("training","Security training overdue","Staff","Medium","Awareness","Practice manager","Schedule remaining staff and record completion."),
+      finding("vendor","Vendor risk review pending","PACS / RIS","Medium","Compliance","Vendor liaison","Confirm contacts, access scope and review dates with the vendors."),
+      finding("ai","Approval missing for dictation pilot","AI dictation","Medium","AI","Clinical lead","Document approval and permitted data before any clinical use.")
+    ]
+  },
+  agency: {
+    name: "Coastal Studio",
+    context: "A digital studio maintains multiple client sites. Its owner wants to reduce access risk and make sure sites can be restored after a bad update.",
+    inventory: [
+      ["Forms plugin", "WordPress", "5.0 → 5.2", "Update due"],
+      ["Portfolio theme", "WordPress", "2.0 → supported line", "Replacement due"],
+      ["Content module", "Drupal", "3.6 → 3.6", "Current"]
+    ],
+    identity: [["Site administrators", "8 accounts", "6 enrolled in MFA"], ["Contractor accounts", "3 accounts", "Quarterly review due"]],
+    payments: [["Stripe invoicing", "35 invoice payments", "Hosted provider"], ["Sample day", "1 declined payment", "No small-charge cluster"]],
+    awareness: [["Quarterly exercise", "8 of 11 reported", "1 clicked the sample link"], ["Follow-up training", "9 of 11 complete", "2 reminders due"]],
+    readiness: [["SOC 2 preparation", "Access review evidence", "Owner sign-off due"], ["Cyber insurance", "Client-site restore test", "Not documented"]],
+    ai: [["Code assistant", "Client project context", "Connector permissions under review"], ["Writing assistant", "Public draft copy", "Approved use"]],
+    findings: [
+      finding("plugins","Plugin updates overdue","WordPress","High","Patches","Site lead","Test the forms plugin update and verify sample submissions."),
+      finding("theme","Unsupported theme version","WordPress","High","Patches","Site lead","Move the site to a supported theme and check core pages."),
+      finding("mfa","Admin MFA not enforced","WordPress","High","Identity","Studio owner","Review client administrator access and verify MFA enrollment."),
+      finding("restore","Backup restore not verified","Hosting","Medium","Configuration","Site lead","Restore a sample site into an isolated workspace and document the result."),
+      finding("email","Email authentication incomplete","Google Workspace","Medium","Configuration","IT lead","Review mail authentication configuration with the domain owner."),
+      finding("training","Phishing training overdue","Staff","Medium","Awareness","Operations lead","Complete the exercise and review how staff report suspicious mail."),
+      finding("review","Access review evidence missing","SOC 2 readiness","Medium","Compliance","Studio owner","Collect dated approval for client-project access."),
+      finding("ai","Project connector scope needs review","Code assistant","Medium","AI","Engineering lead","Limit project access to approved repositories and document the owner.")
+    ]
+  }
+};
+
+export const evidence = {
+  Patches: ["Software inventory", "Illustrative version numbers show the installed and target baselines.", ["Asset","Platform","Installed → target","Patch state"], "inventory"],
+  Identity: ["Account coverage", "Sample account groups and access-review evidence.", ["Group","Scope","Observation"], "identity"],
+  Payments: ["Payment activity", "Example payment patterns from a fictional observation period.", ["Channel","Sample activity","Observation"], "payments"],
+  Awareness: ["Training results", "Fictional staff outcomes from a single exercise.", ["Activity","Result","Follow-up"], "awareness"],
+  Compliance: ["Readiness evidence", "Sample evidence requests for an owner to review.", ["Framework","Evidence","Observation"], "readiness"],
+  AI: ["AI tool register", "Example uses, data boundaries and approval decisions.", ["Tool","Data in scope","Decision"], "ai"]
+};

@@ -1,2 +1,54 @@
-# ghostop-security
-GhostOp Security consulting and interactive security assessment prototype for small businesses and MSPs.
+# GhostOp Security
+
+Small-business cybersecurity consulting and an interactive preview of a proprietary assessment and monitoring product for businesses and MSPs. The homepage presents both lines of business. The product uses fictional records.
+
+**Production** [security.ghostop.ai](https://security.ghostop.ai/) · **Parent studio** [ghostop.ai](https://ghostop.ai/)
+
+## Architecture
+
+GitHub Pages serves the root of `main` as static files. The page uses semantic HTML, a responsive stylesheet and native JavaScript modules. Platform marks are local. There is no application server, database, telemetry, build step, paid service or external runtime dependency.
+
+| Path | Responsibility |
+| --- | --- |
+| `index.html` | Sales content, service workflow, readiness descriptions and embedded console |
+| `assets/site.css` | Layout, brand, responsive navigation, mobile finding cards and keyboard focus |
+| `assets/samples.js` | Fictional business profiles, stable finding IDs, owner actions, inventories and observed controls |
+| `assets/console.js` | View selection, scoring, remediation state, scan simulation and text report download |
+| `assets/shield.svg`, `assets/logos/` | Site identity and local reference marks |
+| `CNAME`, `.nojekyll` | Custom domain and plain static publishing |
+| `tests/responsive.html`, `tests/responsive.js` | Dependency-free browser regression suite |
+
+The original homepage and console were imported from [Ghostops-site/security/index.html](https://github.com/AlexBorsody/Ghostops-site/blob/main/security/index.html). [Import commit](https://github.com/AlexBorsody/ghostop-security/commit/81bb51f8884c6645bd29e0c26fed57267b80c2dd) preserves that version for comparison.
+
+### Demo behavior
+
+- Select Harbor Retail, Bay Imaging or Coastal Studio. Every profile has its own inventory, business context, findings and evidence.
+- The exposure score starts at 100. Each unresolved high-priority finding deducts eight points. Each unresolved medium-priority finding deducts four. The minimum is zero. This illustrative score is not a risk measurement or compliance result.
+- Open and in-progress findings count as unresolved. Resolving or reopening a finding updates the metrics, owner queue and next exported report. Evidence tables preserve the fictional baseline observed at assessment time.
+- A scan simulates an inventory and control review in the selected profile. It records a timestamp and open count in that profile even if the user switches businesses while it runs. It makes no outbound requests.
+- Export produces a local UTF-8 executive report with business impact, score, status, next decisions, owners and supporting evidence. Browser memory holds all session state. Reloading resets the demo.
+
+## Local development and browser checks
+
+Run `python3 -m http.server 8000` at the repository root. Open `http://localhost:8000/`. HTTP serves the ES modules with normal browser origin behavior.
+
+Open `/tests/responsive.html` on the same server and choose **Run checks**. The suite drives the actual homepage in 1440, 768, 390 and 320 CSS-pixel viewports. It checks profile data, all nine views, state transitions, scan isolation, downloaded report contents, local logo loading, anchor destinations and page overflow. To check the native download prompt, export from the homepage itself. For a release, repeat the suite on the production domain and open the homepage directly over HTTPS.
+
+When extending the console, add fictional fixtures to `samples.js`, keep finding IDs stable within each profile and update the relevant score assertions. Keep marketing copy, simulated observations and current product capability distinct. Avoid adding credentials, intake fields for sensitive data or network scanning to this public demo. The assessment CTA uses the parent studio’s contact desk.
+
+## Deployment
+
+1. In **AlexBorsody/ghostop-security → Settings → Pages**, choose **Deploy from a branch**, **main**, **/ (root)** and save.
+2. Set **Custom domain** to `security.ghostop.ai`. GitHub creates or updates the root `CNAME` file. Keep the file on `main`.
+3. After GitHub has accepted the custom domain, open GoDaddy DNS for `ghostop.ai`. Check every record with the exact name `security`. If the expected CNAME already exists, leave it in place. If a conflicting entry exists, resolve ownership before editing it. For a new entry, add **CNAME** · **security** · **alexborsody.github.io** with the default TTL. No apex, wildcard, mail, leads or other records are involved.
+4. Verify the public record with `dig +short security.ghostop.ai CNAME`. The expected answer is `alexborsody.github.io.`. Check **Actions → pages build and deployment** for the release commit.
+5. After GitHub issues the certificate, select **Enforce HTTPS** in Pages settings. Open the production URL in a fresh browser session. Verify the expected title, CSS, logos and interactive console. Check that HTTP redirects to HTTPS with `curl -IL http://security.ghostop.ai/`.
+6. Subsequent commits to `main` republish the site. To roll back a content change, revert the relevant commit on `main`, preserve `CNAME` and verify the resulting Pages build.
+
+[GitHub Pages custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) · [GitHub Pages HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)
+
+## Reference material and assets
+
+Platform descriptions use vendor names for identification. Most SVG marks come from [Simple Icons](https://github.com/simple-icons/simple-icons), including the AWS mark from v10. The Azure mark comes from [Devicon](https://github.com/devicons/devicon) under the [included MIT license](assets/logos/DEVICON-LICENSE.txt). Brand marks remain their respective owners’ trademarks. Authorize.net is identified by name.
+
+[Stripe card-testing prevention](https://docs.stripe.com/disputes/prevention/card-testing) · [HHS HIPAA Security Rule](https://www.hhs.gov/hipaa/for-professionals/security/index.html) · [PCI Security Standards Council](https://www.pcisecuritystandards.org/standards/pci-dss/)
