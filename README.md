@@ -10,11 +10,11 @@ GitHub Pages serves the root of `main` as static files. The page uses semantic H
 
 | Path | Responsibility |
 | --- | --- |
-| `index.html` | Sales content, signed founder bio, service workflow, readiness descriptions and embedded console |
+| `index.html` | Sales content, first-person founder story and LinkedIn link, service workflow, readiness descriptions and embedded console |
 | `assets/site.css` | Layout, brand, responsive navigation, mobile finding cards and keyboard focus |
 | `assets/samples.js` | Fictional business profiles, stable finding IDs, owner actions, inventories and observed controls |
 | `assets/console.js` | View selection, scoring, remediation state, scan simulation and text report download |
-| `assets/shield.svg`, `assets/founder-signature.svg`, `assets/logos/` | Site identity and local reference marks |
+| `assets/shield.svg`, `assets/logos/` | Site identity and local reference marks |
 | `assets/photos/` | Optimized local WebP stock photography |
 | `CNAME`, `.nojekyll` | Custom domain and plain static publishing |
 | `tests/responsive.html`, `tests/responsive.js` | Dependency-free browser regression suite |

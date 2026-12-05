@@ -166,7 +166,6 @@ details p { margin-top: 10px; }
 .founder-layout h2 { max-width: 16ch; }
 .founder-note { max-width: 65ch; }
 .founder-note p + p { margin-top: 14px; }
-.founder-signature { display: block; max-width: 100%; height: auto; margin-top: 20px; }
 @media (max-width: 720px) {
   .founder-layout { grid-template-columns: 1fr; }
   nav { flex-wrap: wrap; padding: 13px 0; }
