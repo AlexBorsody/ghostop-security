@@ -121,14 +121,35 @@ function matchesView(issue) {
   if (current === "Configuration") return ["Patches","Configuration"].includes(issue.area);
   return current === issue.area;
 }
+function renderControls(sample,session) {
+  const host=byId("controlOverview"); host.replaceChildren(); host.hidden=current!=="Overview";
+  if(host.hidden)return;
+  host.append(element("h3","Security areas"));
+  const grid=element("div",undefined,"control-grid");
+  for(const [id,label] of views.filter(([id])=>!["Overview","Remediation"].includes(id))){
+    const issues=sample.findings.filter(x=>x.area===id);
+    const open=issues.filter(x=>workflow(x,session)!=="Resolved");
+    const high=open.filter(x=>x.priority==="High").length;
+    const button=element("button",undefined,"control-tile");
+    const title=element("span",undefined,"control-name");iconLabel(title,id,label);
+    const state=element("span",open.length?open.length+" open":issues.length?"Resolved":"No sample findings", "control-state "+(high?"high":open.length?"medium":issues.length?"ok":""));
+    button.append(title,state);button.addEventListener("click",()=>setView(id));grid.append(button);
+  }
+  host.append(grid);
+}
 function renderFindings(sample, session) {
   const body = byId("findings");
   const restoreFocus = body.contains(document.activeElement) ? document.activeElement.id : null;
   body.replaceChildren();
-  const filtered = sample.findings.filter(matchesView).sort((a,b) => Number(b.priority === "High") - Number(a.priority === "High"));
+  const query=byId("findingSearch").value.trim().toLowerCase(), priorityFilter=byId("priorityFilter").value, stateFilter=byId("stateFilter").value;
+  const filtered = sample.findings.filter(matchesView).filter(issue=>(!query || (issue.title+" "+issue.platform+" "+issue.owner).toLowerCase().includes(query)) && (!priorityFilter || issue.priority===priorityFilter) && (!stateFilter || workflow(issue,session)===stateFilter)).sort((a,b) => Number(b.priority === "High") - Number(a.priority === "High"));
+  byId("filterCount").textContent=filtered.length+" findings";
   for (const issue of filtered) {
     const row = body.insertRow();
-    row.insertCell().textContent = issue.title;
+    const titleCell=row.insertCell();
+    const summary=element("details",undefined,"finding-detail");
+    summary.append(element("summary",issue.title),element("p","Owner: "+issue.owner),element("p",issue.action));
+    titleCell.append(summary);
     row.insertCell().textContent = issue.platform;
     const priority = row.insertCell();
     const severity = element("span", undefined, "severity " + issue.priority.toLowerCase());
@@ -149,7 +170,7 @@ function renderFindings(sample, session) {
   if (!filtered.length) {
     const cell = body.insertRow().insertCell();
     cell.colSpan = 4;
-    cell.textContent = "No sample findings for this business in this view.";
+    cell.textContent = "No findings match this view and filters.";
   }
   if (restoreFocus) byId(restoreFocus)?.focus({preventScroll: true});
 }
@@ -159,6 +180,7 @@ mobileLabel.append(mobileView);
 tabBar.append(mobileLabel);
 function setView(id) {
   current = id;
+  byId("findingSearch").value=""; byId("priorityFilter").value=""; byId("stateFilter").value="";
   sessions.get(tenant.value).notice = "";
   render();
 }
@@ -184,12 +206,14 @@ function render() {
   }
   renderMetrics(sample,session);
   renderEvidence(sample,session);
+  renderControls(sample,session);
   renderFindings(sample,session);
   scanButton.disabled = session.scanning;
   iconLabel(scanButton,"scan",session.scanning ? "Simulating…" : "Run demo scan");
   byId("status").textContent = session.scanning ? "Checking the fictional inventory and sample controls…" : session.notice;
 }
 tenant.addEventListener("change",render);
+for(const id of ["findingSearch","priorityFilter","stateFilter"]) byId(id).addEventListener(id==="findingSearch"?"input":"change",()=>renderFindings(samples[tenant.value],sessions.get(tenant.value)));
 scanButton.addEventListener("click", () => {
   // Capture the business before the timer starts. Switching profiles never mixes results.
   const key = tenant.value, session = sessions.get(key), sample = samples[key];

@@ -8,8 +8,8 @@
     <meta name="theme-color" content="#182638">
     <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
     <link rel="canonical" href="https://security.ghostop.ai/">
-    <link rel="stylesheet" href="assets/site.css?v=20261205-console2">
-    <script type="module" src="assets/console.js?v=20261205-console2"></script>
+    <link rel="stylesheet" href="assets/site.css?v=20261205-competitive">
+    <script type="module" src="assets/console.js?v=20261205-competitive"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,7 @@
         <div class="navlinks">
           <a href="#platforms">Platforms</a>
           <a href="#demo">Security console</a>
-          <a href="#services">Services</a>
+          <a href="#services">Services</a><a href="#engagements">Pricing</a>
           <a href="#founder">Founder</a>
           <a href="mailto:leads@ghostop.ai?subject=GhostOp%20Security%20assessment">Contact</a>
         </div>
@@ -33,8 +33,8 @@
       <div class="hero">
         <div class="wrap hero-layout">
           <div class="hero-copy">
-            <h1>Cybersecurity for small business.</h1>
-            <p class="lead">We help secure your checkout, staff accounts and customer records. You get a list of fixes, in order, and an engineer to help make them.</p>
+            <h1>Protect the systems your business depends on.</h1>
+            <p class="lead">Find security gaps before they interrupt your business. We assess your websites, payment systems, employee accounts and cloud software, then help you fix the issues that matter most.</p>
             <div class="actions">
               <a class="btn primary" href="mailto:leads@ghostop.ai?subject=GhostOp%20Security%20assessment">Email for an assessment</a>
               <a class="btn secondary" href="#demo">Explore the console</a>
@@ -138,8 +138,8 @@
       </section>
       <section id="demo">
         <div class="wrap">
-          <h2>Security assessment console</h2>
-          <p>Pick a sample business, resolve a finding and export the report.</p>
+          <div class="kicker">Product preview</div><h2>One workspace for your security assessment.</h2>
+          <p>See the issues across your software, people and business systems. Review evidence, assign remediation priorities and export a report — using an interactive sample environment.</p>
           <noscript>Enable JavaScript to explore the simulated security console.</noscript>
           <div class="dash">
             <div class="dashhead">
@@ -164,13 +164,13 @@
                   </div>
                 </div>
                 <div class="metrics" id="metrics"></div>
-                <div id="detail"></div>
+                <div id="detail"></div><div id="controlOverview" class="control-overview"></div>
                 <p class="status" id="status" role="status"></p>
                 <div class="toolbar">
                   <h3 id="tableTitle">Prioritized findings</h3>
                   <button class="btn" id="export">Export sample report</button>
                 </div>
-                <div class="tablewrap">
+                <div class="finding-filters"><label><span>Search findings</span><input id="findingSearch" type="search" placeholder="Search finding or platform"></label><label><span>Priority</span><select id="priorityFilter"><option value="">All priorities</option><option>High</option><option>Medium</option></select></label><label><span>Status</span><select id="stateFilter"><option value="">All statuses</option><option>Open</option><option>In progress</option><option>Resolved</option></select></label><span id="filterCount" class="fine" aria-live="polite"></span></div><div class="tablewrap">
                   <table id="findingTable" aria-labelledby="tableTitle">
                     <thead>
                       <tr>
@@ -212,7 +212,7 @@
           </div>
         </div>
       </section>
-      <section id="services" class="paper">
+      <section id="solutions" class="paper"><div class="wrap"><div class="kicker">What we do</div><h2>Security across technology, people and operations.</h2><div class="solution-grid"><article><span class="solution-mark">01</span><h3>Assess &amp; test</h3><p>Website and software patch reviews, cloud configuration assessments, authorized vulnerability testing and payment security reviews.</p><a href="#demo">Explore assessment demo →</a></article><article><span class="solution-mark">02</span><h3>Harden &amp; educate</h3><p>Prioritized remediation, access control improvements, employee phishing exercises and security awareness training.</p><a href="#services">See our process →</a></article><article><span class="solution-mark">03</span><h3>Monitor &amp; prepare</h3><p>Recurring reviews, remediation tracking, recovery readiness and evidence preparation for insurance or compliance.</p><a href="#readiness">Explore readiness services →</a></article></div><p class="solution-note">Work with your existing IT provider or engage us directly. Coverage, response hours and testing scope are agreed before work begins.</p></div></section><section id="services" class="paper">
         <div class="wrap services-layout">
           <div>
             <h2>How an assessment works</h2>

@@ -63,3 +63,7 @@ The hero and coverage images are locally hosted WebP derivatives under the [Pexe
 ### Visual update
 
 The interface uses a navy, slate and cool-white palette, inline decorative SVG icons, a light assessment workspace, and distinct severity colors. Founder photographs remain in place without a visible caption. Demo data, scoring and workflow behavior are unchanged.
+
+### Competitive design references (December 5, 2026)
+
+Guardz (security-control overview and per-client triage), Aikido (searchable issue queue and remediation details), Coro (modular product framing), Defendify (assessment, education and monitoring service groups), Huntress (business outcomes and human support). Original implementation; no competitor artwork, claims or customer logos reused. See https://guardz.com/ , https://www.aikido.dev/ , https://www.coro.net/ , https://www.defendify.com/layered-security/ and https://www.huntress.com/ . All counts are computed from existing fictional fixtures; filters and control tiles are local only.
