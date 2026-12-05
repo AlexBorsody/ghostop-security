@@ -1,0 +1,20 @@
+name: Browser checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - assets/**
+      - tests/**
+      - .github/workflows/browser-checks.yml
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exercise desktop and mobile console flows in Chrome
+        run: python3 tests/check.py

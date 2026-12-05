@@ -34,6 +34,8 @@ Run `python3 -m http.server 8000` at the repository root. Open `http://localhost
 
 Open `/tests/responsive.html` on the same server and choose **Run checks**. The suite drives the actual homepage in 1440, 768, 390 and 320 CSS-pixel viewports. It checks profile data, all nine views, state transitions, scan isolation, downloaded report contents, local logo loading, anchor destinations and page overflow. To check the native download prompt, export from the homepage itself. For a release, repeat the suite on the production domain and open the homepage directly over HTTPS.
 
+The **Browser checks** workflow also runs this suite in headless Chrome on a standard public GitHub runner when frontend files change. It serves the checkout on loopback and has read-only repository permissions. For the same check locally, install matching Chrome and ChromeDriver and run `python3 tests/check.py`.
+
 When extending the console, add fictional fixtures to `samples.js`, keep finding IDs stable within each profile and update the relevant score assertions. Keep marketing copy, simulated observations and current product capability distinct. Avoid adding credentials, intake fields for sensitive data or network scanning to this public demo. The assessment CTA uses the parent studio’s contact desk.
 
 ## Deployment
