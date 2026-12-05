@@ -99,7 +99,7 @@ async function testViewport(width, height) {
   const mailLinks = [...doc.querySelectorAll('a[href^="mailto:"]')];
   check(mailLinks.length >= 3 && mailLinks.every(link => link.href.split("?")[0] === "mailto:" + address), "Contact email mismatch.");
   check(doc.querySelectorAll('.hero img[src^="assets/photos/"], .case-photo').length === 4, "Stock photos missing.");
-  const speakingPhotos = [...doc.querySelectorAll("#founder figure a img")];
+  const speakingPhotos = [...doc.querySelectorAll("#about figure a img")];
   check(speakingPhotos.length === 2 && speakingPhotos.every(img => img.closest("a").href === img.src), "Founder photos or full-size links missing.");
   for (const img of doc.images) img.loading = "eager";
   await waitUntil(() => [...doc.images].every(img => img.complete && img.naturalWidth > 0),"Page image failed to load.");

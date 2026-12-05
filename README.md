@@ -67,3 +67,7 @@ The interface uses a navy, slate and cool-white palette, inline decorative SVG i
 ### Competitive design references (December 5, 2026)
 
 Guardz (security-control overview and per-client triage), Aikido (searchable issue queue and remediation details), Coro (modular product framing), Defendify (assessment, education and monitoring service groups), Huntress (business outcomes and human support). Original implementation; no competitor artwork, claims or customer logos reused. See https://guardz.com/ , https://www.aikido.dev/ , https://www.coro.net/ , https://www.defendify.com/layered-security/ and https://www.huntress.com/ . All counts are computed from existing fictional fixtures; filters and control tiles are local only.
+
+### AI security and use cases
+
+The AI section uses risk and outcome framing inspired by Zenity (https://zenity.io/platform) and Guardz (https://guardz.com/). The case studies are expressly fictional, with proposed approaches and target outcomes rather than fabricated client results. Retail, healthcare and web-security case buttons select the corresponding existing demo profile. No new live security integrations were added.
