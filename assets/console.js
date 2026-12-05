@@ -10,6 +10,34 @@ const sessions = new Map(Object.keys(samples).map(key => [key, {
 }]));
 let current = "Overview";
 
+/* Local outline icons: adjacent text remains the accessible label. */
+const iconPaths = {
+ Overview: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ Patches: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M9 10l2 2 4-4"/>',
+ Configuration: '<path d="M12 3 3 7v5c0 5 9 9 9 9s9-4 9-9V7l-9-4Z"/><path d="M12 8v5m0 3h.01"/>',
+ Identity: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-12 2 2 3-3"/>',
+ Payments: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+ Awareness: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ Compliance: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 11l2 2 4-4m-6 8h6"/>',
+ AI: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4m4-4v4m-4 10v4m4-4v4M3 10h4m-4 4h4m10-4h4m-4 4h4"/>',
+ Remediation: '<path d="M14 6a5 5 0 0 0-6 6l-5 5 4 4 5-5a5 5 0 0 0 6-6l-3 3-4-4 3-3Z"/>',
+ scan: '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M5 12h14"/>',
+ export: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+ score: '<path d="M4 19a9 9 0 1 1 16 0M12 12l4-4"/><circle cx="12" cy="12" r="1"/>',
+ open: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8m-8 6h8"/>',
+ alert: '<path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v4m0 3h.01"/>',
+ done: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ medium: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>'
+};
+function icon(name) {
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ for(const [key,value] of Object.entries({viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":"1.7","stroke-linecap":"round","stroke-linejoin":"round",class:"ui-icon","aria-hidden":"true",focusable:"false"})) svg.setAttribute(key,value);
+ svg.innerHTML=iconPaths[name] || iconPaths.Overview;
+ return svg;
+}
+function iconLabel(node,name,label) { node.replaceChildren(icon(name),document.createTextNode(label)); }
+
+
 function element(tag, text, className) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -27,7 +55,9 @@ function totals(sample, session) {
 }
 function metric(label, number, className) {
   const box = element("div", undefined, "metric");
-  box.append(element("span", label), element("strong", String(number), className));
+  const heading = element("span", undefined, "metric-label");
+  iconLabel(heading, {"Posture score":"score","Open findings":"open","High priority":"alert","Resolved":"done"}[label], label);
+  box.append(heading, element("strong", String(number), className));
   return box;
 }
 function renderMetrics(sample, session) {
@@ -101,8 +131,9 @@ function renderFindings(sample, session) {
     row.insertCell().textContent = issue.title;
     row.insertCell().textContent = issue.platform;
     const priority = row.insertCell();
-    priority.textContent = issue.priority;
-    priority.className = issue.priority.toLowerCase();
+    const severity = element("span", undefined, "severity " + issue.priority.toLowerCase());
+    iconLabel(severity,issue.priority === "High" ? "alert" : "medium",issue.priority);
+    priority.append(severity);
     const select = element("select");
     select.id = "workflow-" + issue.id;
     select.setAttribute("aria-label", "Workflow for " + issue.title);
@@ -132,7 +163,8 @@ function setView(id) {
   render();
 }
 for (const [id, label] of views) {
-  const button = element("button", label);
+  const button = element("button");
+  iconLabel(button,id,label);
   button.dataset.view = id;
   button.addEventListener("click", () => setView(id));
   tabBar.append(button);
@@ -142,7 +174,7 @@ mobileView.addEventListener("change", () => setView(mobileView.value));
 function render() {
   const sample = samples[tenant.value], session = sessions.get(tenant.value);
   const title = views.find(([id]) => id === current)[1];
-  byId("viewTitle").textContent = title;
+  iconLabel(byId("viewTitle"),current,title);
   byId("tableTitle").textContent = current === "Overview" ? "Prioritized findings" : "Related findings";
   mobileView.value = current;
   for (const button of tabBar.querySelectorAll("button")) {
@@ -154,7 +186,7 @@ function render() {
   renderEvidence(sample,session);
   renderFindings(sample,session);
   scanButton.disabled = session.scanning;
-  scanButton.textContent = session.scanning ? "Simulating…" : "Run demo scan";
+  iconLabel(scanButton,"scan",session.scanning ? "Simulating…" : "Run demo scan");
   byId("status").textContent = session.scanning ? "Checking the fictional inventory and sample controls…" : session.notice;
 }
 tenant.addEventListener("change",render);
@@ -198,4 +230,6 @@ byId("export").addEventListener("click", () => {
   session.notice = "Executive report exported for " + sample.name + ".";
   render();
 });
+iconLabel(byId("export"),"export","Export sample report");
+iconLabel(document.querySelector(".dashhead strong"),"Configuration","Assessment workspace");
 render();

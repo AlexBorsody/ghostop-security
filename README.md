@@ -59,3 +59,7 @@ Platform descriptions use vendor names for identification. Most SVG marks come f
 ## Photography and AI tool marks
 
 The hero and coverage images are locally hosted WebP derivatives under the [Pexels license](https://www.pexels.com/license/). Source photographs: [café register](https://www.pexels.com/photo/woman-working-at-cash-register-13736388/), [card terminal](https://www.pexels.com/photo/close-up-of-a-barista-putting-a-card-to-a-payment-terminal-5242829/), [clinical imaging](https://www.pexels.com/photo/magnetic-resonance-imaging-machine-13176358/) and [network patch panel](https://www.pexels.com/photo/cables-plugged-into-patch-panel-5073493/). The ChatGPT, Claude and Microsoft Copilot reference marks are from [Lobe Icons](https://github.com/lobehub/lobe-icons), with its [MIT license](assets/logos/LOBE-ICONS-LICENSE.txt).
+
+### Visual update
+
+The interface uses a navy, slate and cool-white palette, inline decorative SVG icons, a light assessment workspace, and distinct severity colors. Founder photographs remain in place without a visible caption. Demo data, scoring and workflow behavior are unchanged.
