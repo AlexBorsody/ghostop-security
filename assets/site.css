@@ -164,6 +164,9 @@ details p { margin-top: 10px; }
 }
 .founder-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 7vw, 96px); }
 .founder-layout h2 { max-width: 16ch; }
+.speaking-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 22px 0 0; }
+.speaking-photos img { display: block; width: 100%; height: auto; }
+.speaking-photos figcaption { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
 .founder-note { max-width: 65ch; }
 .founder-note p + p { margin-top: 14px; }
 @media (max-width: 720px) {

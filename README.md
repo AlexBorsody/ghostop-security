@@ -15,7 +15,7 @@ GitHub Pages serves the root of `main` as static files. The page uses semantic H
 | `assets/samples.js` | Fictional business profiles, stable finding IDs, owner actions, inventories and observed controls |
 | `assets/console.js` | View selection, scoring, remediation state, scan simulation and text report download |
 | `assets/shield.svg`, `assets/logos/` | Site identity and local reference marks |
-| `assets/photos/` | Optimized local WebP stock photography |
+| `assets/photos/` | Local WebP business photography and two founder-supplied conference photos |
 | `CNAME`, `.nojekyll` | Custom domain and plain static publishing |
 | `tests/responsive.html`, `tests/responsive.js` | Dependency-free browser regression suite |
 
