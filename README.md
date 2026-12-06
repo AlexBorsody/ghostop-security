@@ -10,7 +10,7 @@ GitHub Pages serves the root of `main` as static files. The page uses semantic H
 
 | Path | Responsibility |
 | --- | --- |
-| `index.html` | Sales content, first-person founder story and LinkedIn link, service workflow, readiness descriptions and embedded console |
+| `index.html` | Sales content, About section, speaking photos and LinkedIn link, service workflow, readiness descriptions and embedded console |
 | `assets/site.css` | Layout, brand, responsive navigation, mobile finding cards and keyboard focus |
 | `assets/samples.js` | Fictional business profiles, stable finding IDs, owner actions, inventories and observed controls |
 | `assets/console.js` | View selection, scoring, remediation state, scan simulation and text report download |
@@ -25,7 +25,7 @@ The original homepage and console were imported from [Ghostops-site/security/ind
 
 - Select Harbor Retail, Bay Imaging or Coastal Studio. Every profile has its own inventory, business context, findings and evidence.
 - The exposure score starts at 100. Each unresolved high-priority finding deducts eight points. Each unresolved medium-priority finding deducts four. The minimum is zero. This illustrative score is not a risk measurement or compliance result.
-- Open and in-progress findings count as unresolved. Resolving or reopening a finding updates the metrics, owner queue and next exported report. Evidence tables preserve the fictional baseline observed at assessment time.
+- Marking a finding fixed or reopening it updates the posture score, map, priority list and next exported report. Evidence tables preserve the fictional baseline observed at assessment time.
 - A scan simulates an inventory and control review in the selected profile. It records a timestamp and open count in that profile even if the user switches businesses while it runs. It makes no outbound requests.
 - Export produces a local UTF-8 executive report with business impact, score, status, next decisions, owners and supporting evidence. Browser memory holds all session state. Reloading resets the demo.
 
@@ -33,7 +33,7 @@ The original homepage and console were imported from [Ghostops-site/security/ind
 
 Run `python3 -m http.server 8000` at the repository root. Open `http://localhost:8000/`. HTTP serves the ES modules with normal browser origin behavior.
 
-Open `/tests/responsive.html` on the same server and choose **Run checks**. The suite drives the actual homepage in 1440, 768, 390 and 320 CSS-pixel viewports. It checks profile data, all nine views, state transitions, scan isolation, downloaded report contents, local logo loading, anchor destinations and page overflow. To check the native download prompt, export from the homepage itself. For a release, repeat the suite on the production domain and open the homepage directly over HTTPS.
+Open `/tests/responsive.html` on the same server and choose **Run checks**. The suite drives the actual homepage in 1440, 768, 390 and 320 CSS-pixel viewports. It checks profile data, the overview and all seven areas on the business map, state transitions, scan isolation, downloaded report contents, local logo loading, anchor destinations and page overflow. To check the native download prompt, export from the homepage itself. For a release, repeat the suite on the production domain and open the homepage directly over HTTPS.
 
 The **Browser checks** workflow also runs this suite in headless Chrome on a standard public GitHub runner when frontend files change. It serves the checkout on loopback and has read-only repository permissions. For the same check locally, install matching Chrome and ChromeDriver and run `python3 tests/check.py`.
 
