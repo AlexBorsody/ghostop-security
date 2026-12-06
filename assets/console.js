@@ -62,12 +62,12 @@ function metric(label, number, className) {
 }
 function renderMetrics(sample, session) {
   const {score, open, high, done} = totals(sample, session);
+  // Posture renders as a CSS conic gauge driven by --score; the tone class sets its color.
   const posture = metric("Posture score", score);
-  const bar = element("div", undefined, "bar");
-  const fill = element("i");
-  fill.style.width = score + "%";
-  bar.append(fill);
-  posture.append(bar);
+  const tone = score >= 80 ? "good" : score >= 60 ? "fair" : "poor";
+  posture.classList.add("posture", tone);
+  posture.style.setProperty("--score", score);
+  posture.append(element("small", {good:"Low risk",fair:"Moderate risk",poor:"Elevated risk"}[tone], "posture-band"));
   byId("metrics").replaceChildren(posture, metric("Open findings", open), metric("High priority", high, "high"), metric("Resolved", done, "ok"));
 }
 function evidenceTable(headers, rows) {
@@ -100,6 +100,17 @@ function renderEvidence(sample, session) {
     box.append(element("h3", "Vulnerability review"), element("p", "This view includes patch and configuration findings. Each proposed fix has an owner in the remediation queue."));
   } else {
     box.append(element("h3", sample.name), element("p", sample.context));
+    // "Fix first": the three highest-priority open findings, so the overview leads with actions.
+    const next = sample.findings.filter(issue => workflow(issue,session) !== "Resolved").sort((a,b) => Number(b.priority === "High") - Number(a.priority === "High")).slice(0,3);
+    if (next.length) {
+      const list = element("ol", undefined, "fix-first");
+      for (const issue of next) {
+        const item = element("li", undefined, issue.priority.toLowerCase());
+        item.append(element("strong", issue.title), element("span", issue.platform + " · " + issue.owner, "fix-meta"));
+        list.append(item);
+      }
+      box.append(element("h4", "Fix first"), list);
+    }
     const {open, high, done} = totals(sample, session);
     const medium = open - high;
     const band = element("div", undefined, "issue-band");
@@ -130,7 +141,8 @@ function renderControls(sample,session) {
     const issues=sample.findings.filter(x=>x.area===id);
     const open=issues.filter(x=>workflow(x,session)!=="Resolved");
     const high=open.filter(x=>x.priority==="High").length;
-    const button=element("button",undefined,"control-tile");
+    // Heat class tints each tile by its worst open finding.
+    const button=element("button",undefined,"control-tile heat-"+(high?"high":open.length?"medium":issues.length?"ok":"none"));
     const title=element("span",undefined,"control-name");iconLabel(title,id,label);
     const state=element("span",open.length?open.length+" open":issues.length?"Resolved":"No sample findings", "control-state "+(high?"high":open.length?"medium":issues.length?"ok":""));
     button.append(title,state);button.addEventListener("click",()=>setView(id));grid.append(button);
