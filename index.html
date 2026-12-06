@@ -8,19 +8,20 @@
     <meta name="theme-color" content="#182638">
     <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
     <link rel="canonical" href="https://security.ghostop.ai/">
-    <link rel="stylesheet" href="assets/site.css?v=20261205-modules">
+    <link rel="stylesheet" href="assets/site.css?v=20261205-menu">
     <script type="module" src="assets/console.js?v=20261205-competitive"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <nav class="wrap">
+      <nav class="wrap" aria-label="Main navigation">
         <a class="brand" href="#main">
           <img src="assets/shield.svg" width="36" height="36" alt="">
           <span>GhostOp <i>Security</i>
           </span>
         </a>
-        <div class="navlinks">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-controls="mainMenu" aria-expanded="false" aria-label="Open navigation"><span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span></button>
+        <div class="navlinks" id="mainMenu">
           <a href="#platforms">Platforms</a>
           <a href="#demo">Security console</a>
           <a href="#solutions">Services</a><a href="#case-studies">Case studies</a><a href="#engagements">Pricing</a>
@@ -39,7 +40,6 @@
               <a class="btn primary" href="mailto:leads@ghostop.ai?subject=GhostOp%20Security%20assessment">Request a security assessment</a>
               <a class="btn secondary" href="#demo">Explore the console</a>
             </div>
-            <p class="fine">Tampa Bay · Remote consulting nationwide</p>
           </div>
           <div class="hero-photo">
             <img src="assets/photos/checkout.webp" width="1363" height="908" fetchpriority="high" alt="A café worker at the counter using a point-of-sale terminal">
@@ -325,6 +325,28 @@
       <small>Product names and logos belong to their respective owners. Their use identifies the platforms discussed.</small>
     </footer>
   <script>
+    // Responsive disclosure navigation. Without JS, links remain available.
+    (() => {
+      const nav = document.querySelector("header nav");
+      const toggle = document.getElementById("menuToggle");
+      const menu = document.getElementById("mainMenu");
+      const compact = matchMedia("(max-width: 1100px)");
+      function setOpen(open, restoreFocus = false) {
+        const expanded = compact.matches && open;
+        nav.classList.toggle("menu-open", expanded);
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", expanded ? "Close navigation" : "Open navigation");
+        menu.inert = compact.matches && !expanded;
+        if (restoreFocus) toggle.focus();
+      }
+      nav.classList.add("menu-enhanced");
+      setOpen(false);
+      toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+      menu.addEventListener("click", event => { if (event.target.closest("a") && compact.matches) setOpen(false, true); });
+      document.addEventListener("keydown", event => { if (event.key === "Escape" && nav.classList.contains("menu-open")) setOpen(false, true); });
+      document.addEventListener("click", event => { if (!nav.contains(event.target) && nav.classList.contains("menu-open")) setOpen(false); });
+      compact.addEventListener("change", () => setOpen(false));
+    })();
     // Open the corresponding simulated console view.
     document.querySelectorAll("[data-demo-view]").forEach(button => button.addEventListener("click", () => {
       const view = Array.from(document.querySelectorAll("[data-view]")).find(item => item.dataset.view === button.dataset.demoView);

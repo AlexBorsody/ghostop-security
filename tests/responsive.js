@@ -33,6 +33,22 @@ async function testViewport(width, height) {
   }
   await waitUntil(() => metrics().length === 4,"Console did not initialize.");
   check(win.innerWidth === width,"Unexpected frame width.");
+  const menuToggle = byId("menuToggle"), mainMenu = byId("mainMenu");
+  const mobileMenu = win.matchMedia("(max-width: 1100px)").matches;
+  if (mobileMenu) {
+    check(menuToggle.getBoundingClientRect().width > 0 && mainMenu.inert, "Mobile menu not collapsed.");
+    menuToggle.click();
+    check(menuToggle.getAttribute("aria-expanded") === "true" && !mainMenu.inert, "Mobile menu did not open.");
+    await sleep(310);
+    check(mainMenu.getBoundingClientRect().right <= width && doc.documentElement.scrollWidth <= width, "Menu overflow.");
+    doc.dispatchEvent(new win.KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
+    check(menuToggle.getAttribute("aria-expanded") === "false" && mainMenu.inert, "Escape did not close menu.");
+    menuToggle.click();
+    mainMenu.querySelector('a[href="#platforms"]').click();
+    check(menuToggle.getAttribute("aria-expanded") === "false" && mainMenu.inert, "Navigation did not close menu.");
+  } else {
+    check(menuToggle.getBoundingClientRect().width === 0 && !mainMenu.inert, "Desktop navigation hidden.");
+  }
   const compact = win.matchMedia("(max-width: 720px)").matches;
   function choose(view) {
     const control = compact ? doc.querySelector(".mobile-view select") : doc.querySelector('[data-view="'+view+'"]');

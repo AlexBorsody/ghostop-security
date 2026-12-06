@@ -75,3 +75,7 @@ The AI section uses risk and outcome framing inspired by Zenity (https://zenity.
 ### Competitor-informed service catalog
 
 Guardz https://guardz.com/platform/ (connected controls); Coro https://www.coro.net/platform (modular coverage); Aikido https://www.aikido.dev/ (finding-to-fix workflow); Huntress https://www.huntress.com/pricing (human expertise and scope); Action1 https://www.action1.com/vulnerability-management/ (patch verification); Zenity https://zenity.io/platform (agent governance). Original copy, not competitor claims or results. Nine module buttons open existing simulated views. No backend added.
+
+### Responsive navigation
+
+Below 1101 CSS pixels the main menu uses an animated hamburger disclosure, closes on link selection, outside click or Escape, and honors reduced-motion preferences. Desktop navigation is unchanged. Browser regression checks cover the disclosure state and horizontal overflow. The location tagline was removed from the hero.
