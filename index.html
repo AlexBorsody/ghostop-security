@@ -8,8 +8,8 @@
     <meta name="theme-color" content="#182638">
     <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
     <link rel="canonical" href="https://security.ghostop.ai/">
-    <link rel="stylesheet" href="assets/site.css?v=20261205-menu">
-    <script type="module" src="assets/console.js?v=20261205-competitive"></script>
+    <link rel="stylesheet" href="assets/site.css?v=20261205-bizmap">
+    <script type="module" src="assets/console.js?v=20261205-bizmap"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -150,52 +150,46 @@
           <p>Instead of juggling disconnected tools and spreadsheets, businesses can see their security posture, prioritize risks and track corrective actions alongside our professional security services.</p>
           <p class="fine">Explore the interactive product prototype below. It uses simulated data to demonstrate planned capabilities; live integrations are in development.</p>
           <noscript>Enable JavaScript to explore the simulated security console.</noscript>
-          <div class="dash">
-            <div class="dashhead">
-              <strong>Assessment workspace</strong>
-              <span class="demo">SIMULATED DATA</span>
+          <div class="bizmap" id="console" data-tone="poor">
+            <div class="bm-head">
+              <label class="bm-biz"><span>Sample business</span>
+                <select id="tenant">
+                  <option value="store">Harbor Retail · ecommerce</option>
+                  <option value="clinic">Bay Imaging · radiology</option>
+                  <option value="agency">Coastal Studio · WordPress</option>
+                </select>
+              </label>
+              <div class="bm-score"><strong id="score">52</strong><span>/100<em id="scoreBand">Elevated risk</em></span></div>
+              <div class="bm-progress"><span id="fixedCount">0 of 8 fixed</span><i><b id="fixedBar"></b></i></div>
+              <div class="bm-actions"><button class="btn primary" id="scan" type="button">Run demo scan</button><button class="btn" id="export" type="button">Export report</button></div>
             </div>
-            <div class="dashbody">
-              <aside id="tabs" aria-label="Console views"></aside>
-              <div class="work" tabindex="0" role="region" aria-label="Scrollable assessment workspace">
-                <div class="toolbar">
-                  <div>
-                    <strong id="viewTitle" class="view-name">Overview</strong>
-                    <div class="fine">Sample environment</div>
-                  </div>
-                  <div>
-                    <select id="tenant" aria-label="Sample business">
-                      <option value="store">Harbor Retail · ecommerce</option>
-                      <option value="clinic">Bay Imaging · radiology</option>
-                      <option value="agency">Coastal Studio · WordPress</option>
-                    </select>
-                    <button class="btn primary" id="scan">Run demo scan</button>
-                  </div>
-                </div>
-                <div class="metrics" id="metrics"></div>
-                <div id="detail"></div><div id="controlOverview" class="control-overview"></div>
-                <p class="status" id="status" role="status"></p>
-                <div class="toolbar">
-                  <h3 id="tableTitle">Prioritized findings</h3>
-                  <button class="btn" id="export">Export sample report</button>
-                </div>
-                <div class="finding-filters"><label><span>Search findings</span><input id="findingSearch" type="search" placeholder="Search finding or platform"></label><label><span>Priority</span><select id="priorityFilter"><option value="">All priorities</option><option>High</option><option>Medium</option></select></label><label><span>Status</span><select id="stateFilter"><option value="">All statuses</option><option>Open</option><option>In progress</option><option>Resolved</option></select></label><span id="filterCount" class="fine" aria-live="polite"></span></div><div class="tablewrap">
-                  <table id="findingTable" aria-labelledby="tableTitle">
-                    <thead>
-                      <tr>
-                        <th scope="col">Finding</th>
-                        <th scope="col">Platform</th>
-                        <th scope="col">Priority</th>
-                        <th scope="col">Workflow</th>
-                      </tr>
-                    </thead>
-                    <tbody id="findings"></tbody>
-                  </table>
-                </div>
-                <p class="fine">Sample data only. Actions stay in this tab. Refresh to reset.</p>
+            <div class="bm-body">
+              <div class="bm-map" id="map">
+                <svg class="bm-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div class="bm-sweep" aria-hidden="true"></div>
+                <button class="bm-building" type="button" data-view="Overview" aria-label="Whole business overview">
+                  <svg viewBox="0 0 240 200" aria-hidden="true">
+                    <ellipse cx="128" cy="184" rx="106" ry="12" fill="#00000066"/>
+                    <polygon points="40,62 62,48 222,48 200,62" fill="#34507a"/>
+                    <polygon points="200,62 222,48 222,168 200,182" fill="#122036"/>
+                    <rect x="40" y="62" width="160" height="120" fill="#1d3150"/>
+                    <rect x="40" y="62" width="160" height="3" fill="#4a6a98"/>
+                    <rect x="54" y="70" width="132" height="20" rx="3" fill="#0d1a2b"/>
+                    <path class="bm-shield" d="M120 72l9 3.5v5c0 5-9 8.5-9 8.5s-9-3.5-9-8.5v-5z"/>
+                    <g fill="#5aa2ff"><rect x="44" y="96" width="19" height="12"/><rect x="82" y="96" width="19" height="12"/><rect x="120" y="96" width="19" height="12"/><rect x="158" y="96" width="19" height="12"/></g>
+                    <g fill="#dfe8f5"><rect x="63" y="96" width="19" height="12"/><rect x="101" y="96" width="19" height="12"/><rect x="139" y="96" width="19" height="12"/><rect x="177" y="96" width="19" height="12"/></g>
+                    <g class="bm-window"><rect x="54" y="118" width="42" height="34" rx="2"/><rect x="144" y="118" width="42" height="34" rx="2"/></g>
+                    <g stroke="#1d3150" stroke-width="2"><path d="M75 118v34M54 135h42M165 118v34M144 135h42"/></g>
+                    <rect x="106" y="124" width="28" height="58" rx="2" fill="#0d1a2b"/>
+                    <circle cx="129" cy="155" r="1.8" fill="#f4d58d"/>
+                  </svg>
+                </button>
               </div>
+              <div class="bm-panel" id="panel" tabindex="0" role="region" aria-label="Selected area details"></div>
             </div>
+            <p class="bm-status" id="status" role="status"></p>
           </div>
+          <p class="fine">Fictional business and sample data. Actions stay in this tab; refresh to reset.</p>
         </div>
       </section>
       <section id="about" aria-labelledby="about-title">

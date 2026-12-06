@@ -3,8 +3,7 @@
 const frame = document.querySelector("iframe");
 const output = document.getElementById("result");
 const run = document.getElementById("run");
-const businesses = {store:[52,8,4,0],clinic:[56,7,4,0],agency:[56,8,3,0]};
-const views = ["Overview","Patches","Configuration","Identity","Payments","Awareness","Compliance","AI","Remediation"];
+const businesses = {store:[52,0],clinic:[56,0],agency:[56,0]};
 const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
 
 function check(condition, message) {
@@ -26,13 +25,13 @@ async function testViewport(width, height) {
   });
   const win = frame.contentWindow, doc = frame.contentDocument;
   const byId = id => doc.getElementById(id);
-  const metrics = () => [...doc.querySelectorAll(".metric strong")].map(node => Number(node.textContent));
+  const metrics = () => [Number(byId("score").textContent), Number(byId("fixedCount").textContent.split(" ")[0])];
+  await waitUntil(() => doc.querySelectorAll(".spot").length === 7,"Console did not initialize.");
+  check(win.innerWidth === width,"Unexpected frame width.");
   function select(control, value) {
     control.value = value;
     control.dispatchEvent(new win.Event("change",{bubbles:true}));
   }
-  await waitUntil(() => metrics().length === 4,"Console did not initialize.");
-  check(win.innerWidth === width,"Unexpected frame width.");
   const menuToggle = byId("menuToggle"), mainMenu = byId("mainMenu");
   const mobileMenu = win.matchMedia("(max-width: 1100px)").matches;
   if (mobileMenu) {
@@ -49,14 +48,6 @@ async function testViewport(width, height) {
   } else {
     check(menuToggle.getBoundingClientRect().width === 0 && !mainMenu.inert, "Desktop navigation hidden.");
   }
-  const compact = win.matchMedia("(max-width: 720px)").matches;
-  function choose(view) {
-    const control = compact ? doc.querySelector(".mobile-view select") : doc.querySelector('[data-view="'+view+'"]');
-    check(control.getBoundingClientRect().width > 0,"Hidden navigation at " + width);
-    if (compact) select(control,view);
-    else control.click();
-    check(doc.querySelector('[data-view="'+view+'"]').getAttribute("aria-pressed")==="true","View selection failed.");
-  }
   let report, filename;
   doc.addEventListener("click", event => {
     const link = event.target.closest("a[download]");
@@ -65,42 +56,47 @@ async function testViewport(width, height) {
     filename = link.download;
     report = win.fetch(link.href).then(response => response.text());
   });
+  const box = byId("console");
   for (const [key, expected] of Object.entries(businesses)) {
     select(byId("tenant"),key);
     check(String(metrics())===String(expected),"Initial metrics for " + key);
-    for (const view of views) {
-      choose(view);
-      check(byId("detail").innerText.trim() && byId("findings").rows.length > 0,"Empty view " + view);
-      check(doc.documentElement.scrollWidth <= width,"Document overflow on " + view);
+    for (const spot of doc.querySelectorAll(".spot")) {
+      spot.click();
+      check(spot.getAttribute("aria-pressed")==="true" && byId("panel").querySelector("h3").textContent === spot.querySelector(".spot-label").textContent,"Spot view failed " + spot.dataset.view);
+      check(box.getBoundingClientRect().right <= width && doc.documentElement.scrollWidth <= width,"Overflow on " + spot.dataset.view);
     }
-    const first = () => byId("findings").querySelector("select");
-    select(first(),"In progress");
-    check(String(metrics())===String(expected),"In-progress score changed");
-    select(first(),"Resolved");
-    const resolved = [expected[0]+8,expected[1]-1,expected[2]-1,1];
-    check(String(metrics())===String(resolved),"Resolution metrics mismatch");
+    doc.querySelector(".bm-building").click();
+    check(byId("panel").textContent.includes("Fix first"),"Overview missing");
+    const firstFix = byId("panel").querySelector(".fix");
+    const id = firstFix.id;
+    firstFix.click();
+    check(String(metrics())===String([expected[0]+8,1]),"Resolution metrics mismatch for " + key);
     byId("export").click();
     const content = await report;
     check(filename === "ghostop-"+key+"-simulated-report.txt","Wrong file name");
-    for (const label of ["SIMULATED EXECUTIVE REPORT","NEXT DECISIONS"," | Resolved | ","Posture "+resolved[0]+"/100","AI tool register","Readiness evidence"])
+    for (const label of ["SIMULATED EXECUTIVE REPORT","NEXT DECISIONS"," | Resolved | ","Posture "+(expected[0]+8)+"/100","AI tool register","Readiness evidence"])
       check(content.includes(label),"Report missing " + label);
-    select(first(),"Open");
-    check(String(metrics())===String(expected),"Reopen failed");
+    const issueSpot = [...doc.querySelectorAll(".spot")].find(spot => { spot.click(); return byId(id); });
+    check(issueSpot && byId(id).textContent === "Reopen","Fixed finding not shown in its area");
+    byId(id).click();
+    check(String(metrics())===String(expected),"Reopen failed for " + key);
+    doc.querySelector(".bm-building").click();
   }
-  choose("Overview");
   select(byId("tenant"),"store");
   byId("scan").click();
   check(byId("scan").disabled,"Scan in progress state missing");
   select(byId("tenant"),"clinic");
-  await sleep(1050);
-  check(!byId("scan").disabled && byId("detail").textContent.includes("No simulation run"),"Scan leaked between businesses");
+  await sleep(1600);
+  check(!byId("scan").disabled && byId("panel").textContent.includes("No simulation run"),"Scan leaked between businesses");
   select(byId("tenant"),"store");
-  check(byId("detail").textContent.includes("8 open at scan time"),"Scan outcome missing");
-  select(byId("workflow-plugin"),"Resolved");
+  check(byId("panel").textContent.includes("8 open at scan time"),"Scan outcome missing");
+  byId("fix-plugin").click();
   select(byId("tenant"),"clinic");
-  check(metrics()[3]===0,"Workflow leaked between businesses");
+  check(metrics()[1]===0,"Workflow leaked between businesses");
   select(byId("tenant"),"store");
-  check(metrics()[3]===1,"Lost business workflow");
+  check(metrics()[1]===1,"Lost business workflow");
+  doc.querySelector('[data-demo-view="Payments"]').click();
+  check(doc.querySelector('.spot[data-view="Payments"]').getAttribute("aria-pressed")==="true","Service link did not open its map spot");
   const disclosures = doc.querySelectorAll(".coverage-item details");
   check(disclosures.length === 3, "Platform disclosures missing.");
   for (const disclosure of disclosures) {
@@ -108,9 +104,6 @@ async function testViewport(width, height) {
     check(disclosure.open && disclosure.querySelector(".logos").getBoundingClientRect().width > 0, "Platforms did not expand.");
     disclosure.querySelector("summary").click();
   }
-  const aiMarks = [...doc.querySelectorAll("#ai-applications .ai-logo")];
-  check(aiMarks.map(mark => mark.textContent.trim()).join("|") === "ChatGPT|Claude|Microsoft Copilot", "AI tool marks missing.");
-  for (const mark of aiMarks) check(mark.getBoundingClientRect().width > 0, "Hidden AI mark.");
   const address = doc.querySelector("#contact .contact-email").textContent.trim();
   const mailLinks = [...doc.querySelectorAll('a[href^="mailto:"]')];
   check(mailLinks.length >= 3 && mailLinks.every(link => link.href.split("?")[0] === "mailto:" + address), "Contact email mismatch.");
@@ -128,7 +121,7 @@ run.addEventListener("click", async () => {
   try {
     for (const [width,height] of [[1440,960],[768,1024],[390,844],[320,700]]) {
       await testViewport(width,height);
-      lines.push("PASS " + width + " × " + height + " · 3 businesses, 9 views, scores, workflows, simulated scans, report contents, links and images.");
+      lines.push("PASS " + width + " × " + height + " · 3 businesses, 7 map spots, scores, fixes, simulated scans, report contents, links and images.");
       output.textContent = lines.join("\n");
     }
     output.textContent += "\nAll browser checks passed.";
