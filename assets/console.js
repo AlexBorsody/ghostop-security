@@ -106,7 +106,16 @@ function renderEvidence(sample, session) {
       const list = element("ol", undefined, "fix-first");
       for (const issue of next) {
         const item = element("li", undefined, issue.priority.toLowerCase());
-        item.append(element("strong", issue.title), element("span", issue.platform + " · " + issue.owner, "fix-meta"));
+        // Resolving here updates the gauge, counts and heatmap, so visitors see the score move.
+        const resolve = element("button", "Mark resolved", "fix-resolve");
+        resolve.type = "button";
+        resolve.setAttribute("aria-label", "Mark resolved: " + issue.title);
+        resolve.addEventListener("click", () => {
+          session.workflow.set(issue.id, "Resolved");
+          session.notice = issue.title + " · Resolved in this simulation.";
+          render();
+        });
+        item.append(element("strong", issue.title), element("span", issue.platform + " · " + issue.owner, "fix-meta"), resolve);
         list.append(item);
       }
       box.append(element("h4", "Fix first"), list);
@@ -221,6 +230,7 @@ function render() {
   renderControls(sample,session);
   renderFindings(sample,session);
   scanButton.disabled = session.scanning;
+  document.querySelector("#demo .dash").classList.toggle("scanning", session.scanning);
   iconLabel(scanButton,"scan",session.scanning ? "Simulating…" : "Run demo scan");
   byId("status").textContent = session.scanning ? "Checking the fictional inventory and sample controls…" : session.notice;
 }
