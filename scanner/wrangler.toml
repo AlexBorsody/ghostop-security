@@ -1,5 +1,6 @@
 # Cloudflare Worker for the free website check. Deployed by .github/workflows/deploy-scanner.yml.
-name = "ghostop-scanner"
+# A separate Worker keeps this report independent of the plain-report deployment.
+name = "ghostop-public-scanner"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 
