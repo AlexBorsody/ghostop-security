@@ -33,6 +33,7 @@ function report(r) {
   const findings = r.findings.length
     ? table(["Severity", "Finding", "Fix"], r.findings.map(f => [el("span", sevLabel[f.sev], "sev sev-" + f.sev), (() => { const d = el("div"); d.append(el("strong", f.title), el("div", f.detail, "fine")); return d; })(), f.fix]))
     : el("p", "No issues found in the public checks.");
+  findings.classList?.add("stack");
 
   // Share link for outreach, and an assessment request that arrives with the summary.
   const actions = el("div", undefined, "scan-actions");

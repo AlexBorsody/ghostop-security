@@ -304,4 +304,13 @@ header .navlinks a { white-space:nowrap; }
 #site-check .sev { font-weight:650; white-space:nowrap; }
 #site-check .sev-high { color:#ad2931; } #site-check .sev-medium { color:#8a5a00; } #site-check .sev-low, #site-check .sev-info { color:var(--muted); }
 #site-check .scan-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-@media (max-width:560px) { #site-check .scan-row { flex-direction:column; } #site-check td:nth-child(3), #site-check th:nth-child(3) { min-width:200px; } }
+#site-check .btn { background:#fff; color:var(--ink); border-color:var(--edge); }
+#site-check .btn.primary { background:#245bb2; color:#fff; border-color:#245bb2; }
+@media (max-width:640px) {
+  #site-check .scan-row { flex-direction:column; }
+  /* Phones: each finding becomes a block (severity, finding, fix) instead of a squeezed 3-column row. */
+  #site-check .stack thead { display:none; }
+  #site-check .stack tr { display:block; padding:10px 12px; border-bottom:1px solid var(--edge); }
+  #site-check .stack td { display:block; padding:2px 0; border:0; }
+  #site-check .stack td:nth-child(3)::before { content:"Fix: "; font-weight:650; }
+}

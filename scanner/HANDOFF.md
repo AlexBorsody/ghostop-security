@@ -7,7 +7,7 @@ Goal: deploy the scanner Worker to Cloudflare, point the homepage form at it, ve
 - `scanner/worker.js`: Cloudflare Worker. `GET /scan?url=example.com` returns JSON `{host, score, grade, tech[], findings[]}`. Passive only.
 - `scanner/wrangler.toml`: Worker name `ghostop-scanner`, `ALLOWED_ORIGINS=https://security.ghostop.ai`, per-IP rate limit binding `LIMITER`.
 - `scanner/test.mjs` (offline test) and `scanner/smoke.mjs` (live test on real sites).
-- `assets/scan.js` + `#site-check` section in `index.html`: the form and the map-style report.
+- `assets/scan.js` + `#site-check` section in `index.html`: the form and the plain report (findings table, technology table).
 - `.github/workflows/deploy-scanner.yml`: runs the test, then deploys when the repo has Cloudflare secrets. Runs on push to `main` or `free-site-scanner` when `scanner/**` changes.
 
 ## Step 1. Cloudflare token (Alex does this in the Cloudflare dashboard, works on a phone)
@@ -50,7 +50,7 @@ Bump the cache version on the `assets/scan.js?v=` tag in `index.html`. Commit to
 ## Step 5. Test before merging
 - `node scanner/test.mjs` must print PASS.
 - The homepage browser suite (`tests/responsive.html`, also run by the "Browser checks" workflow) must pass.
-- Preview the branch (or the merged site) at `?scan=wordpress.org#site-check`: the report should draw on the map, spots should be tappable, "Copy report link" should work.
+- Preview the branch (or the merged site) at `?scan=wordpress.org#site-check`: the findings and technology tables should load and "Copy report link" should work.
 - If the browser console shows a CORS error, the page origin isn't in `ALLOWED_ORIGINS` in `scanner/wrangler.toml`. Add it (comma separated), redeploy.
 
 ## Step 6. Merge
@@ -58,7 +58,7 @@ Ask Alex before merging PR #2 (it changes the live homepage). After merging, ope
 
 ## Rules for this site
 - No em dashes anywhere on the site.
-- Don't change marketing copy or layout without asking Alex.
+- Don't change marketing copy or layout without asking Alex. The security site stays plain and technical: no fancy graphics, no file downloads, no over-explaining text.
 - Keep the scanner passive: no login attempts, exploit payloads, port scans or hidden-file guessing. Keep the "I own this website or have permission" checkbox.
 - Less code is better. Leave a comment on each change.
 
