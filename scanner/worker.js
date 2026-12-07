@@ -123,11 +123,13 @@ export async function scan(host) {
     wp.version ||= html.match(/content="WordPress ([\d.]+)/i)?.[1] || html.match(/\/wp-includes\/[^"']*\?ver=(\d+\.\d+(?:\.\d+)?)/)?.[1] || null;
     const core = await json("https://api.wordpress.org/core/version-check/1.7/");
     const latest = core?.offers?.[0]?.version;
-    if (wp.version && latest) {
+    if (wp.version && latest && cmp(wp.version, latest) < 0) {
       wp.latest = latest;
-      const behindMajor = cmp(wp.version.split(".").slice(0, 2).join("."), latest.split(".").slice(0, 2).join(".")) < 0;
-      if (cmp(wp.version, latest) < 0) add(behindMajor ? "high" : "medium", "software", `WordPress ${wp.version} is out of date`, `The latest release is ${latest}. Older versions miss security fixes.`, "Back up the site, then update WordPress core from the dashboard.");
-    } else if (!wp.version) add("info", "software", "WordPress version hidden", "The site doesn't advertise its WordPress version, which is good practice.", "Keep core updated; hiding the version is not a substitute.");
+      // Older branches still get security backports, so only call it high when 3+ major releases behind (about a year).
+      const major = v => { const [a, b = 0] = v.split(".").map(Number); return a * 10 + b; };
+      const behind = major(latest) - major(wp.version);
+      add(behind >= 3 ? "high" : "medium", "software", `WordPress ${wp.version} is out of date`, `The latest release is ${latest}${behind ? `, ${behind} major release${behind > 1 ? "s" : ""} ahead` : ""}. Older versions miss fixes and new protections.`, "Back up the site, then update WordPress core from the dashboard.");
+    } else if (!wp.version && latest) add("info", "software", "WordPress version hidden", "The site doesn't advertise its WordPress version, which is good practice.", "Keep core updated; hiding the version is not a substitute.");
     const slugs = [...new Set([...html.matchAll(/\/wp-content\/plugins\/([a-z0-9-]+)\//g)].map(m => m[1]))].slice(0, MAX_PLUGINS);
     await Promise.all(slugs.map(async slug => {
       const [readme, info] = await Promise.all([
@@ -135,7 +137,9 @@ export async function scan(host) {
         json(`https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request[slug]=${slug}&request[fields][sections]=0`)
       ]);
       const version = readme?.match(/^stable tag:\s*([\d.]+)/im)?.[1] || null;
-      const name = info?.name?.replace(/<[^>]+>|&[a-z#0-9]+;/g, "") || slug;
+      // WordPress.org names are marketing titles with entities ("Foo &#8211; Bar for WordPress"): decode, keep the part before the dash.
+      const name = info?.name ? info.name.replace(/&amp;/g, "&").replace(/&#8211;|&#8212;/g, " – ").replace(/<[^>]+>|&[a-z#0-9]+;/g, "").split(/ [–|:-] /)[0].trim().slice(0, 40)
+        : slug.replace(/-/g, " ").replace(/^./, c => c.toUpperCase());
       // Merge with a page-level detection of the same product (e.g. WooCommerce) instead of listing it twice.
       const plugin = Object.assign(has(name) || tech[tech.push({name, category: "WordPress plugin"}) - 1], {version, latest: info?.version || null});
       if (version && plugin.latest && cmp(version, plugin.latest) < 0)
@@ -177,7 +181,7 @@ export async function scan(host) {
   const domain = finalHost.replace(/^www\./, "");
   const txt = await dnsTxt(domain);
   const dmarc = (await dnsTxt("_dmarc." + domain)).find(t => /^v=DMARC1/i.test(t));
-  if (!txt.some(t => /^v=spf1/i.test(t))) add("medium", "email", "No SPF record", "Nothing tells mail servers which services may send email as " + domain + ".", "Publish an SPF record listing your email providers.");
+  if (!txt.some(t => /^v=spf1/i.test(t))) add("medium", "email", "No SPF record", "Nothing tells mail servers which services may send email as " + domain + ".", "Publish an SPF record listing your email providers. If the domain never sends email, publish v=spf1 -all.");
   if (!dmarc) add("medium", "email", "No DMARC policy", "Anyone can send email that appears to come from " + domain + ", a common invoice-fraud trick.", "Publish a DMARC record, start with p=none and reports, then move to quarantine.");
   else if (/p=none/i.test(dmarc)) add("low", "email", "DMARC is in monitor-only mode", "Spoofed email is reported but still delivered.", "Review DMARC reports, then move the policy to quarantine or reject.");
 
