@@ -285,3 +285,23 @@ header .navlinks a { white-space:nowrap; }
 @media(prefers-reduced-motion:reduce){.menu-lines span,.menu-enhanced .navlinks{transition:none!important}}
 
 
+
+/* Free website check: plain form and report, same look as the rest of the paper sections. */
+#site-check .scan-form { margin-top:18px; max-width:620px; }
+#site-check .scan-form > label:first-child { display:block; font-size:14px; margin-bottom:6px; }
+#site-check .scan-row { display:flex; gap:8px; }
+#site-check input[type=text] { flex:1; min-width:0; min-height:44px; padding:0 12px; font-size:16px; color:var(--ink); background:#fff; border:1px solid var(--edge); border-radius:6px; }
+#site-check .scan-row .btn { min-height:44px; }
+#site-check .scan-ok { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:14px; color:var(--muted); }
+#site-check .scan-result:empty { display:none; }
+#site-check .scan-result { margin-top:24px; max-width:960px; }
+#site-check .scan-result h3 { margin:22px 0 8px; font-size:17px; }
+#site-check .tablewrap { overflow-x:auto; background:#fff; border:1px solid var(--edge); border-radius:6px; }
+#site-check table { width:100%; border-collapse:collapse; font-size:14px; }
+#site-check th, #site-check td { padding:9px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--edge); }
+#site-check th { font-size:12px; color:var(--muted); background:#f4f6f9; }
+#site-check tr:last-child td { border-bottom:0; }
+#site-check .sev { font-weight:650; white-space:nowrap; }
+#site-check .sev-high { color:#ad2931; } #site-check .sev-medium { color:#8a5a00; } #site-check .sev-low, #site-check .sev-info { color:var(--muted); }
+#site-check .scan-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+@media (max-width:560px) { #site-check .scan-row { flex-direction:column; } #site-check td:nth-child(3), #site-check th:nth-child(3) { min-width:200px; } }
