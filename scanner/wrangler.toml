@@ -6,6 +6,8 @@ compatibility_date = "2026-11-01"
 [vars]
 # Sites allowed to call the scanner from a browser (comma separated).
 ALLOWED_ORIGINS = "https://security.ghostop.ai"
+# Exact hostnames whose owners have approved publishing the full report, including any www alias.
+VERIFIED_HOSTS = ""
 
 # Per-IP rate limit: 10 scans per minute.
 [[ratelimits]]

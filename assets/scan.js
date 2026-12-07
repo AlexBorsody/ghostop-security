@@ -2,7 +2,7 @@
 // on the same business map as the demo console. Scanner data comes from third-party sites, so it is
 // only ever written with textContent.
 const form = document.getElementById("scanForm"), out = document.getElementById("scanResult");
-const steps = ["Loading the homepage", "Detecting platform and plugins", "Comparing versions with official releases", "Checking security headers", "Checking email spoofing protection"];
+const steps = ["Loading the homepage", "Identifying the website platform", "Checking security headers", "Checking email spoofing protection"];
 const sevLabel = {high: "High", medium: "Medium", low: "Low", info: "Note"};
 const sevRank = ["high", "medium", "low"];
 // Map spots: [area, label, x%, y%, icon path]. Payments and backups aren't visible from outside: shown as "full assessment".
@@ -15,7 +15,7 @@ const spots = [
   ["server", "Server", 30, 86, '<rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01"/>'],
   ["backups", "Backups", 70, 86, '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>']
 ];
-const hidden = {payments: "Payment security (fraud alerts, card-testing defenses, who can issue refunds) isn't visible from outside. It's covered in the full assessment.",
+const alwaysHidden = {payments: "Payment security (fraud alerts, card-testing defenses, who can issue refunds) isn't visible from outside. It's covered in the full assessment.",
   backups: "Whether backups exist and can actually be restored isn't visible from outside. It's covered in the full assessment."};
 
 function el(tag, text, className) {
@@ -31,6 +31,13 @@ function findingItem(f) {
 }
 
 function report(r) {
+  // Untested systems get a question mark on the existing report map.
+  const hidden = {...alwaysHidden};
+  if (r.scope === "public") {
+    hidden.software = "Platform names are listed below. Software version checks are available for verified domains.";
+    hidden.logins = "Login exposure checks are available for verified domains.";
+    hidden.server = "Server software version checks are available for verified domains.";
+  }
   const counts = ["high", "medium", "low"].map(s => r.findings.filter(f => f.sev === s).length);
   const shareUrl = location.origin + location.pathname + "?scan=" + encodeURIComponent(r.host) + "#site-check";
 
@@ -165,7 +172,7 @@ form.addEventListener("submit", event => { event.preventDefault(); run(form.url.
 const shared = new URLSearchParams(location.search).get("scan");
 if (shared) {
   form.url.value = shared;
-  form.ok.checked = true;
+  // Opening a shared public report does not record consent for a new form submission.
   document.getElementById("site-check").scrollIntoView();
   run(shared);
 }

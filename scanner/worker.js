@@ -61,7 +61,7 @@ const RULES = [
   ["GitHub Pages", "Hosting", /^server: github\.com/im]
 ];
 
-const get = (url, init = {}) => fetch(url, {redirect: "follow", ...init, headers: {"user-agent": UA, ...init.headers}, signal: AbortSignal.timeout(TIMEOUT)});
+const get = (url, init = {}) => fetch(url, {redirect: "manual", ...init, headers: {"user-agent": UA, ...init.headers}, signal: AbortSignal.timeout(TIMEOUT)});
 const json = async url => { try { const r = await get(url); return r.ok ? await r.json() : null; } catch { return null; } };
 const text = async url => { try { const r = await get(url); return r.ok ? (await r.text()).slice(0, 50000) : null; } catch { return null; } };
 // Numeric version compare: -1, 0, 1.
@@ -74,8 +74,8 @@ function cmp(a, b) {
 export function target(raw) {
   try {
     const u = new URL(/^https?:\/\//i.test(raw) ? raw.trim() : "https://" + raw.trim());
-    const h = u.hostname.toLowerCase();
-    if (u.port || !h.includes(".") || /^[\d.]+$|:|localhost$|\.(local|internal|lan|home|arpa)$/.test(h)) return null;
+    const h = u.hostname.toLowerCase().replace(/\.$/, "");
+    if (u.username || u.password || u.port || !h.includes(".") || /^[\d.]+$|:|localhost$|\.(local|internal|lan|home|arpa)$/.test(h)) return null;
     return h;
   } catch { return null; }
 }
@@ -88,19 +88,38 @@ async function dnsTxt(name) {
   } catch { return []; }
 }
 
-export async function scan(host) {
+// Follow ordinary HTTPS homepage redirects and keep every hop on the submitted site.
+async function homepage(host) {
+  let url = new URL("https://" + host + "/");
+  for (let hop = 0; hop <= 5; hop++) {
+    const response = await get(url.href);
+    if (![301, 302, 303, 307, 308].includes(response.status)) return {response, host: url.hostname};
+    const location = response.headers.get("location");
+    if (!location) break;
+    url = new URL(location, url);
+    const nextHost = target(url.href);
+    if (url.protocol !== "https:" || !nextHost || nextHost.replace(/^www\./, "") !== host.replace(/^www\./, "")) break;
+  }
+  throw new Error("Homepage redirect leaves site or exceeds limit");
+}
+
+export async function scan(host, verifiedHosts = []) {
   const findings = [], tech = [];
   // area = which system on the report map the finding belongs to (website, software, logins, email, server).
   const add = (sev, area, title, detail, fix) => findings.push({sev, area, title, detail, fix});
 
   // 1. Homepage over HTTPS, and whether plain HTTP redirects to it.
-  let res, html = "";
-  try { res = await get("https://" + host + "/"); html = (await res.text()).slice(0, MAX_HTML); }
+  let res, finalHost, html = "";
+  try {
+    ({response: res, host: finalHost} = await homepage(host));
+    html = (await res.text()).slice(0, MAX_HTML);
+  }
   catch { return {host, error: "We couldn't load https://" + host + ". Check the address, or the site may not support HTTPS."}; }
   if ((res.status === 403 || res.status === 503 || res.status === 429) && (res.headers.get("cf-mitigated") === "challenge" || /just a moment|attention required|captcha|access denied/i.test(html)))
     return {host, error: host + " blocks automated checks (bot protection), so a free scan can't see it. A full assessment works with the owner's approval."};
   if (res.status >= 400) return {host, error: "https://" + host + " answered with an error (" + res.status + "), so there was nothing to scan."};
-  const finalHost = new URL(res.url).hostname;
+  // Only exact hosts enrolled by the operator may receive the additional WordPress requests.
+  const verified = verifiedHosts.includes(host) && verifiedHosts.includes(finalHost);
   try {
     const plain = await get("http://" + host + "/", {redirect: "manual"});
     if (!(plain.status >= 300 && plain.status < 400 && /^https:/i.test(plain.headers.get("location") || "")))
@@ -112,13 +131,13 @@ export async function scan(host) {
   const blob = headerText + "\n\n" + html;
   for (const [name, category, re] of RULES) {
     const m = blob.match(re);
-    if (m) tech.push({name, category, version: m.slice(1).find(Boolean) || null});
+    if (m) tech.push({name, category, version: verified ? m.slice(1).find(Boolean) || null : null});
   }
   const has = name => tech.find(t => t.name === name);
 
   // 3. WordPress: core and plugin versions against WordPress.org, plus two common exposures.
   const wp = has("WordPress");
-  if (wp) {
+  if (wp && verified) {
     // Version: generator tag, else the ?ver= on core wp-includes assets.
     wp.version ||= html.match(/content="WordPress ([\d.]+)/i)?.[1] || html.match(/\/wp-includes\/[^"']*\?ver=(\d+\.\d+(?:\.\d+)?)/)?.[1] || null;
     const core = await json("https://api.wordpress.org/core/version-check/1.7/");
@@ -190,7 +209,7 @@ export async function scan(host) {
   const grade = score >= 90 ? "A" : score >= 80 ? "B" : score >= 65 ? "C" : score >= 50 ? "D" : "F";
   const order = ["high", "medium", "low", "info"];
   findings.sort((a, b) => order.indexOf(a.sev) - order.indexOf(b.sev));
-  return {host: finalHost, scannedAt: new Date().toISOString(), score, grade, tech, findings};
+  return {host: finalHost, scope: verified ? "verified" : "public", scannedAt: new Date().toISOString(), score, grade, tech, findings};
 }
 
 export default {
@@ -210,10 +229,13 @@ export default {
       if (!success) return reply({error: "Too many scans from your network. Try again in a minute."}, 429);
     }
     // Cache each host's result for an hour so repeat scans don't hit the site again.
-    const cache = globalThis.caches?.default, key = new Request("https://cache.local/scan/" + host);
+    const verifiedHosts = (env.VERIFIED_HOSTS || "").split(",").map(h => h.trim().toLowerCase()).filter(Boolean);
+    // A configuration change must not serve a report cached under the previous verification scope.
+    const cache = globalThis.caches?.default;
+    const key = new Request("https://cache.local/v2/" + host + "?enrolled=" + encodeURIComponent(verifiedHosts.join(",")));
     const hit = cache && await cache.match(key);
     if (hit) return reply(await hit.json());
-    const result = await scan(host);
+    const result = await scan(host, verifiedHosts);
     if (cache && !result.error) ctx.waitUntil(cache.put(key, new Response(JSON.stringify(result), {headers: {"cache-control": "max-age=3600"}})));
     return reply(result, result.error ? 502 : 200);
   }

@@ -37,7 +37,7 @@ assert.equal(target("https://Shop.test/about?x=1"), "shop.test");
 assert.equal(target("shop.test"), "shop.test");
 for (const bad of ["localhost", "http://127.0.0.1", "10.0.0.5", "https://shop.test:8443", "printer.local", "nonsense"]) assert.equal(target(bad), null, bad);
 
-const r = await scan("shop.test");
+const r = await scan("shop.test", ["shop.test"]);
 const names = r.tech.map(t => t.name);
 for (const n of ["WordPress", "WooCommerce", "jQuery", "Stripe", "Google Analytics", "Apache", "PHP", "Contact Form 7"]) assert.ok(names.includes(n), "missing tech " + n);
 assert.equal(r.tech.find(t => t.name === "WordPress").version, "6.1.1");
@@ -50,7 +50,8 @@ assert.ok(!titles.includes("No SPF record"), "SPF present but flagged");
 assert.equal(r.findings[0].sev, "high", "findings not sorted by severity");
 assert.ok(r.findings.every(f => ["website", "software", "logins", "email", "server"].includes(f.area)), "finding without a map area");
 assert.ok(r.score < 40 && r.grade === "F", "score " + r.score);
-assert.ok(requested.length <= 50, "over the free-plan subrequest budget: " + requested.length);
+const verifiedRequestCount = requested.length;
+assert.ok(verifiedRequestCount <= 50, "over the free-plan subrequest budget: " + requested.length);
 assert.ok(requested.every(([, ua]) => ua?.startsWith("GhostOpSiteCheck/")), "requests must identify the scanner");
 
 // Bot-protection page is reported, not scanned.
@@ -64,5 +65,20 @@ assert.equal(res.status, 400);
 res = await worker.fetch(new Request("https://w.test/scan?url=shop.test", {headers: {origin: "https://security.ghostop.ai"}}), env, {waitUntil() {}});
 assert.equal(res.status, 200);
 assert.equal(res.headers.get("access-control-allow-origin"), "https://security.ghostop.ai");
+// The public handler uses only homepage and email DNS, even when a caller claims verification.
+const publicResult = await res.json();
+assert.equal(publicResult.scope, "public");
+assert.ok(publicResult.tech.some(t => t.name === "WordPress"));
+assert.ok(publicResult.tech.every(t => t.version === null));
+requested.length = 0;
+await worker.fetch(new Request("https://w.test/scan?url=shop.test&verified=true"), env, {});
+const publicRequestCount = requested.length;
+assert.ok(requested.every(([url]) => ["https://shop.test/", "http://shop.test/"].includes(url)
+  || url.startsWith("https://cloudflare-dns.com/dns-query?")));
+routes["https://redirect.test/"] = [302, "", {location: "https://shop.test/"}];
+assert.ok((await scan("redirect.test", ["redirect.test"])).error);
+routes["https://www.shop.test/"] = [301, "", {location: "https://shop.test/"}];
+assert.equal((await scan("www.shop.test", ["www.shop.test"])).scope, "public");
+assert.equal((await scan("www.shop.test", ["www.shop.test", "shop.test"])).scope, "verified");
 if (process.env.OUT) (await import("node:fs")).writeFileSync(process.env.OUT, JSON.stringify(r));
-console.log(`PASS · ${r.tech.length} technologies, ${r.findings.length} findings, score ${r.score} (${r.grade}), ${requested.length} requests`);
+console.log(`PASS · ${r.tech.length} technologies, ${r.findings.length} findings, score ${r.score} (${r.grade}), ${verifiedRequestCount} verified requests, ${publicRequestCount} public requests`);
