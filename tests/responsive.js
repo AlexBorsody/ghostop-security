@@ -80,9 +80,9 @@ async function testViewport(width, height) {
   check(byId("scan").disabled,"Scan in progress state missing");
   select(byId("tenant"),"clinic");
   await sleep(1050);
-  check(!byId("scan").disabled && byId("detail").textContent.includes("No simulation run"),"Scan leaked between businesses");
+  check(!byId("scan").disabled && !byId("status").textContent.includes("Scan complete"),"Scan leaked between businesses");
   select(byId("tenant"),"store");
-  check(byId("detail").textContent.includes("8 open at scan time"),"Scan outcome missing");
+  check(byId("status").textContent === "Scan complete · 8 open findings.","Scan outcome missing");
   select(byId("workflow-plugin"),"Resolved");
   select(byId("tenant"),"clinic");
   check(metrics()[3]===0,"Workflow leaked between businesses");
@@ -100,7 +100,7 @@ async function testViewport(width, height) {
   check(mailLinks.length >= 3 && mailLinks.every(link => link.href.split("?")[0] === "mailto:" + address), "Contact email mismatch.");
   check(doc.querySelectorAll('.hero img[src^="assets/photos/"], .case-photo').length === 4, "Stock photos missing.");
   check(doc.getElementById("about").contains(doc.getElementById("founder")), "Legacy founder link does not reach About.");
-  check(/simulated data/i.test(doc.getElementById("demo").textContent), "Simulation label missing.");
+  check(/sample dashboard/i.test(doc.getElementById("demo").textContent), "Sample label missing.");
   check(!byId("export") && !/need a speaker/i.test(doc.body.textContent), "Removed export button or speaker offer is back.");
   const speakingPhotos = [...doc.querySelectorAll("#about figure a img")];
   check(speakingPhotos.length === 2 && speakingPhotos.every(img => img.closest("a").href === img.src), "Founder photos or full-size links missing.");

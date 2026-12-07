@@ -6,7 +6,7 @@ const tabBar = byId("tabs");
 const scanButton = byId("scan");
 const states = ["Open", "In progress", "Resolved"];
 const sessions = new Map(Object.keys(samples).map(key => [key, {
-  workflow: new Map(), scanning: false, lastScan: null, notice: ""
+  workflow: new Map(), scanning: false, notice: ""
 }]));
 let current = "Overview";
 
@@ -90,8 +90,8 @@ function renderEvidence(sample, session) {
   const box = element("div", undefined, "evidence");
   const spec = evidence[current];
   if (spec) {
-    const [title, description, headers, field] = spec;
-    box.append(element("h3", title), element("p", description + " Baseline snapshot."), evidenceTable(headers, sample[field]));
+    const [title, , headers, field] = spec;
+    box.append(element("h3", title), evidenceTable(headers, sample[field]));
   } else if (current === "Remediation") {
     box.append(element("h3", "Owner work queue"), element("p", "Review the assigned owner and next step. Update each finding below as work progresses."));
     box.append(evidenceTable(["Finding", "Owner", "Next step"], sample.findings.filter(issue => workflow(issue,session) !== "Resolved").map(issue => [issue.title, issue.owner, issue.action])));
@@ -110,8 +110,6 @@ function renderEvidence(sample, session) {
       band.append(segment);
     }
     box.append(band, element("small", high + " high priority · " + medium + " medium · " + done + " resolved", "issue-legend"));
-    const last = session.lastScan ? session.lastScan.time.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}) + " · " + session.lastScan.open + " open at scan time" : "No simulation run this session";
-    box.append(element("small", "Last simulated scan · " + last));
   }
   byId("detail").replaceChildren(box);
 }
@@ -161,7 +159,7 @@ function renderFindings(sample, session) {
     select.value = workflow(issue, session);
     select.addEventListener("change", () => {
       session.workflow.set(issue.id, select.value);
-      session.notice = issue.title + " · " + select.value + " in this simulation.";
+      session.notice = issue.title + " · " + select.value + ".";
       render();
     });
     row.insertCell().append(select);
@@ -221,9 +219,8 @@ scanButton.addEventListener("click", () => {
   render();
   setTimeout(() => {
     const {open} = totals(sample,session);
-    session.lastScan = {time:new Date(),open};
     session.scanning = false;
-    session.notice = "Simulation complete for " + sample.name + " · " + sample.inventory.length + " inventory items reviewed · " + open + " open findings.";
+    session.notice = "Scan complete · " + open + " open findings.";
     if (tenant.value === key) render();
   }, 850);
 });
