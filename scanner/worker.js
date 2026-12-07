@@ -90,17 +90,21 @@ async function dnsTxt(name) {
 
 export async function scan(host) {
   const findings = [], tech = [];
-  const add = (sev, title, detail, fix) => findings.push({sev, title, detail, fix});
+  // area = which system on the report map the finding belongs to (website, software, logins, email, server).
+  const add = (sev, area, title, detail, fix) => findings.push({sev, area, title, detail, fix});
 
   // 1. Homepage over HTTPS, and whether plain HTTP redirects to it.
   let res, html = "";
   try { res = await get("https://" + host + "/"); html = (await res.text()).slice(0, MAX_HTML); }
   catch { return {host, error: "We couldn't load https://" + host + ". Check the address, or the site may not support HTTPS."}; }
+  if ((res.status === 403 || res.status === 503 || res.status === 429) && (res.headers.get("cf-mitigated") === "challenge" || /just a moment|attention required|captcha|access denied/i.test(html)))
+    return {host, error: host + " blocks automated checks (bot protection), so a free scan can't see it. A full assessment works with the owner's approval."};
+  if (res.status >= 400) return {host, error: "https://" + host + " answered with an error (" + res.status + "), so there was nothing to scan."};
   const finalHost = new URL(res.url).hostname;
   try {
     const plain = await get("http://" + host + "/", {redirect: "manual"});
     if (!(plain.status >= 300 && plain.status < 400 && /^https:/i.test(plain.headers.get("location") || "")))
-      add("medium", "HTTP doesn't redirect to HTTPS", "Visitors who type the address without https can land on an unencrypted page.", "Redirect all http:// requests to https:// at the host or CDN.");
+      add("medium", "website", "HTTP doesn't redirect to HTTPS", "Visitors who type the address without https can land on an unencrypted page.", "Redirect all http:// requests to https:// at the host or CDN.");
   } catch {}
 
   // 2. Fingerprint the stack from headers + HTML.
@@ -122,8 +126,8 @@ export async function scan(host) {
     if (wp.version && latest) {
       wp.latest = latest;
       const behindMajor = cmp(wp.version.split(".").slice(0, 2).join("."), latest.split(".").slice(0, 2).join(".")) < 0;
-      if (cmp(wp.version, latest) < 0) add(behindMajor ? "high" : "medium", `WordPress ${wp.version} is out of date`, `The latest release is ${latest}. Older versions miss security fixes.`, "Back up the site, then update WordPress core from the dashboard.");
-    } else if (!wp.version) add("info", "WordPress version hidden", "The site doesn't advertise its WordPress version, which is good practice.", "Keep core updated; hiding the version is not a substitute.");
+      if (cmp(wp.version, latest) < 0) add(behindMajor ? "high" : "medium", "software", `WordPress ${wp.version} is out of date`, `The latest release is ${latest}. Older versions miss security fixes.`, "Back up the site, then update WordPress core from the dashboard.");
+    } else if (!wp.version) add("info", "software", "WordPress version hidden", "The site doesn't advertise its WordPress version, which is good practice.", "Keep core updated; hiding the version is not a substitute.");
     const slugs = [...new Set([...html.matchAll(/\/wp-content\/plugins\/([a-z0-9-]+)\//g)].map(m => m[1]))].slice(0, MAX_PLUGINS);
     await Promise.all(slugs.map(async slug => {
       const [readme, info] = await Promise.all([
@@ -135,47 +139,47 @@ export async function scan(host) {
       // Merge with a page-level detection of the same product (e.g. WooCommerce) instead of listing it twice.
       const plugin = Object.assign(has(name) || tech[tech.push({name, category: "WordPress plugin"}) - 1], {version, latest: info?.version || null});
       if (version && plugin.latest && cmp(version, plugin.latest) < 0)
-        add("medium", `${plugin.name} plugin ${version} is out of date`, `The latest release is ${plugin.latest}. Outdated plugins are the most common way WordPress sites get hacked.`, "Update the plugin after a backup; remove it if it's no longer used.");
+        add("medium", "software", `${plugin.name} plugin ${version} is out of date`, `The latest release is ${plugin.latest}. Outdated plugins are the most common way WordPress sites get hacked.`, "Update the plugin after a backup; remove it if it's no longer used.");
     }));
     const users = await json(`https://${finalHost}/wp-json/wp/v2/users`);
     if (Array.isArray(users) && users.length)
-      add("medium", "Usernames are publicly listed", `The WordPress REST API lists ${users.length} account name${users.length > 1 ? "s" : ""}, which gives password-guessing attacks a head start.`, "Restrict the users endpoint to logged-in users, and enforce MFA on admin accounts.");
+      add("medium", "logins", "Usernames are publicly listed", `The WordPress REST API lists ${users.length} account name${users.length > 1 ? "s" : ""}, which gives password-guessing attacks a head start.`, "Restrict the users endpoint to logged-in users, and enforce MFA on admin accounts.");
     try {
       const r = await get(`https://${finalHost}/xmlrpc.php`);
       if (r.status === 405 || /XML-RPC server accepts POST/i.test(await r.text()))
-        add("low", "XML-RPC is enabled", "xmlrpc.php accepts requests; attackers use it for password guessing at scale.", "Disable XML-RPC unless the Jetpack app or a remote publisher needs it.");
+        add("low", "logins", "XML-RPC is enabled", "xmlrpc.php accepts requests; attackers use it for password guessing at scale.", "Disable XML-RPC unless the Jetpack app or a remote publisher needs it.");
     } catch {}
   }
 
   // 4. Libraries and server software with known end-of-life or vulnerable versions.
   const jq = has("jQuery");
   if (jq?.version && cmp(jq.version, "3.5.0") < 0)
-    add("medium", `jQuery ${jq.version} has known XSS vulnerabilities`, "Versions before 3.5.0 are affected by CVE-2020-11022 and CVE-2020-11023.", "Update jQuery to the current 3.x release, or update the theme/plugins that bundle it.");
+    add("medium", "software", `jQuery ${jq.version} has known XSS vulnerabilities`, "Versions before 3.5.0 are affected by CVE-2020-11022 and CVE-2020-11023.", "Update jQuery to the current 3.x release, or update the theme/plugins that bundle it.");
   const php = has("PHP");
   if (php?.version) {
     const cycles = await json("https://endoflife.date/api/php.json");
     const cycle = cycles?.find(c => php.version.startsWith(c.cycle + "."));
     if (cycle && cycle.eol && new Date(cycle.eol) < new Date())
-      add("high", `PHP ${php.version} no longer gets security fixes`, `PHP ${cycle.cycle} reached end of life on ${cycle.eol}.`, "Ask the host to move the site to a supported PHP version, after testing on staging.");
+      add("high", "server", `PHP ${php.version} no longer gets security fixes`, `PHP ${cycle.cycle} reached end of life on ${cycle.eol}.`, "Ask the host to move the site to a supported PHP version, after testing on staging.");
   }
   const leaky = tech.filter(t => ["Web server", "Language"].includes(t.category) && t.version);
   if (leaky.length)
-    add("low", "Server software versions are advertised", leaky.map(t => t.name + " " + t.version).join(", ") + " is visible in response headers.", "Hide version numbers in the server and PHP configuration.");
+    add("low", "server", "Server software versions are advertised", leaky.map(t => t.name + " " + t.version).join(", ") + " is visible in response headers.", "Hide version numbers in the server and PHP configuration.");
 
   // 5. Browser security headers.
   const hdr = n => res.headers.get(n);
-  if (!hdr("strict-transport-security")) add("low", "No HSTS header", "Browsers aren't told to always use HTTPS for this site.", "Add Strict-Transport-Security: max-age=31536000; includeSubDomains.");
-  if (!hdr("content-security-policy")) add("low", "No Content Security Policy", "A CSP limits what an injected script can do, such as card skimming.", "Start with a report-only CSP, review reports, then enforce it.");
-  if (!hdr("x-frame-options") && !/frame-ancestors/i.test(hdr("content-security-policy") || "")) add("low", "Pages can be framed by other sites", "Without frame protection, the site can be embedded for clickjacking.", "Add X-Frame-Options: SAMEORIGIN or a CSP frame-ancestors rule.");
-  if (!hdr("x-content-type-options")) add("low", "No X-Content-Type-Options header", "Browsers may guess file types, which can turn uploads into scripts.", "Add X-Content-Type-Options: nosniff.");
+  if (!hdr("strict-transport-security")) add("low", "website", "No HSTS header", "Browsers aren't told to always use HTTPS for this site.", "Add Strict-Transport-Security: max-age=31536000; includeSubDomains.");
+  if (!hdr("content-security-policy")) add("low", "website", "No Content Security Policy", "A CSP limits what an injected script can do, such as card skimming.", "Start with a report-only CSP, review reports, then enforce it.");
+  if (!hdr("x-frame-options") && !/frame-ancestors/i.test(hdr("content-security-policy") || "")) add("low", "website", "Pages can be framed by other sites", "Without frame protection, the site can be embedded for clickjacking.", "Add X-Frame-Options: SAMEORIGIN or a CSP frame-ancestors rule.");
+  if (!hdr("x-content-type-options")) add("low", "website", "No X-Content-Type-Options header", "Browsers may guess file types, which can turn uploads into scripts.", "Add X-Content-Type-Options: nosniff.");
 
   // 6. Email spoofing protection for the domain.
   const domain = finalHost.replace(/^www\./, "");
   const txt = await dnsTxt(domain);
   const dmarc = (await dnsTxt("_dmarc." + domain)).find(t => /^v=DMARC1/i.test(t));
-  if (!txt.some(t => /^v=spf1/i.test(t))) add("medium", "No SPF record", "Nothing tells mail servers which services may send email as " + domain + ".", "Publish an SPF record listing your email providers.");
-  if (!dmarc) add("medium", "No DMARC policy", "Anyone can send email that appears to come from " + domain + ", a common invoice-fraud trick.", "Publish a DMARC record, start with p=none and reports, then move to quarantine.");
-  else if (/p=none/i.test(dmarc)) add("low", "DMARC is in monitor-only mode", "Spoofed email is reported but still delivered.", "Review DMARC reports, then move the policy to quarantine or reject.");
+  if (!txt.some(t => /^v=spf1/i.test(t))) add("medium", "email", "No SPF record", "Nothing tells mail servers which services may send email as " + domain + ".", "Publish an SPF record listing your email providers.");
+  if (!dmarc) add("medium", "email", "No DMARC policy", "Anyone can send email that appears to come from " + domain + ", a common invoice-fraud trick.", "Publish a DMARC record, start with p=none and reports, then move to quarantine.");
+  else if (/p=none/i.test(dmarc)) add("low", "email", "DMARC is in monitor-only mode", "Spoofed email is reported but still delivered.", "Review DMARC reports, then move the policy to quarantine or reject.");
 
   const weight = {high: 15, medium: 7, low: 2, info: 0};
   const score = Math.max(0, 100 - findings.reduce((s, f) => s + weight[f.sev], 0));

@@ -48,9 +48,14 @@ for (const t of ["WordPress 6.1.1 is out of date", "Contact Form 7 plugin 5.6 is
 assert.ok(!titles.includes("WooCommerce plugin"), "current plugin flagged as outdated");
 assert.ok(!titles.includes("No SPF record"), "SPF present but flagged");
 assert.equal(r.findings[0].sev, "high", "findings not sorted by severity");
+assert.ok(r.findings.every(f => ["website", "software", "logins", "email", "server"].includes(f.area)), "finding without a map area");
 assert.ok(r.score < 40 && r.grade === "F", "score " + r.score);
 assert.ok(requested.length <= 50, "over the free-plan subrequest budget: " + requested.length);
 assert.ok(requested.every(([, ua]) => ua?.startsWith("GhostOpSiteCheck/")), "requests must identify the scanner");
+
+// Bot-protection page is reported, not scanned.
+routes["https://guarded.test/"] = [403, "<title>Just a moment...</title>", {"cf-mitigated": "challenge"}];
+assert.match((await scan("guarded.test")).error, /bot protection/);
 
 // HTTP handler: bad input, CORS for the allowed site.
 const env = {ALLOWED_ORIGINS: "https://security.ghostop.ai"};

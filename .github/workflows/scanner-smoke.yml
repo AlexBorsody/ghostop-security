@@ -1,0 +1,18 @@
+# Runs the scanner against real public websites (homepage-level, passive) to catch real-world misses.
+name: Scanner live smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [free-site-scanner]
+    paths: ["scanner/**", ".github/workflows/scanner-smoke.yml"]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scanner/smoke.mjs wordpress.org wpbeginner.com techcrunch.com allbirds.com squarespace.com wix.com example.com ghostop.ai probookingdesk.com
