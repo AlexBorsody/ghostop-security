@@ -1,0 +1,17 @@
+# Cloudflare Worker for the free website check. Deployed by .github/workflows/deploy-scanner.yml.
+# A separate Worker keeps this report independent of the plain-report deployment.
+name = "ghostop-public-scanner"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Sites allowed to call the scanner from a browser (comma separated).
+ALLOWED_ORIGINS = "https://security.ghostop.ai"
+# Exact hostnames whose owners have approved publishing the full report, including any www alias.
+VERIFIED_HOSTS = ""
+
+# Per-IP rate limit: 10 scans per minute.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
