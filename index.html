@@ -8,8 +8,9 @@
     <meta name="theme-color" content="#182638">
     <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
     <link rel="canonical" href="https://security.ghostop.ai/">
-    <link rel="stylesheet" href="assets/site.css?v=20261205-bizmap">
+    <link rel="stylesheet" href="assets/site.css?v=20261206-scan">
     <script type="module" src="assets/console.js?v=20261205-bizmap"></script>
+    <script type="module" src="assets/scan.js?v=20261206-scan"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -22,6 +23,7 @@
         </a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-controls="mainMenu" aria-expanded="false" aria-label="Open navigation"><span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <div class="navlinks" id="mainMenu">
+          <a href="#site-check">Free scan</a>
           <a href="#platforms">Platforms</a>
           <a href="#demo">Security console</a>
           <a href="#solutions">Services</a><a href="#case-studies">Case studies</a><a href="#engagements">Pricing</a>
@@ -46,6 +48,22 @@
           </div>
         </div>
       </div>
+      <section id="site-check">
+        <div class="wrap scan-wrap">
+          <div class="kicker">Free website check</div>
+          <h2>See what your website shows attackers.</h2>
+          <p>Enter a website address. We look only at what any visitor's browser can see: the platform and plugins it runs, whether they're out of date, its security headers and whether your email domain can be spoofed. Nothing on the site is tested or changed.</p>
+          <form id="scanForm" class="scan-form" data-endpoint="">
+            <label for="scanUrl">Website address</label>
+            <div class="scan-row">
+              <input id="scanUrl" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourbusiness.com" required>
+              <button class="btn primary" type="submit">Scan website</button>
+            </div>
+            <label class="scan-ok"><input type="checkbox" name="ok" required> I own this website or have permission to check it.</label>
+          </form>
+          <div id="scanResult" class="scan-result" aria-live="polite"></div>
+        </div>
+      </section>
       <section id="platforms" class="paper">
         <div class="wrap">
           <h2>What we protect</h2>

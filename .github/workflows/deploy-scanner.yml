@@ -1,0 +1,30 @@
+# Tests and deploys the free website scanner (scanner/worker.js) to Cloudflare Workers.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" template) and CLOUDFLARE_ACCOUNT_ID.
+name: Deploy scanner
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scanner/**", ".github/workflows/deploy-scanner.yml"]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Offline scanner test
+        run: node scanner/test.mjs
+      - name: Deploy to Cloudflare Workers
+        if: env.HAS_TOKEN == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: scanner
+          wranglerVersion: "4"
