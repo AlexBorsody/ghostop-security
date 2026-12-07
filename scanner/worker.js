@@ -138,7 +138,7 @@ export async function scan(host) {
       ]);
       const version = readme?.match(/^stable tag:\s*([\d.]+)/im)?.[1] || null;
       // WordPress.org names are marketing titles with entities ("Foo &#8211; Bar for WordPress"): decode, keep the part before the dash.
-      const name = info?.name ? info.name.replace(/&amp;/g, "&").replace(/&#8211;|&#8212;/g, " – ").replace(/<[^>]+>|&[a-z#0-9]+;/g, "").split(/ [–|:-] /)[0].trim().replace(/^(.{36}\S*).+$/, "$1…")
+      const name = info?.name ? info.name.replace(/&amp;/g, "&").replace(/&#8211;|&#8212;/g, " – ").replace(/<[^>]+>|&[a-z#0-9]+;/g, "").split(/ [–|:-] /)[0].trim().replace(/^(.{36}\S*)\s.+$/, "$1…")
         : slug.replace(/-/g, " ").replace(/^./, c => c.toUpperCase());
       // Merge with a page-level detection of the same product (e.g. WooCommerce) instead of listing it twice.
       const plugin = Object.assign(has(name) || tech[tech.push({name, category: "WordPress plugin"}) - 1], {version, latest: info?.version || null});
