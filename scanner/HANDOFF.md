@@ -8,7 +8,7 @@ Goal: deploy the scanner Worker to Cloudflare, point the homepage form at it, ve
 - `scanner/wrangler.toml`: Worker name `ghostop-scanner`, `ALLOWED_ORIGINS=https://security.ghostop.ai`, per-IP rate limit binding `LIMITER`.
 - `scanner/test.mjs` (offline test) and `scanner/smoke.mjs` (live test on real sites).
 - `assets/scan.js` + `#site-check` section in `index.html`: the form and the plain report (findings table, technology table).
-- `.github/workflows/deploy-scanner.yml`: runs the test, then deploys when the repo has Cloudflare secrets. Runs on push to `main` or `free-site-scanner` when `scanner/**` changes.
+- `.github/workflows/deploy-scanner.yml`: runs the test, then deploys when the repo has Cloudflare secrets. Runs on push to `main` or `scanner-plain` when `scanner/**` changes.
 
 ## Step 1. Cloudflare token (Alex does this in the Cloudflare dashboard, works on a phone)
 1. dash.cloudflare.com → person icon (top right) → Profile → API Tokens → Create Token → template **Edit Cloudflare Workers** → Use template.
