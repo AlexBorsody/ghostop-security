@@ -1,6 +1,6 @@
 # Finish the free website check (handoff)
 
-Repo: `AlexBorsody/ghostop-security` · Branch: `free-site-scanner` · PR: #2
+Repo: `AlexBorsody/ghostop-security` · Branch: `scanner-plain` · PR: #4 (merge #3 first)
 Goal: deploy the scanner Worker to Cloudflare, point the homepage form at it, verify, merge after Alex approves.
 
 ## What's already built (don't rebuild)
@@ -22,7 +22,7 @@ No domain is needed. Skip "Add a domain".
 **A. GitHub Actions (no computer needed).**
 - GitHub → repo → Settings → Secrets and variables → Actions → New repository secret:
   `CLOUDFLARE_API_TOKEN` = token, `CLOUDFLARE_ACCOUNT_ID` = account ID.
-- Trigger a deploy: Actions tab → "Deploy scanner" → Run workflow (branch `free-site-scanner`), or push any small change under `scanner/` to the branch.
+- Trigger a deploy: Actions tab → "Deploy scanner" → Run workflow (branch `scanner-plain`), or push any small change under `scanner/` to the branch.
 - Open the run log, step "Deploy to Cloudflare Workers". Copy the URL it prints: `https://ghostop-scanner.<subdomain>.workers.dev`.
 
 **B. Shell with Node 22.**
@@ -45,7 +45,7 @@ Expect JSON with `"grade"`, a `tech` list including WordPress, and `findings`. A
 ## Step 4. Point the homepage form at it
 In `index.html`, find `<form id="scanForm" class="scan-form" data-endpoint="">` and set
 `data-endpoint="https://ghostop-scanner.<subdomain>.workers.dev"` (no trailing slash).
-Bump the cache version on the `assets/scan.js?v=` tag in `index.html`. Commit to `free-site-scanner`.
+Bump the cache version on the `assets/scan.js?v=` tag in `index.html`. Commit to `scanner-plain`.
 
 ## Step 5. Test before merging
 - `node scanner/test.mjs` must print PASS.
@@ -54,7 +54,7 @@ Bump the cache version on the `assets/scan.js?v=` tag in `index.html`. Commit to
 - If the browser console shows a CORS error, the page origin isn't in `ALLOWED_ORIGINS` in `scanner/wrangler.toml`. Add it (comma separated), redeploy.
 
 ## Step 6. Merge
-Ask Alex before merging PR #2 (it changes the live homepage). After merging, open `https://security.ghostop.ai/?scan=wordpress.org` and confirm the report loads.
+Ask Alex before merging PR #3, then PR #4 (it changes the live homepage). After merging, open `https://security.ghostop.ai/?scan=wordpress.org` and confirm the report loads.
 
 ## Rules for this site
 - No em dashes anywhere on the site.

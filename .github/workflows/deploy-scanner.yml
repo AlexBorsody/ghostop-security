@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     # The Worker is backend only, so deploying from the PR branch doesn't change the live site.
-    branches: [main, free-site-scanner]
+    branches: [main, scanner-plain]
     paths: ["scanner/**", ".github/workflows/deploy-scanner.yml"]
 permissions:
   contents: read

@@ -3,7 +3,7 @@ name: Scanner live smoke test
 on:
   workflow_dispatch:
   push:
-    branches: [free-site-scanner]
+    branches: [scanner-plain]
     paths: ["scanner/**", ".github/workflows/scanner-smoke.yml"]
 permissions:
   contents: read
