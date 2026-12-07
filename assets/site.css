@@ -110,8 +110,8 @@ details p { margin-top: 10px; }
 .hero-copy .primary { background: #2356a1; color: white; border-color: #2356a1; }
 .hero-copy .primary:hover { background: #194481; }
 .hero-copy .secondary { background: transparent; color: #224b81; border-color: #8597b0; }
-.hero-photo { min-height: 400px; position: relative; overflow: hidden; background: #92836d; }
-.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.hero-photo { min-height: 400px; position: relative; overflow: hidden; background: #061424; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero-copy .fine { margin-top: 18px; }
 .paper h2, #founder h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.048em; }
 .paper h2 { margin: 0 0 24px; }
@@ -450,3 +450,10 @@ header .navlinks a { white-space:nowrap; }
   #site-check .scan-map { height:380px; border-right:0; border-bottom:1px solid var(--edge); }
   #site-check .scan-panel { max-height:none; }
 }
+
+/* Additional report sections use the existing scanner palette. */
+#site-check .scan-evidence { margin-top:18px; border-top:1px solid #2a3f5a; padding-top:14px; overflow-wrap:anywhere; }
+#site-check .scan-evidence p, #site-check .scan-evidence li { margin:6px 0; color:#c4d0de; }
+#site-check .scan-evidence a { color:#95c8ff; text-decoration:underline; }
+#site-check .scan-evidence summary { cursor:pointer; font-weight:650; }
+#site-check .scan-evidence input { display:block; max-width:100%; margin-top:6px; }

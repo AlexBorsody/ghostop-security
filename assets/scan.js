@@ -1,3 +1,5 @@
+import {readOwnerEvidence} from "./owner-checks.mjs";
+
 // Free website check: sends the address to the scanner Worker (scanner/worker.js) and draws the report
 // on the same business map as the demo console. Scanner data comes from third-party sites, so it is
 // only ever written with textContent.
@@ -28,6 +30,60 @@ function findingItem(f) {
   const li = el("li", undefined, "sev-" + f.sev);
   li.append(el("span", sevLabel[f.sev], "sev"), el("strong", f.title), el("p", f.detail), el("p", "Fix: " + f.fix, "fix"));
   return li;
+}
+
+function breachSection(r) {
+  const box = el("section", undefined, "scan-evidence");
+  const history = r.breachHistory;
+  const source = el("a", "Have I Been Pwned");
+  source.href = "https://haveibeenpwned.com/";
+  const attribution = el("p", "Public breach records from ");
+  attribution.append(source, ".");
+  box.append(el("h4", "Website breach history"), attribution);
+  if (history?.status !== "checked") box.append(el("p", "Public breach history is unavailable for this report."));
+  else if (!history.incidents.length) box.append(el("p", "No verified service breach listed for " + history.domain + "."));
+  else {
+    const list = el("ul");
+    for (const item of history.incidents) list.append(el("li", item.date + " · " + item.title));
+    box.append(list);
+  }
+  return box;
+}
+
+function ownerSection(host) {
+  const box = el("details", undefined, "scan-evidence");
+  box.append(el("summary", "Check company email, country traffic, and WordPress access"));
+  const provider = el("a", "Verify your domain with Have I Been Pwned");
+  provider.href = "https://haveibeenpwned.com/DomainSearch";
+  const note = el("p", "To see which company email addresses appeared in third-party breaches, ");
+  note.append(provider, ".");
+  const instructions = el("p", "For a private review, open the Cloudflare custom ruleset for this zone, HTTP request logs (JSON or NDJSON), a sanitized signed-out WordPress HAR, or a GhostOp breach summary. Files stay in this browser tab. Shared links contain only the public scan.");
+  const label = el("label", "Choose an evidence file");
+  const input = el("input");
+  input.type = "file";
+  input.accept = ".json,.ndjson,.jsonl,.har,application/json";
+  label.append(input);
+  const status = el("p");
+  status.setAttribute("role", "status");
+  const panels = new Map();
+  input.addEventListener("change", async () => {
+    const file = input.files[0];
+    if (!file) return;
+    input.disabled = true;
+    try {
+      if (file.size > 8 * 1024 * 1024) throw new Error("Choose a file smaller than 8 MB.");
+      const result = readOwnerEvidence(await file.text(), host);
+      const panel = panels.get(result.kind) || el("div");
+      const list = el("ul");
+      for (const line of result.lines) list.append(el("li", line));
+      panel.replaceChildren(el("h4", result.title), list);
+      if (!panels.has(result.kind)) { panels.set(result.kind, panel); box.append(panel); }
+      status.textContent = "Private review updated.";
+    } catch (error) { status.textContent = error instanceof SyntaxError ? "This file is not valid JSON, NDJSON, or HAR." : error.message; }
+    finally { input.disabled = false; input.value = ""; }
+  });
+  box.append(note, instructions, label, status);
+  return box;
 }
 
 function report(r) {
@@ -141,7 +197,7 @@ function report(r) {
   cta.append(el("p", "This free check only sees what's public. A full assessment also covers logins, backups, payments, staff devices and email accounts."), link);
 
   out.dataset.tone = r.grade <= "B" ? "good" : r.grade === "C" ? "fair" : "poor";
-  out.replaceChildren(head, board, el("h4", "Built with"), stack, cta);
+  out.replaceChildren(head, board, el("h4", "Built with"), stack, breachSection(r), ownerSection(r.host), cta);
 }
 
 async function run(url) {
@@ -159,6 +215,8 @@ async function run(url) {
     const data = await res.json();
     if (data.error) throw new Error(data.error);
     report(data);
+    // Keep the address bar shareable after a manual scan as well as on a shared visit.
+    history.replaceState(null, "", location.pathname + "?scan=" + encodeURIComponent(data.host) + "#site-check");
   } catch (error) {
     out.replaceChildren(el("p", error.message || "The scan didn't finish. Try again in a minute.", "scan-msg"));
   } finally {
@@ -167,7 +225,15 @@ async function run(url) {
   }
 }
 
-form.addEventListener("submit", event => { event.preventDefault(); run(form.url.value.trim()); });
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const address = new URL(location.href);
+  if (address.searchParams.has("scan")) {
+    address.searchParams.delete("scan");
+    history.replaceState(null, "", address);
+  }
+  run(form.url.value.trim());
+});
 // Shared report links (?scan=example.com) open the section and run the scan straight away.
 const shared = new URLSearchParams(location.search).get("scan");
 if (shared) {

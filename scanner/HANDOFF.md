@@ -70,3 +70,15 @@ Ask Alex before merging PR #2 (it changes the live homepage). After merging, ope
 
 ## Later (version 2)
 Known-vulnerability lookups per plugin version via the Wordfence Intelligence v3 feed (needs a free Wordfence.com API key). The feed is large: build a slim index in a scheduled GitHub Action, not per scan.
+
+## Breach history and private owner checks
+
+The public report looks up verified service breaches for the exact scanned hostname (ignoring a leading www) in the [Have I Been Pwned catalogue](https://haveibeenpwned.com/). Historical incidents do not affect the website grade. Staff accounts can be exposed in breaches of unrelated services.
+
+Domain owners can verify their email domain in the [HIBP dashboard](https://haveibeenpwned.com/DomainSearch). To import a private employee exposure count, use a verified domain and an appropriately licensed HIBP API key in the local environment. For customer-domain monitoring, HIBP offers MSP access on Pro and Enterprise. Run this outside the site repository so customer reports are never accidentally published:
+
+```sh
+node /path/to/ghostop-security/scanner/breach-summary.mjs yourdomain.com > owner-summary.json
+```
+
+Set `HIBP_API_KEY` via your secret manager. The command writes totals only. The scanner's private review accepts the summary, a Cloudflare zone custom WAF ruleset export (phase `http_request_firewall_custom`), Cloudflare HTTP logs (fields `ClientRequestHost`, `ClientCountry`, `SecurityAction`, `EdgeResponseStatus`), or a sanitized HAR from a signed-out WordPress visit. Load one file at a time. Country-only rules are distinguished from compound rules; traffic counts show observed actions. A HAR can distinguish a sign-in redirect from a dashboard-shaped response, but its status alone cannot prove access. The browser keeps these imports in memory. The share URL only reruns the public scan.

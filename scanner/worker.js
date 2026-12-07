@@ -103,6 +103,17 @@ async function homepage(host) {
   throw new Error("Homepage redirect leaves site or exceeds limit");
 }
 
+// Public catalogue records describe the breached service. They do not identify staff accounts.
+async function publicBreachHistory(domain) {
+  const records = await json("https://haveibeenpwned.com/api/v3/breaches?domain=" + encodeURIComponent(domain));
+  if (!Array.isArray(records)) return {domain, status: "unavailable", incidents: []};
+  const incidents = records.filter(b => b?.IsVerified === true && !b.IsFabricated && !b.IsRetired && !b.IsSpamList &&
+    !b.IsMalware && typeof b.Domain === "string" && b.Domain.toLowerCase() === domain &&
+    typeof b.Title === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.BreachDate))
+    .map(b => ({title: b.Title, date: b.BreachDate})).sort((a, b) => b.date.localeCompare(a.date));
+  return {domain, status: "checked", incidents};
+}
+
 export async function scan(host, verifiedHosts = []) {
   const findings = [], tech = [];
   // area = which system on the report map the finding belongs to (website, software, logins, email, server).
@@ -192,14 +203,18 @@ export async function scan(host, verifiedHosts = []) {
   // 5. Browser security headers.
   const hdr = n => res.headers.get(n);
   if (!hdr("strict-transport-security")) add("low", "website", "No HSTS header", "Browsers aren't told to always use HTTPS for this site.", "Add Strict-Transport-Security: max-age=31536000; includeSubDomains.");
+  else if (/(?:^|;)\s*max-age\s*=\s*"?0+"?\s*(?:;|$)/i.test(hdr("strict-transport-security")))
+    add("low", "website", "HSTS is disabled", "The HTTPS response sets max-age to zero, which clears this site's HSTS policy.", "After confirming HTTPS works, configure a positive HSTS max-age.");
   if (!hdr("content-security-policy")) add("low", "website", "No Content Security Policy", "A CSP limits what an injected script can do, such as card skimming.", "Start with a report-only CSP, review reports, then enforce it.");
   if (!hdr("x-frame-options") && !/frame-ancestors/i.test(hdr("content-security-policy") || "")) add("low", "website", "Pages can be framed by other sites", "Without frame protection, the site can be embedded for clickjacking.", "Add X-Frame-Options: SAMEORIGIN or a CSP frame-ancestors rule.");
   if (!hdr("x-content-type-options")) add("low", "website", "No X-Content-Type-Options header", "Browsers may guess file types, which can turn uploads into scripts.", "Add X-Content-Type-Options: nosniff.");
 
   // 6. Email spoofing protection for the domain.
   const domain = finalHost.replace(/^www\./, "");
-  const txt = await dnsTxt(domain);
-  const dmarc = (await dnsTxt("_dmarc." + domain)).find(t => /^v=DMARC1/i.test(t));
+  const [txt, dmarcRecords, breachHistory] = await Promise.all([
+    dnsTxt(domain), dnsTxt("_dmarc." + domain), publicBreachHistory(domain)
+  ]);
+  const dmarc = dmarcRecords.find(t => /^v=DMARC1/i.test(t));
   if (!txt.some(t => /^v=spf1/i.test(t))) add("medium", "email", "No SPF record", "Nothing tells mail servers which services may send email as " + domain + ".", "Publish an SPF record listing your email providers. If the domain never sends email, publish v=spf1 -all.");
   if (!dmarc) add("medium", "email", "No DMARC policy", "Anyone can send email that appears to come from " + domain + ", a common invoice-fraud trick.", "Publish a DMARC record, start with p=none and reports, then move to quarantine.");
   else if (/p=none/i.test(dmarc)) add("low", "email", "DMARC is in monitor-only mode", "Spoofed email is reported but still delivered.", "Review DMARC reports, then move the policy to quarantine or reject.");
@@ -209,7 +224,7 @@ export async function scan(host, verifiedHosts = []) {
   const grade = score >= 90 ? "A" : score >= 80 ? "B" : score >= 65 ? "C" : score >= 50 ? "D" : "F";
   const order = ["high", "medium", "low", "info"];
   findings.sort((a, b) => order.indexOf(a.sev) - order.indexOf(b.sev));
-  return {host: finalHost, scope: verified ? "verified" : "public", scannedAt: new Date().toISOString(), score, grade, tech, findings};
+  return {host: finalHost, breachHistory, scope: verified ? "verified" : "public", scannedAt: new Date().toISOString(), score, grade, tech, findings};
 }
 
 export default {
@@ -232,11 +247,14 @@ export default {
     const verifiedHosts = (env.VERIFIED_HOSTS || "").split(",").map(h => h.trim().toLowerCase()).filter(Boolean);
     // A configuration change must not serve a report cached under the previous verification scope.
     const cache = globalThis.caches?.default;
-    const key = new Request("https://cache.local/v2/" + host + "?enrolled=" + encodeURIComponent(verifiedHosts.join(",")));
+    const key = new Request("https://cache.local/v3/" + host + "?enrolled=" + encodeURIComponent(verifiedHosts.join(",")));
     const hit = cache && await cache.match(key);
     if (hit) return reply(await hit.json());
     const result = await scan(host, verifiedHosts);
-    if (cache && !result.error) ctx.waitUntil(cache.put(key, new Response(JSON.stringify(result), {headers: {"cache-control": "max-age=3600"}})));
+    if (cache && !result.error) {
+      const ttl = result.breachHistory.status === "checked" ? 3600 : 60;
+      ctx.waitUntil(cache.put(key, new Response(JSON.stringify(result), {headers: {"cache-control": "max-age=" + ttl}})));
+    }
     return reply(result, result.error ? 502 : 200);
   }
 };

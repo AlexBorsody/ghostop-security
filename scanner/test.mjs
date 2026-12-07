@@ -2,6 +2,8 @@
 // Run: node scanner/test.mjs
 import assert from "node:assert/strict";
 import worker, { scan, target } from "./worker.js";
+import {readOwnerEvidence} from "../assets/owner-checks.mjs";
+import {breachSummary} from "./breach-summary.mjs";
 
 const page = `<html><head><meta name="generator" content="WordPress 6.1.1">
 <link rel="stylesheet" href="https://shop.test/wp-includes/css/dist/block-library/style.min.css?ver=6.1.1">
@@ -22,6 +24,9 @@ const routes = {
   "https://cloudflare-dns.com/dns-query?name=shop.test&type=TXT": [200, {Answer: [{data: '"v=spf1 include:_spf.google.com ~all"'}]}],
   "https://cloudflare-dns.com/dns-query?name=_dmarc.shop.test&type=TXT": [200, {}]
 };
+const catalogue = "https://haveibeenpwned.com/api/v3/breaches?domain=shop.test";
+const incident = {Domain: "shop.test", IsVerified: true, Title: "Shop", BreachDate: "2024-01-15"};
+routes[catalogue] = [200, [incident, {...incident, Domain: "other.test"}, {...incident, IsVerified: false}, {...incident, IsFabricated: true}]];
 const requested = [];
 globalThis.fetch = async (url, init = {}) => {
   url = String(url); requested.push([url, init.headers?.["user-agent"]]);
@@ -65,7 +70,7 @@ assert.equal(res.status, 400);
 res = await worker.fetch(new Request("https://w.test/scan?url=shop.test", {headers: {origin: "https://security.ghostop.ai"}}), env, {waitUntil() {}});
 assert.equal(res.status, 200);
 assert.equal(res.headers.get("access-control-allow-origin"), "https://security.ghostop.ai");
-// The public handler uses only homepage and email DNS, even when a caller claims verification.
+// The public handler uses only homepage, email DNS and the public breach catalogue, even when a caller claims verification.
 const publicResult = await res.json();
 assert.equal(publicResult.scope, "public");
 assert.ok(publicResult.tech.some(t => t.name === "WordPress"));
@@ -74,11 +79,61 @@ requested.length = 0;
 await worker.fetch(new Request("https://w.test/scan?url=shop.test&verified=true"), env, {});
 const publicRequestCount = requested.length;
 assert.ok(requested.every(([url]) => ["https://shop.test/", "http://shop.test/"].includes(url)
-  || url.startsWith("https://cloudflare-dns.com/dns-query?")));
+  || url === catalogue || url.startsWith("https://cloudflare-dns.com/dns-query?")));
+assert.deepEqual(publicResult.breachHistory, {domain: "shop.test", status: "checked", incidents: [{title: "Shop", date: "2024-01-15"}]});
+routes[catalogue] = [429, "rate limit"];
+const unavailable = await scan("shop.test");
+assert.equal(unavailable.breachHistory.status, "unavailable");
+assert.equal(unavailable.score, publicResult.score);
+routes[catalogue] = [200, []];
+routes["https://shop.test/"][2]["strict-transport-security"] = "max-age=0; includeSubDomains";
+const noIncidents = await scan("shop.test");
+assert.equal(noIncidents.breachHistory.status, "checked");
+assert.equal(noIncidents.breachHistory.incidents.length, 0);
+assert.ok(noIncidents.findings.some(f => f.title === "HSTS is disabled"));
 routes["https://redirect.test/"] = [302, "", {location: "https://shop.test/"}];
 assert.ok((await scan("redirect.test", ["redirect.test"])).error);
 routes["https://www.shop.test/"] = [301, "", {location: "https://shop.test/"}];
 assert.equal((await scan("www.shop.test", ["www.shop.test"])).scope, "public");
 assert.equal((await scan("www.shop.test", ["www.shop.test", "shop.test"])).scope, "verified");
+// Private imports describe only the supplied evidence for this hostname.
+const evidence = input => readOwnerEvidence(JSON.stringify(input), "shop.test");
+const rule = (expression, action = "block") => ({expression, action});
+const rules = evidence({result: {kind: "zone", phase: "http_request_firewall_custom", rules: [
+  rule('(ip.src.country in {"CN" "RU"})'), rule('ip.src.country eq "RU"', "managed_challenge"),
+  rule('not (ip.src.country eq "US")'), {...rule('ip.src.country eq "CA"'), enabled: false}
+]}});
+assert.ok(rules.lines.some(line => line.includes("China (CN): block rule")));
+assert.ok(rules.lines.some(line => line.includes("Russia (RU): block and challenge")));
+assert.ok(rules.lines.some(line => line.includes("1 country-based rule")));
+assert.ok(!rules.lines.some(line => line.includes("(US)") || line.includes("(CA)")));
+const log = {ClientRequestHost: "shop.test", ClientCountry: "CN", EdgeResponseStatus: 403, SecurityAction: "block"};
+const ndjson = [log, {...log, SecurityAction: "managedChallenge"}, {...log, SecurityAction: "", EdgeResponseStatus: 200},
+  {...log, ClientRequestHost: "www.shop.test"}].map(row => JSON.stringify(row)).join("\n");
+const traffic = readOwnerEvidence(ndjson, "shop.test");
+assert.match(traffic.lines[0], /1 blocked, 1 challenged, 1 HTTP 2xx/);
+assert.match(traffic.lines[1], /no requests/);
+assert.throws(() => readOwnerEvidence(ndjson, "other.test"), /No country traffic/);
+const entry = (path, response) => ({request: {method: "GET", url: "https://shop.test" + path}, response});
+const har = evidence({log: {entries: [
+  entry("/wp-admin/", {status: 302, headers: [null, {name: "Location", value: "/wp-login.php"}]}),
+  entry("/wp-admin/", {status: 200, content: {text: "Plain page"}}),
+  entry("/wp-admin/", {status: 200, content: {text: '<div id="wpbody-content"><div id="adminmenu"></div></div>'}}),
+  entry("/wp-login.php", {status: 200, content: {text: '<form id="loginform"></form>'}})
+]}});
+for (const outcome of ["redirected to WordPress sign-in", "inconclusive", "dashboard interface displayed", "sign-in form displayed"])
+  assert.ok(har.lines.some(line => line.includes(outcome)));
+const privateSummary = await breachSummary("shop.test", "dummy", async (url, init) => {
+  assert.equal(url, "https://haveibeenpwned.com/api/v3/breacheddomain/shop.test");
+  assert.equal(init.redirect, "error");
+  return Response.json({"example-user": ["A", "B"], "another-user": ["B"]});
+});
+assert.equal(privateSummary.affectedAddresses, 2);
+assert.equal(privateSummary.breachCount, 2);
+assert.ok(!JSON.stringify(privateSummary).includes("example-user"));
+assert.equal(evidence(privateSummary).kind, "staff");
+assert.throws(() => readOwnerEvidence(JSON.stringify(privateSummary), "other.test"), /must match/);
+assert.equal((await breachSummary("shop.test", "dummy", async () => new Response(null, {status: 404}))).affectedAddresses, 0);
+await assert.rejects(breachSummary("shop.test", "dummy", async () => new Response(null, {status: 403})), /HTTP 403/);
 if (process.env.OUT) (await import("node:fs")).writeFileSync(process.env.OUT, JSON.stringify(r));
 console.log(`PASS · ${r.tech.length} technologies, ${r.findings.length} findings, score ${r.score} (${r.grade}), ${verifiedRequestCount} verified requests, ${publicRequestCount} public requests`);
