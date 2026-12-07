@@ -3,9 +3,11 @@
 Repo: `AlexBorsody/ghostop-security` · Branch: `free-site-scanner` · PR: #2
 Goal: deploy the scanner Worker to Cloudflare, point the homepage form at it, verify, merge after Alex approves.
 
+Deployed Worker for PR #2: `https://ghostop-public-scanner.asborsody.workers.dev`. Its name is separate from the plain-report Worker.
+
 ## What's already built (don't rebuild)
 - `scanner/worker.js`: Cloudflare Worker. `GET /scan?url=example.com` returns JSON `{host, score, grade, tech[], findings[]}`. Passive only.
-- `scanner/wrangler.toml`: Worker name `ghostop-scanner`, `ALLOWED_ORIGINS=https://security.ghostop.ai`, per-IP rate limit binding `LIMITER`.
+- `scanner/wrangler.toml`: Worker name `ghostop-public-scanner`, `ALLOWED_ORIGINS=https://security.ghostop.ai`, per-IP rate limit binding `LIMITER`.
 - `scanner/test.mjs` (offline test) and `scanner/smoke.mjs` (live test on real sites).
 - `assets/scan.js` + `#site-check` section in `index.html`: the form and the map-style report.
 - `.github/workflows/deploy-scanner.yml`: runs the test, then deploys when the repo has Cloudflare secrets. Runs on push to `main` or `free-site-scanner` when `scanner/**` changes.
@@ -23,7 +25,7 @@ No domain is needed. Skip "Add a domain".
 - GitHub → repo → Settings → Secrets and variables → Actions → New repository secret:
   `CLOUDFLARE_API_TOKEN` = token, `CLOUDFLARE_ACCOUNT_ID` = account ID.
 - Trigger a deploy: Actions tab → "Deploy scanner" → Run workflow (branch `free-site-scanner`), or push any small change under `scanner/` to the branch.
-- Open the run log, step "Deploy to Cloudflare Workers". Copy the URL it prints: `https://ghostop-scanner.<subdomain>.workers.dev`.
+- Open the run log, step "Deploy to Cloudflare Workers". Copy the URL it prints: `https://ghostop-public-scanner.<subdomain>.workers.dev`.
 
 **B. Shell with Node 22.**
 ```
@@ -39,12 +41,12 @@ npx wrangler@4 deploy
 - Auth error: the token needs the "Edit Cloudflare Workers" template, scoped to the right account.
 
 ## Step 3. Verify the Worker
-Open in a browser: `https://ghostop-scanner.<subdomain>.workers.dev/scan?url=wordpress.org`
+Open in a browser: `https://ghostop-public-scanner.<subdomain>.workers.dev/scan?url=wordpress.org`
 Expect JSON with `"grade"`, a `tech` list including WordPress, and `findings`. Also try `url=localhost` and expect a 400 error message.
 
 ## Step 4. Point the homepage form at it
 In `index.html`, find `<form id="scanForm" class="scan-form" data-endpoint="">` and set
-`data-endpoint="https://ghostop-scanner.<subdomain>.workers.dev"` (no trailing slash).
+`data-endpoint="https://ghostop-public-scanner.<subdomain>.workers.dev"` (no trailing slash).
 Bump the cache version on the `assets/scan.js?v=` tag in `index.html`. Commit to `free-site-scanner`.
 
 ## Step 5. Test before merging
