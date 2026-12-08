@@ -37,7 +37,6 @@ CSS = ("<style>.post{max-width:760px}.post h1{font-size:clamp(32px,4.4vw,48px);l
 def page(title, desc, url, body, extra=""):
     head = re.sub(r"<title>[^<]*</title>", f"<title>{html.escape(title)} | {SITE}</title>", top, count=1)
     head = head.replace("</head>", f'<meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{url}">'
-                        f'<link rel="alternate" type="application/rss+xml" title="{SITE} blog" href="{BASE}/feed.xml">'
                         f'<meta property="og:site_name" content="{SITE}"><meta property="og:title" content="{html.escape(title)}">'
                         f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}">{extra}{CSS}</head>', 1)
     return head + f'<main id="main"><section><div class="wrap post">{body}</div></section></main>' + bottom
@@ -46,6 +45,9 @@ def meta(text, key):
     m = re.search(rf"^{key}:\s*(.+)$", text, re.M)
     return m.group(1).strip() if m else ""
 
+def category_path(label):
+    return "/blog/category/" + re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-") + "/"
+
 posts = []
 for d in sorted((ROOT / "blog").glob("*/")):
     if not (d / "body.html").exists():
@@ -53,40 +55,60 @@ for d in sorted((ROOT / "blog").glob("*/")):
     url = f"{BASE}/blog/{d.name}/"
     head, body = (d / "body.html").read_text(encoding="utf-8").split("-->", 1)
     p = dict(title=meta(head, "title"), desc=meta(head, "description"), date=meta(head, "date"), url=url, slug=d.name, body=body.strip())
+    category = meta(head, "category")
+    tags = [tag.strip() for tag in meta(head, "tags").split(",") if tag.strip()]
+    p.update(category=category, tags=tags)
+    category_link = f' · <a href="{category_path(category)}">{html.escape(category)}</a>' if category else ""
     # Link previews: the post's cover.png when it has one, otherwise a small text card (the site has no PNG logo).
     img = url + "cover.png" if (d / "cover.png").exists() else ""
     org = {"@type": "Organization", "name": SITE, "url": BASE + "/", "logo": {"@type": "ImageObject", "url": BASE + "/assets/shield.svg"}}
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
           "datePublished": p["date"], "dateModified": p["date"], "mainEntityOfPage": url, "author": org, "publisher": org}
+    if category: ld["articleSection"] = category
+    if tags: ld["keywords"] = tags
     if img: ld["image"] = img
     extra = (f'<meta property="og:type" content="article"><meta property="article:published_time" content="{p["date"]}">'
              + (f'<meta property="og:image" content="{img}">' if img else "")
              + f'<meta name="twitter:card" content="{"summary_large_image" if img else "summary"}">'
              + f'<script type="application/ld+json">{json.dumps(ld).replace("</", "<\\/")}</script>')
-    article = (f'<p class="kicker"><a href="/blog/">Blog</a> · <time datetime="{p["date"]}">{p["date"]}</time></p>'
+    article = (f'<p class="kicker"><a href="/blog/">Blog</a> · <time datetime="{p["date"]}">{p["date"]}</time>{category_link}</p>'
                f'<h1>{html.escape(p["title"])}</h1><article>{p["body"]}</article>'
                f'<p><a class="btn primary" href="{MAIL}">Ask for a free 15-minute check</a></p>')
     (d / "index.html").write_text(page(p["title"], p["desc"], url, article, extra), encoding="utf-8")
     posts.append(p)
 posts.sort(key=lambda p: p["date"], reverse=True)
 
-cards = "".join(f'<div class="entry"><time datetime="{p["date"]}">{p["date"]}</time><h2><a href="/blog/{p["slug"]}/">{html.escape(p["title"])}</a></h2>'
+def render_cards(posts):
+    return "".join(f'<div class="entry"><time datetime="{p["date"]}">{p["date"]}</time><h2><a href="/blog/{p["slug"]}/">{html.escape(p["title"])}</a></h2>'
                 f'<p>{html.escape(p["desc"])}</p></div>' for p in posts)
+categories = sorted({p["category"] for p in posts if p["category"]})
+category_nav = " · ".join(f'<a href="{category_path(c)}">{html.escape(c)}</a>' for c in categories)
+category_files = set()
+for category in categories:
+    route = category_path(category)
+    file = ROOT / route.strip("/") / "index.html"
+    file.parent.mkdir(parents=True, exist_ok=True)
+    matching = [p for p in posts if p["category"] == category]
+    content = f'<p><a href="/blog/">Blog</a></p><h1>{html.escape(category)}</h1>{render_cards(matching)}'
+    file.write_text(page(category, f"{category} articles from {SITE}.", BASE + route, content), encoding="utf-8")
+    category_files.add(str(file))
+cards = render_cards(posts)
 listing = (f'<p class="kicker">Blog</p><h1>Security notes for small businesses.</h1>'
-           f'<p>How small businesses actually get hacked, and what to fix first. <a href="/feed.xml">RSS feed</a></p>{cards or "<p>First post coming soon.</p>"}')
+           f'<p>How small businesses actually get hacked, and what to fix first. <a href="/feed.xml">RSS feed</a> · {category_nav}</p>{cards or "<p>First post coming soon.</p>"}')
 (ROOT / "blog/index.html").write_text(page("Blog", "Plain-English security notes for small businesses and practices.", f"{BASE}/blog/", listing), encoding="utf-8")
 
 def rfc(d): return format_datetime(datetime.fromisoformat(d).replace(hour=12, tzinfo=timezone.utc))
 items = "".join(f"<item><title>{html.escape(p['title'])}</title><link>{p['url']}</link><guid>{p['url']}</guid>"
                 f"<pubDate>{rfc(p['date'])}</pubDate><description>{html.escape(p['desc'])}</description>"
-                f"<content:encoded><![CDATA[{p['body']}]]></content:encoded></item>" for p in posts[:50])
+                 + "".join(f"<category>{html.escape(label)}</category>" for label in [p["category"], *p["tags"]] if label)
+                + f"<content:encoded><![CDATA[{p['body']}]]></content:encoded></item>" for p in posts[:50])
 (ROOT / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>'
                                f'<atom:link href="{BASE}/feed.xml" rel="self" type="application/rss+xml"/><language>en-us</language><title>{SITE} blog</title>'
                                f"<link>{BASE}/blog/</link><description>Articles from {SITE}.</description>{items}</channel></rss>\n", encoding="utf-8")
 
 # Sitemap: every tracked index.html plus the posts just built; lastmod tells crawlers which posts are new.
 pages = subprocess.run(["git", "ls-files", "*index.html"], capture_output=True, text=True).stdout.split()
-pages = sorted(set(pages) | {f"blog/{p['slug']}/index.html" for p in posts} | {"blog/index.html"})
+pages = sorted(set(pages) | {f"blog/{p['slug']}/index.html" for p in posts} | {"blog/index.html"} | category_files)
 dates = {f"blog/{p['slug']}/index.html": p["date"] for p in posts}
 urls = "".join(f"<url><loc>{BASE}/{f[:-len('index.html')]}</loc>" + (f"<lastmod>{dates[f]}</lastmod>" if f in dates else "") + "</url>" for f in pages)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
