@@ -32,7 +32,14 @@ CSS = ("<style>.post{max-width:760px}.post h1{font-size:clamp(32px,4.4vw,48px);l
        ".post h2{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;margin:34px 0 10px}.post h2 a{text-decoration:none}"
        ".post p,.post ul,.post ol,.post figure{margin:0 0 16px;color:var(--muted)}.post li{margin:0 0 6px}"
        ".post a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}.post a.btn{text-decoration:none}.post a.btn.primary{color:#06121f}.post .entry h2{margin:6px 0 8px}"
-       ".post img{max-width:100%;height:auto}.post figcaption,.post time{font-size:14px}.post .entry{border-top:1px solid var(--edge);padding-top:18px}</style>")
+       ".post img{max-width:100%;height:auto}.post figcaption,.post time{font-size:14px}.post .entry{border-top:1px solid var(--edge);padding-top:18px}"
+       # Blog index header (owner request, 2026-12-08): one faint circuit-trace texture, full width, fading out downward.
+       "html{overflow-x:clip}.blog-head{position:relative;padding:8px 0 4px}.blog-head>*{position:relative}"
+       ".blog-head:before{content:'';position:absolute;top:-80px;bottom:-24px;left:calc(50% - 50vw);right:calc(50% - 50vw);"
+       "background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23a8c9ff' stroke-opacity='.22' stroke-width='1.2'%3E"
+       "%3Cpath d='M0 40h46l14 14h40M100 54v46l20 20h40M20 160v-40l14-14h26M60 0v22l18 18M120 0v18M160 90h-24l-10 10'/%3E"
+       "%3Cg fill='%23a8c9ff' fill-opacity='.35' stroke='none'%3E%3Ccircle cx='100' cy='54' r='2.5'/%3E%3Ccircle cx='60' cy='106' r='2.5'/%3E%3Ccircle cx='78' cy='40' r='2.5'/%3E%3Ccircle cx='126' cy='100' r='2.5'/%3E%3C/g%3E%3C/svg%3E\");"
+       "-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent);pointer-events:none}</style>")
 
 def page(title, desc, url, body, extra=""):
     head = re.sub(r"<title>[^<]*</title>", f"<title>{html.escape(title)} | {SITE}</title>", top, count=1)
@@ -93,7 +100,7 @@ for category in categories:
     file.write_text(page(category, f"{category} articles from {SITE}.", BASE + route, content), encoding="utf-8")
     category_files.add(str(file))
 cards = render_cards(posts)
-listing = (f'<p class="kicker">Blog</p><h1>Security notes for small businesses.</h1>'
+listing = (f'<div class="blog-head"><p class="kicker">Blog</p><h1>GhostSec blog</h1></div>'
            f'<p>How small businesses actually get hacked, and what to fix first. <a href="/feed.xml">RSS feed</a> · {category_nav}</p>{cards or "<p>First post coming soon.</p>"}')
 (ROOT / "blog/index.html").write_text(page("Blog", "Plain-English security notes for small businesses and practices.", f"{BASE}/blog/", listing), encoding="utf-8")
 
@@ -103,7 +110,7 @@ items = "".join(f"<item><title>{html.escape(p['title'])}</title><link>{p['url']}
                  + "".join(f"<category>{html.escape(label)}</category>" for label in [p["category"], *p["tags"]] if label)
                 + f"<content:encoded><![CDATA[{p['body']}]]></content:encoded></item>" for p in posts[:50])
 (ROOT / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>'
-                               f'<atom:link href="{BASE}/feed.xml" rel="self" type="application/rss+xml"/><language>en-us</language><title>{SITE} blog</title>'
+                               f'<atom:link href="{BASE}/feed.xml" rel="self" type="application/rss+xml"/><language>en-us</language><title>GhostSec blog</title>'
                                f"<link>{BASE}/blog/</link><description>Articles from {SITE}.</description>{items}</channel></rss>\n", encoding="utf-8")
 
 # Sitemap: every tracked index.html plus the posts just built; lastmod tells crawlers which posts are new.
