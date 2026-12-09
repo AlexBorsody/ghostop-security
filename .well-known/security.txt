@@ -1,0 +1,5 @@
+# GhostOp Security vulnerability disclosure contact (RFC 9116).
+Contact: mailto:leads@ghostop.ai
+Expires: 2027-12-08T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://security.ghostop.ai/.well-known/security.txt

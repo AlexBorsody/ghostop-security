@@ -335,3 +335,10 @@ header .navlinks a { white-space:nowrap; }
   .security-module p { font-size: .81rem; line-height: 1.4; }
   .module-plate { height: clamp(105px,30vw,150px); }
 }
+
+/* Latest field notes (homepage): plain dated list, Trail of Bits style. */
+#latest .latest { list-style:none; margin:10px 0 14px; padding:0; border-top:1px solid var(--edge); }
+#latest .latest li { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; padding:12px 0; border-bottom:1px solid var(--edge); }
+#latest .latest time { font:13px var(--mono); color:var(--muted); min-width:92px; }
+#latest .latest .tag { font-size:12px; padding:2px 8px; border:1px solid var(--edge); border-radius:999px; color:var(--muted); }
+#latest .latest a { font-weight:600; }
