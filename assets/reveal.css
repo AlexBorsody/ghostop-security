@@ -1,0 +1,24 @@
+/* Elements are visible by default, including without script or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="title"].reveal-enter {
+    animation: headline-enter 640ms cubic-bezier(.2,.75,.2,1) backwards;
+  }
+  [data-reveal="image"].reveal-enter {
+    animation: image-unveil 780ms cubic-bezier(.2,.8,.25,1) backwards;
+  }
+  @keyframes headline-enter {
+    from { clip-path: inset(-.12em -.12em 88%); translate: 0 .36em; }
+    to { clip-path: inset(-.12em); translate: 0 0; }
+  }
+  @keyframes image-unveil {
+    from { clip-path: inset(0 0 72% 0); opacity: .65; }
+    to { clip-path: inset(0); opacity: 1; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tools-view figure img, .module-plate svg, .case-study img {
+      transition: scale 420ms cubic-bezier(.2,.7,.3,1);
+    }
+    .tools-view figure:hover img, .security-module:is(:hover,:focus-within) .module-plate svg,
+    .case-study:is(:hover,:focus-within) img { scale: 1.025; }
+  }
+}

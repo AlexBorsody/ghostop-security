@@ -13,3 +13,9 @@
   .mobile-tabs a:is(:focus-visible,[aria-current]) { color: #ffd39c; }
   .mobile-tabs a[aria-current]::before { content: ""; position: absolute; top: 0; width: 24px; height: 3px; background: #ff9b52; left: calc(50% - 12px); }
 }
+
+/* A short entrance on navigation leaves links, deep links and browser history native. */
+@media (prefers-reduced-motion: no-preference) {
+  main { animation: site-page-in 240ms ease-out backwards; }
+  @keyframes site-page-in { from { opacity: .7; } to { opacity: 1; } }
+}
