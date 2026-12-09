@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>If your web agency closed on Friday, who could renew your domain? | GhostOp Security</title>
+    <meta name="theme-color" content="#182638">
+    <link rel="icon" href="/assets/shield.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/site.css?v=20261208-plates">
+  <link rel="alternate" type="application/rss+xml" title="GhostOp Security blog" href="https://security.ghostop.ai/feed.xml">
+<link rel="stylesheet" href="/assets/mobile-tabs.css">
+<meta name="description" content="Run a read-only handoff drill to find your registrar, verify who controls renewal and spot recovery email that depends on the domain itself."><link rel="canonical" href="https://security.ghostop.ai/blog/who-can-renew-your-domain/"><meta property="og:site_name" content="GhostOp Security"><meta property="og:title" content="If your web agency closed on Friday, who could renew your domain?"><meta property="og:description" content="Run a read-only handoff drill to find your registrar, verify who controls renewal and spot recovery email that depends on the domain itself."><meta property="og:url" content="https://security.ghostop.ai/blog/who-can-renew-your-domain/"><meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-08"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "If your web agency closed on Friday, who could renew your domain?", "description": "Run a read-only handoff drill to find your registrar, verify who controls renewal and spot recovery email that depends on the domain itself.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": "https://security.ghostop.ai/blog/who-can-renew-your-domain/", "author": {"@type": "Organization", "name": "GhostOp Security", "url": "https://security.ghostop.ai/", "logo": {"@type": "ImageObject", "url": "https://security.ghostop.ai/assets/shield.svg"}}, "publisher": {"@type": "Organization", "name": "GhostOp Security", "url": "https://security.ghostop.ai/", "logo": {"@type": "ImageObject", "url": "https://security.ghostop.ai/assets/shield.svg"}}, "articleSection": "Account security", "keywords": ["domain registration", "account recovery", "vendor handoff"]}</script><link rel="stylesheet" href="/blog/copy-note.css"><script defer src="/blog/copy-note.js"></script><style>.post{max-width:760px}.post h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.03em}.post h2{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;margin:34px 0 10px}.post h2 a{text-decoration:none}.post p,.post ul,.post ol,.post figure{margin:0 0 16px;color:var(--muted)}.post li{margin:0 0 6px}.post a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}.post a.btn{text-decoration:none}.post a.btn.primary{color:#06121f}.post .entry h2{margin:6px 0 8px}.post img{max-width:100%;height:auto}.post figcaption,.post time{font-size:14px}.post .entry{border-top:1px solid var(--edge);padding-top:18px}</style></head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <nav class="wrap" aria-label="Main navigation">
+        <a class="brand" href="/">
+          <img src="/assets/shield.svg" width="36" height="36" alt="">
+          <span>GhostOp <i>Security</i>
+          </span>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-controls="mainMenu" aria-expanded="false" aria-label="Open navigation"><span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span></button>
+        <div class="navlinks" id="mainMenu"><a href="/blog/">Blog</a>
+          <a href="/#site-check">Free scan</a>
+          <a href="/#platforms">Platforms</a>
+          <a href="/#demo">Security console</a>
+          <a href="/#solutions">Services</a><a href="/#case-studies">Case studies</a><a href="/#engagements">Pricing</a>
+          <a href="/#about">About us</a>
+          <a href="mailto:leads@ghostop.ai?subject=GhostOp%20Security%20assessment">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main"><section><div class="wrap post"><p class="kicker"><a href="/blog/">Blog</a> · <time datetime="2026-12-08">2026-12-08</time> · <a href="/blog/category/account-security/">Account security</a></p><h1>If your web agency closed on Friday, who could renew your domain?</h1><article><p>Your office can edit its homepage and pay its hosting invoice. That still leaves a question for the person who signs the checks: who can renew the name customers type to reach you? Editing a page, managing DNS and renewing a domain can sit in three different accounts.</p>
+<p>Try this with the person who would cover for your usual administrator on a Friday afternoon. Leave the live settings alone. The point is to find out what that person can prove with the access they already have.</p>
+<h2>Start with a blank browser tab</h2>
+<ol>
+<li><strong>Find the registrar.</strong> Look up your domain using <a href="https://lookup.icann.org/">ICANN Lookup</a>. For a .com, look for the registrar name. You may recognize the reseller on your invoice instead. Public contact details can be hidden. The lookup identifies where to ask and does not prove your business controls the account.</li>
+<li><strong>Open the account directly.</strong> Use the registrar or reseller’s official sign-in page. Have an authorized business representative locate the domain, registration contact, renewal setting, expiry date and where billing notices go. If only the agency can show those details, record that dependency. A paid hosting invoice alone does not answer the question.</li>
+<li><strong>Follow the recovery route on paper.</strong> Suppose email on your own domain stopped working. Where would a registrar recovery message go? Who has an authorized second factor or access to the recovery method? If every route ends at the unavailable mailbox or at a former contractor’s phone, you found the gap. You can discover it without triggering a reset, changing DNS or sharing passwords.</li>
+</ol>
+<h2>What a passing handoff looks like</h2>
+<p>Imagine a shop whose owner can see auto-renew is on, but the recovery address belongs to the designer who set it up. The finance manager has the receipt. Neither person can recover the account if the owner loses her phone. The actionable finding is specific: “The designer is our only recovery contact.”</p>
+<p>While the current contact is reachable, use the registrar’s supported process to put control with the business. Give the agency the access its work requires. Where supported, use named accounts, multifactor authentication and a business-controlled recovery route that still works during a domain outage. Keep any recovery codes in the approved credential vault. In the handoff note, record only the registrar, renewal date, responsible person, backup contact and when access was last checked.</p>
+<p>ICANN’s <a href="https://www.icann.org/en/system/files/files/registering-need-help-domain-name-15feb23-en.pdf">2023 registrar and reseller guide</a> explains who can resolve registration problems. Its security advisory committee covers independent contact addresses and account recovery in <a href="https://www.icann.org/en/groups/ssac/documents/sac-044-en.pdf">its guide to protecting registration accounts</a>. If a provider handles your backups too, give that handoff its own test: <a href="/blog/restore-one-file/">ask them to restore one ordinary file</a>.</p>
+<figure class="copy-note">
+<figcaption>Domain renewal handoff</figcaption>
+<ol class="copy-body">
+<li>Find [domain] in the company’s registrar or reseller account. Record the provider, expiry date and whether automatic renewal is on.</li>
+<li>Identify who receives billing notices and who is authorized to manage the registration if the main administrator is away.</li>
+<li>Trace the recovery route with business email unavailable. Record who can use it, the date checked and any gap. Leave DNS and account settings unchanged during the drill.</li>
+</ol>
+</figure></article><p><a class="btn primary" href="mailto:leads@ghostop.ai?subject=GhostOp%20Security%20free%2015-minute%20check">Ask for a free 15-minute check</a></p></div></section></main>
+    <footer class="wrap footer">
+      <span>GhostOp Security</span>
+      <a href="https://ghostop.ai">A GhostOp Company</a>
+      <!-- Blog link (owner, 2026-12-08): build_blog.py copies this footer onto every blog page. -->
+      <a href="/blog/">Blog</a>
+    </footer>
+  <script>
+    // Responsive disclosure navigation. Without JS, links remain available.
+    (() => {
+      const nav = document.querySelector("header nav");
+      const toggle = document.getElementById("menuToggle");
+      const menu = document.getElementById("mainMenu");
+      const compact = matchMedia("(max-width: 1100px)");
+      function setOpen(open, restoreFocus = false) {
+        const expanded = compact.matches && open;
+        nav.classList.toggle("menu-open", expanded);
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", expanded ? "Close navigation" : "Open navigation");
+        menu.inert = compact.matches && !expanded;
+        if (restoreFocus) toggle.focus();
+      }
+      nav.classList.add("menu-enhanced");
+      setOpen(false);
+      toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+      menu.addEventListener("click", event => { if (event.target.closest("a") && compact.matches) setOpen(false, true); });
+      document.addEventListener("keydown", event => { if (event.key === "Escape" && nav.classList.contains("menu-open")) setOpen(false, true); });
+      document.addEventListener("click", event => { if (!nav.contains(event.target) && nav.classList.contains("menu-open")) setOpen(false); });
+      compact.addEventListener("change", () => setOpen(false));
+    })();
+    // Open the corresponding simulated console view.
+    document.querySelectorAll("[data-demo-view]").forEach(button => button.addEventListener("click", () => {
+      const view = Array.from(document.querySelectorAll("[data-view]")).find(item => item.dataset.view === button.dataset.demoView);
+      if (view?.getAttribute("aria-pressed") !== "true") view?.click();
+      document.getElementById("demo").scrollIntoView();
+    }));
+    // Case studies link to existing fictional dashboard profiles.
+    document.querySelectorAll("[data-demo-profile]").forEach(button => button.addEventListener("click", () => {
+      const select = document.getElementById("tenant");
+      select.value = button.dataset.demoProfile;
+      select.dispatchEvent(new Event("change"));
+      document.querySelector('[data-view="Overview"]')?.click();
+      document.getElementById("demo").scrollIntoView();
+    }));
+    </script>
+  <nav class="mobile-tabs" aria-label="Quick navigation">
+      <a href="/#site-check"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5M8 10.5h5"/></svg>Scan</a>
+      <a href="/#services"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12s3.5-6.5 9-6.5 9 6.5 9 6.5-3.5 6.5-9 6.5S3 12 3 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>Blind spots</a>
+      <a href="/#demo"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 9l2.5 2-2.5 2m5 0h4"/></svg>Console</a>
+      <a href="/#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Contact</a>
+    </nav>
+  <script src="/assets/mobile-tabs.js" defer></script>
+  </body>
+</html>

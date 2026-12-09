@@ -1,0 +1,38 @@
+article figure.copy-note { --note-bg: #223247; --note-accent: #b3d3ff; --note-text: #f0f3f8; }
+/* Article takeaway, also readable in full-text RSS without these styles. */
+article figure.copy-note {
+  margin: 2rem 0;
+  padding: 1rem 1.25rem;
+  border-inline-start: 3px solid var(--note-accent);
+  background: var(--note-bg);
+  color: var(--note-text);
+}
+article .copy-note figcaption {
+  margin: 0 0 .65rem;
+  color: var(--note-accent);
+  font: 650 1.1rem/1.35 system-ui, sans-serif;
+}
+article .copy-note .copy-body {
+  margin: 0;
+  color: inherit;
+}
+article .copy-note ol { padding-inline-start: 1.4rem; }
+article .copy-note p, article .copy-note li {
+  margin: 0 0 .55rem;
+  color: inherit;
+}
+article .copy-note .copy-body > :last-child { margin-bottom: 0; }
+article .copy-note button {
+  margin-top: .9rem;
+  padding: .45rem .85rem;
+  min-height: 44px;
+  border: 1px solid var(--note-accent);
+  border-radius: .35rem;
+  background: transparent;
+  color: var(--note-accent);
+  font: 600 .9rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+article .copy-note button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+article .copy-note .copy-status { margin-inline-start: .6rem; font-size: .9rem; }
+@media print { .copy-note button, .copy-status { display: none; } }

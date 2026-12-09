@@ -7,6 +7,7 @@ title: Post title
 description: One-sentence summary under 160 characters
 date: YYYY-MM-DD
 -->
+For a copyable takeaway, add a figure.copy-note with a figcaption and a .copy-body (paragraphs or an ordered list).
 The script wraps each body in this site's header and footer (taken from index.html), and rebuilds blog/<slug>/index.html,
 blog/index.html, feed.xml (full-text RSS), sitemap.xml and robots.txt. It adds link-preview tags and BlogPosting JSON-LD.
 An optional blog/<slug>/cover.png (1200x630) becomes the post's link-preview image."""
@@ -71,6 +72,8 @@ for d in sorted((ROOT / "blog").glob("*/")):
              + (f'<meta property="og:image" content="{img}">' if img else "")
              + f'<meta name="twitter:card" content="{"summary_large_image" if img else "summary"}">'
              + f'<script type="application/ld+json">{json.dumps(ld).replace("</", "<\\/")}</script>')
+    if '<figure class="copy-note">' in body:
+        extra += '<link rel="stylesheet" href="/blog/copy-note.css"><script defer src="/blog/copy-note.js"></script>'
     article = (f'<p class="kicker"><a href="/blog/">Blog</a> · <time datetime="{p["date"]}">{p["date"]}</time>{category_link}</p>'
                f'<h1>{html.escape(p["title"])}</h1><article>{p["body"]}</article>'
                f'<p><a class="btn primary" href="{MAIL}">Ask for a free 15-minute check</a></p>')
