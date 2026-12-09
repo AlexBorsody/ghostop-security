@@ -1,6 +1,6 @@
 // Business-map console: the sample business is drawn as one picture; each system around the
 // building is a tappable spot tinted by its worst open finding. All data is fictional (samples.js).
-import { samples, evidence } from "./samples.js";
+import { samples, evidence } from "./samples.js?v=20261208-recheck";
 
 const byId = id => document.getElementById(id);
 const tenant = byId("tenant"), map = byId("map"), panel = byId("panel"), scanButton = byId("scan");
@@ -76,6 +76,9 @@ function findingItem(issue, session, showArea) {
   head.append(el("span", isOpen(issue, session) ? issue.priority : "Fixed", "pill"), el("strong", issue.title));
   const area = spots.find(s => s[0] === issue.area);
   item.append(head, el("span", issue.platform + " · " + issue.owner + (showArea && area ? " · " + area[1] : ""), "meta"), el("p", issue.action));
+  const verification = el("details");
+  verification.append(el("summary", "What closes this finding?"), el("p", issue.verification));
+  item.append(verification);
   const fixed = !isOpen(issue, session);
   const button = el("button", fixed ? "Reopen" : "Mark fixed", "fix" + (fixed ? " undo" : ""));
   button.type = "button";
@@ -171,7 +174,7 @@ byId("export").addEventListener("click", () => {
     "Last simulated scan: " + (session.lastScan ? session.lastScan.time.toISOString() + " | " + session.lastScan.open + " open at scan time" : "Not run"),
     "", "NEXT DECISIONS", ...priorities.map(issue => issue.owner + ": " + issue.action),
     ...(priorities.length ? [] : ["All simulated findings are resolved. Review their evidence before the next assessment."]),
-    "", "FINDING REGISTER", ...ordered.map(issue => [issue.title, issue.platform, issue.priority, state(issue, session), issue.owner, issue.action].join(" | ")),
+    "", "FINDING REGISTER", "Finding | System | Priority | Status | Owner | Action | Verification", ...ordered.map(issue => [issue.title, issue.platform, issue.priority, state(issue, session), issue.owner, issue.action, issue.verification].join(" | ")),
     "", "BASELINE EVIDENCE"
   ];
   for (const [title,, headers, field] of Object.values(evidence)) lines.push("", title, headers.join(" | "), ...sample[field].map(row => row.join(" | ")));

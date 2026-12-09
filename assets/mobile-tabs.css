@@ -1,0 +1,15 @@
+.mobile-tabs { display: none; }
+@media screen and (max-width: 760px) {
+  html { scroll-padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  nav.mobile-tabs {
+    position: fixed; z-index: 12; inset: auto 0 0; display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr)); align-items: stretch;
+    gap: 0; min-height: 0; padding: 0 max(6px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(6px, env(safe-area-inset-left));
+    background: #102638; color: #e2ebf0; border-top: 1px solid #456174;
+  }
+  .mobile-tabs a { position: relative; display: grid; place-content: center; justify-items: center; gap: 3px; min-height: 58px; color: inherit; text-decoration: none; font: 600 11px/1.2 system-ui,sans-serif; }
+  .mobile-tabs svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+  .mobile-tabs a:is(:focus-visible,[aria-current]) { color: #ffd39c; }
+  .mobile-tabs a[aria-current]::before { content: ""; position: absolute; top: 0; width: 24px; height: 3px; background: #ff9b52; left: calc(50% - 12px); }
+}

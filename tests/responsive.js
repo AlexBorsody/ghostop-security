@@ -67,12 +67,17 @@ async function testViewport(width, height) {
     }
     doc.querySelector(".bm-building").click();
     check(byId("panel").textContent.includes("Fix first"),"Overview missing");
+    const verification = byId("panel").querySelector(".bm-finding details");
+    verification.querySelector("summary").click();
+    const checkText = verification.querySelector("p").textContent;
+    check(verification.open && checkText.length > 20, "Missing verification step for " + key);
     const firstFix = byId("panel").querySelector(".fix");
     const id = firstFix.id;
     firstFix.click();
     check(String(metrics())===String([expected[0]+8,1]),"Resolution metrics mismatch for " + key);
     byId("export").click();
     const content = await report;
+    check(content.includes(checkText), "Export missing verification step for " + key);
     check(filename === "ghostop-"+key+"-simulated-report.txt","Wrong file name");
     for (const label of ["SIMULATED EXECUTIVE REPORT","NEXT DECISIONS"," | Resolved | ","Posture "+(expected[0]+8)+"/100","AI tool register","Readiness evidence"])
       check(content.includes(label),"Report missing " + label);
@@ -104,10 +109,14 @@ async function testViewport(width, height) {
     check(disclosure.open && disclosure.querySelector(".logos").getBoundingClientRect().width > 0, "Platforms did not expand.");
     disclosure.querySelector("summary").click();
   }
+  const quick = doc.querySelector(".mobile-tabs");
+  check(quick.getBoundingClientRect().height > 0 === (width <= 760), "Quick navigation breakpoint");
+  check(quick.querySelectorAll("a").length === 4 && [...quick.querySelectorAll("a")].every(a => byId(a.hash.slice(1))), "Quick navigation destinations");
+  check(doc.querySelectorAll(".module-plate use").length === 9, "Service illustrations missing");
   const address = doc.querySelector("#contact .contact-email").textContent.trim();
   const mailLinks = [...doc.querySelectorAll('a[href^="mailto:"]')];
   check(mailLinks.length >= 3 && mailLinks.every(link => link.href.split("?")[0] === "mailto:" + address), "Contact email mismatch.");
-  check(doc.querySelectorAll('.hero img[src^="assets/photos/"], .case-photo').length === 4, "Stock photos missing.");
+  check(doc.querySelectorAll('.hero img[src*="business-cutaway"], .case-photo').length === 4, "Homepage illustrations or case photos missing.");
   check(doc.getElementById("about").contains(doc.getElementById("founder")), "Legacy founder link does not reach About.");
   check(/all data and scans are simulated/i.test(doc.getElementById("demo").textContent), "Simulation label missing.");
   const speakingPhotos = [...doc.querySelectorAll("#about figure a img")];

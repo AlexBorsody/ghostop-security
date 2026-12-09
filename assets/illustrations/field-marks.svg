@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="engrave" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#50a6ad"/><path d="M0 4.5h5" stroke="#16394b" stroke-width="1.5"/></pattern>
+    <pattern id="ink" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#e8d9ac"/><circle cx="2" cy="2" r="1" fill="#748a7f"/></pattern>
+  </defs>
+  <!-- Each plate depicts a different object an owner or technician would recognize. -->
+  <symbol id="exposure" viewBox="0 0 128 96">
+    <g stroke="#78cbd0" stroke-width="2" stroke-linejoin="round"><path d="m16 66 46-24 49 22-45 25z" fill="url(#engrave)"/><path d="m25 59 38-19 38 18-37 20z" fill="#102c40"/><ellipse cx="64" cy="58" rx="27" ry="12" fill="none"/><ellipse cx="64" cy="58" rx="13" ry="6" fill="none"/><path d="M64 59V22m0 37 26-12" fill="none"/><path d="M45 21q17-15 37 0m-31 6q13-11 24 0" fill="none" stroke="#eddebb" stroke-width="4"/></g><circle cx="64" cy="32" r="5" fill="#ff9751"/>
+  </symbol>
+  <symbol id="patches" viewBox="0 0 128 96">
+    <g stroke="#18394b" stroke-width="2" stroke-linejoin="round"><path d="m21 25 67-10 9 43-67 11z" fill="url(#ink)"/><path d="m27 30 56-9 7 33-57 9z" fill="#174053"/><path d="m30 69 67-11 20 10-68 15-31-10z" fill="url(#engrave)"/><path d="m18 73 31 10 68-15v5L48 88 18 78z" fill="#73bfc5"/></g><path d="m45 40 22-4m-20 11 14-2" stroke="#86d1cf" stroke-width="3"/><path d="m67 44 6 4 9-14" fill="none" stroke="#ff9751" stroke-width="4"/>
+  </symbol>
+  <symbol id="identity" viewBox="0 0 128 96">
+    <g stroke="#163a4b" stroke-width="2.4" stroke-linejoin="round"><path d="m37 27 48-10 9 58-48 11z" fill="url(#engrave)"/><path d="m31 25 47-9 11 55-47 11z" fill="url(#ink)"/><path d="m48 25 14-3 1 4-14 3z" fill="#143649"/><circle cx="57" cy="44" r="7" fill="#163b4e"/><path d="M46 65q0-22 20-17l6 11z" fill="#387d88"/><path d="m77 42 10-5 9 6-3 9-6 2-10 17-6-3 11-17z" fill="#ff9751"/></g>
+  </symbol>
+  <symbol id="mail" viewBox="0 0 128 96">
+    <g stroke="#17384a" stroke-width="2.4" stroke-linejoin="round"><path d="m31 31 76-11-4 45-76 13z" fill="url(#engrave)"/><path d="m22 37 75-11-4 44-74 13z" fill="url(#ink)"/><path d="m22 37 34 20 41-31m-77 54 29-31m43 21L69 48" fill="none"/><circle cx="84" cy="59" r="12" fill="#ff9751"/><path d="m80 59 3 4 6-9" fill="none" stroke-width="3"/></g>
+  </symbol>
+  <symbol id="payments" viewBox="0 0 128 96">
+    <g stroke="#14394a" stroke-width="2" stroke-linejoin="round"><path d="m42 29 41-11 17 44-45 19-23-14z" fill="url(#engrave)"/><path d="m42 25 39-9 14 43-42 17-16-10z" fill="url(#ink)"/><path d="m49 31 28-7 5 14-29 8z" fill="#194459"/><path d="m49 52 23-7m-21 13 23-7m-20 13 18-6" fill="none" stroke-width="3"/><path d="m77 48 8-3 3 9-8 3z" fill="#ff9751"/><path d="m47 22-3-12 25-6 5 13" fill="#e9d9b3"/><path d="m49 13 15-4m-14 8 12-3" fill="none"/></g>
+  </symbol>
+  <symbol id="backups" viewBox="0 0 128 96">
+    <g stroke="#163849" stroke-width="2" stroke-linejoin="round"><path d="m24 57 44-14 35 15-44 19z" fill="#8bc5c4"/><path d="m24 57 35 20 44-19v9L59 87 24 67z" fill="url(#engrave)"/><path d="m24 40 44-15 35 16-44 18z" fill="#e9dbb7"/><path d="m24 40 35 19 44-18v10L59 70 24 50z" fill="url(#engrave)"/><path d="m24 24 44-15 35 16-44 18z" fill="url(#ink)"/><path d="m24 24 35 19 44-18v10L59 54 24 34z" fill="#508c95"/></g><path d="m69 42 11-5m-11 22 11-5m-11 23 11-5" stroke="#ff9751" stroke-width="3"/>
+  </symbol>
+  <symbol id="ai" viewBox="0 0 128 96">
+    <g stroke="#6fbfc2" stroke-width="2.3" fill="none"><path d="m21 61 19-9-9-17 15-7m39-12 8 10-9 6m15 24 12 7-18 9m-52-3 9 8-16 8"/><path d="m29 48 35-22 39 19-36 23z" fill="url(#engrave)"/><path d="m29 48 38 20 36-23v8L67 76 29 56z" fill="#215469"/><path d="m36 34 29-18 31 15-30 20z" fill="url(#ink)"/><path d="M36 36v8m30 10v7m30-28v8" stroke-dasharray="2 3"/></g><path d="m56 32 9-6 11 5-10 7z" fill="#ff9751"/>
+  </symbol>
+  <symbol id="evidence" viewBox="0 0 128 96">
+    <g stroke="#15384a" stroke-width="2.2" stroke-linejoin="round"><path d="m23 34 25-5 8 5 42-10 4 47-69 16z" fill="url(#engrave)"/><path d="m36 23 45-10 9 51-45 11z" fill="url(#ink)"/><path d="m45 34 28-6m-26 13 28-6m-26 13 17-4" fill="none"/><path d="m28 56 74-17-4 33-66 16z" fill="#65b3b8"/><circle cx="84" cy="57" r="11" fill="#ff9751"/><path d="m78 57 4 3 7-9" fill="none" stroke-width="3"/></g>
+  </symbol>
+  <symbol id="retest" viewBox="0 0 128 96">
+    <g stroke="#16394c" stroke-width="2.3" stroke-linejoin="round"><path d="m26 35 64-14 7 48-66 15z" fill="url(#engrave)"/><path d="m22 29 64-13 7 47-65 15z" fill="url(#ink)"/><path d="m29 37 49-10 5 28-50 12z" fill="#173b4d"/><path d="m34 54 10-2 5-12 8 16 7-11 12-3" stroke="#84c9cc" fill="none"/><circle cx="83" cy="63" r="13" fill="#ff9751"/><path d="m77 63 4 4 8-11" fill="none" stroke-width="3"/></g>
+  </symbol>
+</svg>
