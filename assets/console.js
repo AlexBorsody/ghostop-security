@@ -145,7 +145,7 @@ function renderFindings(sample, session) {
     const row = body.insertRow();
     const titleCell=row.insertCell();
     const summary=element("details",undefined,"finding-detail");
-    summary.append(element("summary",issue.title),element("p","Owner: "+issue.owner),element("p",issue.action));
+    summary.append(element("summary",issue.title),element("p","Owner: "+issue.owner),element("p",issue.action),...(issue.verification?[element("p","Verify: "+issue.verification)]:[]));
     titleCell.append(summary);
     row.insertCell().textContent = issue.platform;
     const priority = row.insertCell();

@@ -7,8 +7,8 @@ export const views = [
   ["Compliance", "Readiness"], ["AI", "AI governance"], ["Remediation", "Remediation"]
 ];
 
-function finding(id, title, platform, priority, area, owner, action) {
-  return { id, title, platform, priority, area, owner, action };
+function finding(id, title, platform, priority, area, owner, action, verification) {
+  return { id, title, platform, priority, area, owner, action, verification };
 }
 
 export const samples = {
@@ -26,14 +26,14 @@ export const samples = {
     readiness: [["PCI DSS", "Payment-flow diagram", "Owner review due"], ["Cyber insurance", "Restore-test record", "Evidence requested"]],
     ai: [["Support assistant", "Customer order notes", "Review retention with support lead"], ["Copy assistant", "Public product descriptions", "Approved use"]],
     findings: [
-      finding("plugin","Plugin update overdue","WordPress","High","Patches","Web lead","Back up the catalog, test the patch on staging and verify checkout before release."),
-      finding("cards","Card-testing indicators in sample transactions","Authorize.net","High","Payments","Finance lead","Review the decline burst with the gateway and verify fraud-alert routing."),
-      finding("alerts","Fraud alerts not configured","Shopify","High","Payments","Store manager","Assign a recipient and test receipt of a sample alert."),
-      finding("mfa","Admin MFA not enforced","Google Workspace","High","Identity","IT lead","Review the administrator list and verify MFA enrollment."),
-      finding("restore","Backup restore not verified","Hosting","Medium","Configuration","Web lead","Document a successful restore of a test copy of the catalog."),
-      finding("training","Training overdue","Staff","Medium","Awareness","Office manager","Schedule the outstanding training and record completion."),
-      finding("evidence","Payment-flow diagram needs review","PCI DSS","Medium","Compliance","Finance lead","Confirm provider responsibilities and date the revised diagram."),
-      finding("retention","AI retention settings undocumented","Support assistant","Medium","AI","Support lead","Record the approved input types and retention settings.")
+      finding("plugin","Plugin update overdue","WordPress","High","Patches","Web lead","Back up the catalog, test the patch on staging and verify checkout before release.","Record the installed version and the result of a test checkout on the approved release."),
+      finding("cards","Card-testing indicators in sample transactions","Authorize.net","High","Payments","Finance lead","Review the decline burst with the gateway and verify fraud-alert routing.","Keep the gateway review decision and evidence that a test alert reached the person handling declines."),
+      finding("alerts","Fraud alerts not configured","Shopify","High","Payments","Store manager","Assign a recipient and test receipt of a sample alert.","Send a harmless test alert and record the recipient’s acknowledgment and escalation contact."),
+      finding("mfa","Admin MFA not enforced","Google Workspace","High","Identity","IT lead","Review the administrator list and verify MFA enrollment.","Compare a fresh privileged-user list with the MFA policy and record any approved exception."),
+      finding("restore","Backup restore not verified","Hosting","Medium","Configuration","Web lead","Document a successful restore of a test copy of the catalog.","Have the catalog owner open an isolated restored copy and confirm the expected version."),
+      finding("training","Training overdue","Staff","Medium","Awareness","Office manager","Schedule the outstanding training and record completion.","Reconcile completion records against the staff roster and record an owner for any exception."),
+      finding("evidence","Payment-flow diagram needs review","PCI DSS","Medium","Compliance","Finance lead","Confirm provider responsibilities and date the revised diagram.","Get dated approval of the revised diagram from the person responsible for the payment flow."),
+      finding("retention","AI retention settings undocumented","Support assistant","Medium","AI","Support lead","Record the approved input types and retention settings.","Have the support lead confirm the configured retention period and allowed inputs against the approved record.")
     ]
   },
   clinic: {
@@ -50,13 +50,13 @@ export const samples = {
     readiness: [["HIPAA", "Vendor access review", "Owner sign-off due"], ["Cyber insurance", "Restore-test record", "Evidence requested"]],
     ai: [["Dictation pilot", "Synthetic notes only", "Clinical review required"], ["General chat tools", "Patient information", "Use restricted"]],
     findings: [
-      finding("patch","Unpatched workstation software","Endpoints","High","Patches","Clinical IT","Coordinate a maintenance window and validate the clinical workflow after patching."),
-      finding("remote","Remote access policy needs review","Clinical IT","High","Configuration","Vendor liaison","Review named vendor accounts and expiration dates."),
-      finding("mfa","Privileged MFA gap","Microsoft 365","High","Identity","IT lead","Verify administrator enrollment and retain the access review."),
-      finding("restore","Backup restore evidence missing","Backup service","High","Compliance","Practice manager","Arrange a vendor-supported recovery exercise and retain its results."),
-      finding("training","Security training overdue","Staff","Medium","Awareness","Practice manager","Schedule remaining staff and record completion."),
-      finding("vendor","Vendor risk review pending","PACS / RIS","Medium","Compliance","Vendor liaison","Confirm contacts, access scope and review dates with the vendors."),
-      finding("ai","Approval missing for dictation pilot","AI dictation","Medium","AI","Clinical lead","Document approval and permitted data before any clinical use.")
+      finding("patch","Unpatched workstation software","Endpoints","High","Patches","Clinical IT","Coordinate a maintenance window and validate the clinical workflow after patching.","Capture the installed version and a signed-off check of the workstation using a synthetic scheduling task."),
+      finding("remote","Remote access policy needs review","Clinical IT","High","Configuration","Vendor liaison","Review named vendor accounts and expiration dates.","Match a fresh list of vendor accounts to the manager’s access decisions, including the expiry or next review date."),
+      finding("mfa","Privileged MFA gap","Microsoft 365","High","Identity","IT lead","Verify administrator enrollment and retain the access review.","Reconcile current privileged roles with the MFA enforcement report and review any exclusions."),
+      finding("restore","Backup restore evidence missing","Backup service","High","Compliance","Practice manager","Arrange a vendor-supported recovery exercise and retain its results.","Record the recovery point and elapsed time, and have the practice manager open the restored test file."),
+      finding("training","Security training overdue","Staff","Medium","Awareness","Practice manager","Schedule remaining staff and record completion.","Compare the training completion list with the current staff roster and follow up on outstanding names."),
+      finding("vendor","Vendor risk review pending","PACS / RIS","Medium","Compliance","Vendor liaison","Confirm contacts, access scope and review dates with the vendors.","Have the liaison and vendor confirm the named support contact, approved scope and next review."),
+      finding("ai","Approval missing for dictation pilot","AI dictation","Medium","AI","Clinical lead","Document approval and permitted data before any clinical use.","Have the clinical lead sign off on the permitted inputs and verify the pilot uses synthetic notes.")
     ]
   },
   agency: {
@@ -73,14 +73,14 @@ export const samples = {
     readiness: [["SOC 2 preparation", "Access review evidence", "Owner sign-off due"], ["Cyber insurance", "Client-site restore test", "Not documented"]],
     ai: [["Code assistant", "Client project context", "Connector permissions under review"], ["Writing assistant", "Public draft copy", "Approved use"]],
     findings: [
-      finding("plugins","Plugin updates overdue","WordPress","High","Patches","Site lead","Test the forms plugin update and verify sample submissions."),
-      finding("theme","Unsupported theme version","WordPress","High","Patches","Site lead","Move the site to a supported theme and check core pages."),
-      finding("mfa","Admin MFA not enforced","WordPress","High","Identity","Studio owner","Review client administrator access and verify MFA enrollment."),
-      finding("restore","Backup restore not verified","Hosting","Medium","Configuration","Site lead","Restore a sample site into an isolated workspace and document the result."),
-      finding("email","Email authentication incomplete","Google Workspace","Medium","Configuration","IT lead","Review mail authentication configuration with the domain owner."),
-      finding("training","Phishing training overdue","Staff","Medium","Awareness","Operations lead","Complete the exercise and review how staff report suspicious mail."),
-      finding("review","Access review evidence missing","SOC 2 readiness","Medium","Compliance","Studio owner","Collect dated approval for client-project access."),
-      finding("ai","Project connector scope needs review","Code assistant","Medium","AI","Engineering lead","Limit project access to approved repositories and document the owner.")
+      finding("plugins","Plugin updates overdue","WordPress","High","Patches","Site lead","Test the forms plugin update and verify sample submissions.","Confirm the deployed plugin version and that a harmless test submission reached its intended destination."),
+      finding("theme","Unsupported theme version","WordPress","High","Patches","Site lead","Move the site to a supported theme and check core pages.","Record the replacement theme version and check the pages the client uses to collect inquiries."),
+      finding("mfa","Admin MFA not enforced","WordPress","High","Identity","Studio owner","Review client administrator access and verify MFA enrollment.","Match current WordPress administrator accounts with the approved list and verify MFA enforcement."),
+      finding("restore","Backup restore not verified","Hosting","Medium","Configuration","Site lead","Restore a sample site into an isolated workspace and document the result.","Ask the site owner to open the restored test copy and record its version and recovery time."),
+      finding("email","Email authentication incomplete","Google Workspace","Medium","Configuration","IT lead","Review mail authentication configuration with the domain owner.","Check a benign test message with the mail administrator and retain its authentication results."),
+      finding("training","Phishing training overdue","Staff","Medium","Awareness","Operations lead","Complete the exercise and review how staff report suspicious mail.","Confirm the staff roster is complete and the reporting route receives a harmless practice message."),
+      finding("review","Access review evidence missing","SOC 2 readiness","Medium","Compliance","Studio owner","Collect dated approval for client-project access.","Compare a fresh project access list to dated owner decisions and document remaining exceptions."),
+      finding("ai","Project connector scope needs review","Code assistant","Medium","AI","Engineering lead","Limit project access to approved repositories and document the owner.","Compare the connector’s authorized repositories with its approved scope and have the named owner sign off.")
     ]
   }
 };

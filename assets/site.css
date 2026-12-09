@@ -314,3 +314,24 @@ header .navlinks a { white-space:nowrap; }
   #site-check .stack td { display:block; padding:2px 0; border:0; }
   #site-check .stack td:nth-child(3)::before { content:"Fix: "; font-weight:650; }
 }
+
+/* Screenprinted service plates share the palette of the cutaway above the fold. */
+.hero-photo { background: #102638; }
+.hero-photo img { object-fit: contain; object-position: center; }
+.security-modules { gap: clamp(8px,1.2vw,16px); background: transparent; border: 0; }
+.security-module { background: #fff; padding: 0 0 16px; border: 1px solid #c7d4dd; border-radius: 4px; overflow: hidden; }
+.module-plate { width: 100%; height: clamp(112px,12vw,170px); display: grid; place-items: center; background-color: #102739; background-image: radial-gradient(#254252 0.75px,transparent 0.75px); background-size: 9px 9px; }
+.module-plate svg { width: auto; height: 88%; max-width: 95%; }
+.security-module h3, .security-module p, .security-module .module-link { margin-inline: clamp(12px,1.7vw,20px); }
+.security-module h3 { margin-top: 15px; }
+.security-module p { margin-bottom: 14px; }
+.security-module .module-link { min-height: 44px; }
+#demo .bm-finding details { margin: 0; padding: 0; border: 0; }
+#demo .bm-finding summary { font: 600 12px/1.5 system-ui,sans-serif; cursor: pointer; color: #b5dbdc; }
+@media (max-width: 600px) {
+  .security-modules { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; }
+  .security-module { padding-bottom: 8px; }
+  .security-module h3 { font-size: 1.02rem; line-height: 1.2; }
+  .security-module p { font-size: .81rem; line-height: 1.4; }
+  .module-plate { height: clamp(105px,30vw,150px); }
+}

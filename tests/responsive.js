@@ -95,10 +95,14 @@ async function testViewport(width, height) {
     check(disclosure.open && disclosure.querySelector(".logos").getBoundingClientRect().width > 0, "Platforms did not expand.");
     disclosure.querySelector("summary").click();
   }
+  const quick = doc.querySelector(".mobile-tabs");
+  check(quick.getBoundingClientRect().height > 0 === (width <= 760), "Quick navigation breakpoint");
+  check(quick.querySelectorAll("a").length === 4 && [...quick.querySelectorAll("a")].every(a => byId(a.hash.slice(1))), "Quick navigation destinations");
+  check(doc.querySelectorAll(".module-plate use").length === 9, "Service illustrations missing");
   const address = doc.querySelector("#contact .contact-email").textContent.trim();
   const mailLinks = [...doc.querySelectorAll('a[href^="mailto:"]')];
   check(mailLinks.length >= 3 && mailLinks.every(link => link.href.split("?")[0] === "mailto:" + address), "Contact email mismatch.");
-  check(doc.querySelectorAll('.hero img[src^="assets/photos/"], .case-photo').length === 4, "Stock photos missing.");
+  check(doc.querySelectorAll('.hero img[src*="business-cutaway"], .case-photo').length === 4, "Homepage illustrations or case photos missing.");
   check(doc.getElementById("about").contains(doc.getElementById("founder")), "Legacy founder link does not reach About.");
   check(/sample dashboard/i.test(doc.getElementById("demo").textContent), "Sample label missing.");
   check(!byId("export") && !/need a speaker/i.test(doc.body.textContent), "Removed export button or speaker offer is back.");
