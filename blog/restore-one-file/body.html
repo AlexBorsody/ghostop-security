@@ -1,0 +1,15 @@
+<!--
+title: Can your backup provider bring back yesterday’s price sheet?
+description: A harmless two-version file gives a business owner a way to verify what a backup can recover, how long it takes and who can authorize the restore.
+date: 2026-12-08
+category: Backup and recovery
+tags: restore testing, small business, vendor management
+-->
+<p>Your backup invoice says the shared drive is protected. A better question for the next vendor review is one your office manager can answer: “If somebody overwrites the price sheet on Friday, when could we have Thursday’s version open in front of us?” A green check on a backup job leaves part of that question unanswered.</p>
+<h2>Give the provider a file with a known answer</h2>
+<p>Make a harmless test sheet in an approved, backed-up business folder. Call it “Quarterly restore drill.” Put a fictional item and a price of $42 in it. Once your provider confirms the next scheduled backup has completed, change the price to $47. Allow the newer version to pass through the normal backup cycle too. Leave the current file in place.</p>
+<p>Using the ordinary support route, ask the provider to recover the $42 version from the backup into a separate, access-controlled test folder. Tell them the file path and desired point in time. Start the clock when you make the request. Ask which recovery source they used. A copy from the live drive’s version history can solve an overwrite today, but it leaves a different question open about the independent backup you bought.</p>
+<h2>What counts as a pass?</h2>
+<p>Have the person who normally uses the sheet open the recovered copy with their usual permissions. They should find $42 in the test folder and $47 in the original. Record the backup timestamp, request time, time the copy became usable, and the role that approved it. For example, a provider might finish the copy in nine minutes while staff wait another forty for access. For the business, that was a 49-minute recovery. Those times are illustrative.</p>
+<p>If the provider cannot find the older version, check whether the folder was included and how long prior versions are retained. If access held things up, fix who can authorize and open the copy, then repeat the same drill. A successful file restore answers this specific buying question. Recovering an entire service during an outage takes a separate exercise.</p>
+<p>NIST’s April 2020 guide for managed service providers treats testing as part of providing backups. Ask for the evidence from your own file alongside the provider’s regular status report. <a href="https://csrc.nist.gov/pubs/other/2020/04/24/protecting-data-from-ransomware-and-other-data-los/final">NIST’s guide to maintaining and testing backups</a>.</p>

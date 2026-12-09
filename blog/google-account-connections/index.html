@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Who still has access to your business Google account? | GhostOp Security</title>
+    <meta name="theme-color" content="#182638">
+    <link rel="icon" href="/assets/shield.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/site.css?v=20261206-map">
+  <link rel="alternate" type="application/rss+xml" title="GhostOp Security blog" href="https://security.ghostop.ai/feed.xml">
+<meta name="description" content="A five-minute access review for the owner who has changed agencies, tools or staff."><link rel="canonical" href="https://security.ghostop.ai/blog/google-account-connections/"><meta property="og:site_name" content="GhostOp Security"><meta property="og:title" content="Who still has access to your business Google account?"><meta property="og:description" content="A five-minute access review for the owner who has changed agencies, tools or staff."><meta property="og:url" content="https://security.ghostop.ai/blog/google-account-connections/"><meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-08"><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Who still has access to your business Google account?", "description": "A five-minute access review for the owner who has changed agencies, tools or staff.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": "https://security.ghostop.ai/blog/google-account-connections/", "author": {"@type": "Organization", "name": "GhostOp Security", "url": "https://security.ghostop.ai/", "logo": {"@type": "ImageObject", "url": "https://security.ghostop.ai/assets/shield.svg"}}, "publisher": {"@type": "Organization", "name": "GhostOp Security", "url": "https://security.ghostop.ai/", "logo": {"@type": "ImageObject", "url": "https://security.ghostop.ai/assets/shield.svg"}}, "articleSection": "Account security", "keywords": ["Google Workspace", "third-party access"]}</script><style>.post{max-width:760px}.post h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.03em}.post h2{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;margin:34px 0 10px}.post h2 a{text-decoration:none}.post p,.post ul,.post ol,.post figure{margin:0 0 16px;color:var(--muted)}.post li{margin:0 0 6px}.post a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}.post a.btn{text-decoration:none}.post a.btn.primary{color:#06121f}.post .entry h2{margin:6px 0 8px}.post img{max-width:100%;height:auto}.post figcaption,.post time{font-size:14px}.post .entry{border-top:1px solid var(--edge);padding-top:18px}</style></head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <nav class="wrap" aria-label="Main navigation">
+        <a class="brand" href="/">
+          <img src="/assets/shield.svg" width="36" height="36" alt="">
+          <span>GhostOp <i>Security</i>
+          </span>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-controls="mainMenu" aria-expanded="false" aria-label="Open navigation"><span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span></button>
+        <div class="navlinks" id="mainMenu"><a href="/blog/">Blog</a>
+          <a href="/#site-check">Free scan</a>
+          <a href="/#platforms">Platforms</a>
+          <a href="/#demo">Security console</a>
+          <a href="/#solutions">Services</a><a href="/#case-studies">Case studies</a><a href="/#engagements">Pricing</a>
+          <a href="/#about">About us</a>
+          <a href="mailto:leads@ghostop.ai?subject=GhostOp%20Security%20assessment">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main"><section><div class="wrap post"><p class="kicker"><a href="/blog/">Blog</a> · <time datetime="2026-12-08">2026-12-08</time> · <a href="/blog/category/account-security/">Account security</a></p><h1>Who still has access to your business Google account?</h1><article><p>The marketing agency finished its contract last year. Its reporting tool might still be connected to the Google account you used to set it up. Start your review with one question: who needs that connection today?</p><h2>Read the permission before removing it</h2><p>Open your Google Account’s third-party connections and select an app. Signing into an app with Google and granting an app access to account data are different decisions. Check what the connection permits, then ask the person who uses the tool which workflow depends on it.</p><h2>Leave a record someone can use</h2><p>For each connection, write down the app, its owner and its purpose. For example: “Monthly reporting tool; Mia in marketing; reads campaign performance for the owner’s report.” An app nobody recognizes deserves a closer look. For a retired tool, remove its access and check that the reporting workflow you still rely on works.</p><p>Removing access stops future access through that connection. Data the provider already received may require a separate deletion request.</p><p><a href="https://support.google.com/accounts/answer/13533235">Google’s guide to reviewing third-party connections</a></p></article><p><a class="btn primary" href="mailto:leads@ghostop.ai?subject=GhostOp%20Security%20free%2015-minute%20check">Ask for a free 15-minute check</a></p></div></section></main>
+    <footer class="wrap footer">
+      <span>GhostOp Security</span>
+      <a href="https://ghostop.ai">A GhostOp Company</a>
+      <!-- Blog link (owner, 2026-12-08): build_blog.py copies this footer onto every blog page. -->
+      <a href="/blog/">Blog</a>
+    </footer>
+  <script>
+    // Responsive disclosure navigation. Without JS, links remain available.
+    (() => {
+      const nav = document.querySelector("header nav");
+      const toggle = document.getElementById("menuToggle");
+      const menu = document.getElementById("mainMenu");
+      const compact = matchMedia("(max-width: 1100px)");
+      function setOpen(open, restoreFocus = false) {
+        const expanded = compact.matches && open;
+        nav.classList.toggle("menu-open", expanded);
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", expanded ? "Close navigation" : "Open navigation");
+        menu.inert = compact.matches && !expanded;
+        if (restoreFocus) toggle.focus();
+      }
+      nav.classList.add("menu-enhanced");
+      setOpen(false);
+      toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+      menu.addEventListener("click", event => { if (event.target.closest("a") && compact.matches) setOpen(false, true); });
+      document.addEventListener("keydown", event => { if (event.key === "Escape" && nav.classList.contains("menu-open")) setOpen(false, true); });
+      document.addEventListener("click", event => { if (!nav.contains(event.target) && nav.classList.contains("menu-open")) setOpen(false); });
+      compact.addEventListener("change", () => setOpen(false));
+    })();
+    // Open the corresponding simulated console view.
+    document.querySelectorAll("[data-demo-view]").forEach(button => button.addEventListener("click", () => {
+      const view = Array.from(document.querySelectorAll("[data-view]")).find(item => item.dataset.view === button.dataset.demoView);
+      view?.click();
+      document.getElementById("demo").scrollIntoView();
+    }));
+    // Case studies link to existing fictional dashboard profiles.
+    document.querySelectorAll("[data-demo-profile]").forEach(button => button.addEventListener("click", () => {
+      const select = document.getElementById("tenant");
+      select.value = button.dataset.demoProfile;
+      select.dispatchEvent(new Event("change"));
+      document.querySelector('[data-view="Overview"]')?.click();
+      document.getElementById("demo").scrollIntoView();
+    }));
+    </script>
+  </body>
+</html>
