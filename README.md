@@ -69,6 +69,8 @@ The interface uses a navy, slate and cool-white palette, inline decorative SVG i
 
 Guardz (security-control overview and per-client triage), Aikido (searchable issue queue and remediation details), Coro (modular product framing), Defendify (assessment, education and monitoring service groups), Huntress (business outcomes and human support). Original implementation; no competitor artwork, claims or customer logos reused. See https://guardz.com/ , https://www.aikido.dev/ , https://www.coro.net/ , https://www.defendify.com/layered-security/ and https://www.huntress.com/ . All counts are computed from existing fictional fixtures; filters and control tiles are local only.
 
+The current competitive reference list and Alex’s priorities are in the private operations repository at `research/ghostop-security-benchmarks.md`. The public [sample assessment](https://security.ghostop.ai/sample-assessment/) shows a fictional access decision and how to verify it. Each console finding and exported report includes its own verification step. See [Trail of Bits’ report anatomy](https://trailofbits.com/anatomy-of-a-report/) and [ConductorOne’s access review guide](https://info.conductorone.com/hubfs/User-access-review-template-guide.pdf).
+
 ### AI security and use cases
 
 The AI section uses risk and outcome framing inspired by Zenity (https://zenity.io/platform) and Guardz (https://guardz.com/). The case studies are expressly fictional, with proposed approaches and target outcomes rather than fabricated client results. Retail, healthcare and web-security case buttons select the corresponding existing demo profile. No new live security integrations were added.
@@ -76,6 +78,8 @@ The AI section uses risk and outcome framing inspired by Zenity (https://zenity.
 ### Competitor-informed service catalog
 
 Guardz https://guardz.com/platform/ (connected controls); Coro https://www.coro.net/platform (modular coverage); Aikido https://www.aikido.dev/ (finding-to-fix workflow); Huntress https://www.huntress.com/pricing (human expertise and scope); Action1 https://www.action1.com/vulnerability-management/ (patch verification); Zenity https://zenity.io/platform (agent governance). Original copy, not competitor claims or results. Nine module buttons open existing simulated views. No backend added.
+
+The homepage pairs an original cutaway illustration with nine service pictograms. The mobile tab bar links to the scan, blind spots, console and contact from the homepage, notes and printable sample. Homepage markup supplies the blog navigation via the existing builder. Small-screen checks cover the tab destinations and all nine service graphics.
 
 ### Responsive navigation
 

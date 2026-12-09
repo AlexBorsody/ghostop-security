@@ -2,13 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Backup and recovery | GhostOp Security</title>
     <meta name="theme-color" content="#182638">
     <link rel="icon" href="/assets/shield.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/site.css?v=20261206-map">
+    <link rel="stylesheet" href="/assets/site.css?v=20261208-plates">
   <link rel="alternate" type="application/rss+xml" title="GhostOp Security blog" href="https://security.ghostop.ai/feed.xml">
-<meta name="description" content="Backup and recovery articles from GhostOp Security."><link rel="canonical" href="https://security.ghostop.ai/blog/category/backup-and-recovery/"><meta property="og:site_name" content="GhostOp Security"><meta property="og:title" content="Backup and recovery"><meta property="og:description" content="Backup and recovery articles from GhostOp Security."><meta property="og:url" content="https://security.ghostop.ai/blog/category/backup-and-recovery/"><style>.post{max-width:760px}.post h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.03em}.post h2{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;margin:34px 0 10px}.post h2 a{text-decoration:none}.post p,.post ul,.post ol,.post figure{margin:0 0 16px;color:var(--muted)}.post li{margin:0 0 6px}.post a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}.post a.btn{text-decoration:none}.post a.btn.primary{color:#06121f}.post .entry h2{margin:6px 0 8px}.post img{max-width:100%;height:auto}.post figcaption,.post time{font-size:14px}.post .entry{border-top:1px solid var(--edge);padding-top:18px}html{overflow-x:clip}.blog-head{position:relative;padding:8px 0 4px}.blog-head>*{position:relative}.blog-head:before{content:'';position:absolute;top:-80px;bottom:-24px;left:calc(50% - 50vw);right:calc(50% - 50vw);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23a8c9ff' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M0 40h46l14 14h40M100 54v46l20 20h40M20 160v-40l14-14h26M60 0v22l18 18M120 0v18M160 90h-24l-10 10'/%3E%3Cg fill='%23a8c9ff' fill-opacity='.35' stroke='none'%3E%3Ccircle cx='100' cy='54' r='2.5'/%3E%3Ccircle cx='60' cy='106' r='2.5'/%3E%3Ccircle cx='78' cy='40' r='2.5'/%3E%3Ccircle cx='126' cy='100' r='2.5'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent);pointer-events:none}</style></head>
+<link rel="stylesheet" href="/assets/mobile-tabs.css">
+<meta name="description" content="Backup and recovery articles from GhostOp Security."><link rel="canonical" href="https://security.ghostop.ai/blog/category/backup-and-recovery/"><meta property="og:site_name" content="GhostOp Security"><meta property="og:title" content="Backup and recovery"><meta property="og:description" content="Backup and recovery articles from GhostOp Security."><meta property="og:url" content="https://security.ghostop.ai/blog/category/backup-and-recovery/"><style>.post{max-width:760px}.post h1{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.03em}.post h2{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;margin:34px 0 10px}.post h2 a{text-decoration:none}.post p,.post ul,.post ol,.post figure{margin:0 0 16px;color:var(--muted)}.post li{margin:0 0 6px}.post a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}.post a.btn{text-decoration:none}.post a.btn.primary{color:#06121f}.post .entry h2{margin:6px 0 8px}.post img{max-width:100%;height:auto}.post figcaption,.post time{font-size:14px}.post .entry{border-top:1px solid var(--edge);padding-top:18px}</style></head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header>
@@ -62,7 +63,7 @@
     // Open the corresponding simulated console view.
     document.querySelectorAll("[data-demo-view]").forEach(button => button.addEventListener("click", () => {
       const view = Array.from(document.querySelectorAll("[data-view]")).find(item => item.dataset.view === button.dataset.demoView);
-      view?.click();
+      if (view?.getAttribute("aria-pressed") !== "true") view?.click();
       document.getElementById("demo").scrollIntoView();
     }));
     // Case studies link to existing fictional dashboard profiles.
@@ -74,5 +75,12 @@
       document.getElementById("demo").scrollIntoView();
     }));
     </script>
+  <nav class="mobile-tabs" aria-label="Quick navigation">
+      <a href="/#site-check"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5M8 10.5h5"/></svg>Scan</a>
+      <a href="/#services"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12s3.5-6.5 9-6.5 9 6.5 9 6.5-3.5 6.5-9 6.5S3 12 3 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>Blind spots</a>
+      <a href="/#demo"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 9l2.5 2-2.5 2m5 0h4"/></svg>Console</a>
+      <a href="/#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Contact</a>
+    </nav>
+  <script src="/assets/mobile-tabs.js" defer></script>
   </body>
 </html>
