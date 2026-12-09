@@ -4,19 +4,13 @@ description: A harmless two-version file gives a business owner a way to verify 
 date: 2026-12-08
 category: Backup and recovery
 tags: restore testing, small business, vendor management
+modified: 2026-12-09
+photo-alt: A portable drive connected to a laptop
+photo-source: https://www.pexels.com/photo/5951759/
 -->
-<p>Your backup invoice says the shared drive is protected. A better question for the next vendor review is one your office manager can answer: “If somebody overwrites the price sheet on Friday, when could we have Thursday’s version open in front of us?” A green check on a backup job leaves part of that question unanswered.</p>
-<h2>Give the provider a file with a known answer</h2>
-<p>Make a harmless test sheet in an approved, backed-up business folder. Call it “Quarterly restore drill.” Put a fictional item and a price of $42 in it. Once your provider confirms the next scheduled backup has completed, change the price to $47. Allow the newer version to pass through the normal backup cycle too. Leave the current file in place.</p>
-<p>Using the ordinary support route, ask the provider to recover the $42 version from the backup into a separate, access-controlled test folder. Tell them the file path and desired point in time. Start the clock when you make the request. Ask which recovery source they used. A copy from the live drive’s version history can solve an overwrite today, but it leaves a different question open about the independent backup you bought.</p>
-<h2>What counts as a pass?</h2>
-<p>Have the person who normally uses the sheet open the recovered copy with their usual permissions. They should find $42 in the test folder and $47 in the original. Record the backup timestamp, request time, time the copy became usable, and the role that approved it. For example, a provider might finish the copy in nine minutes while staff wait another forty for access. For the business, that was a 49-minute recovery. Those times are illustrative.</p>
-<p>If the provider cannot find the older version, check whether the folder was included and how long prior versions are retained. If access held things up, fix who can authorize and open the copy, then repeat the same drill. A successful file restore answers this specific buying question. Recovering an entire service during an outage takes a separate exercise.</p>
-<p>NIST’s April 2020 guide for managed service providers treats testing as part of providing backups. Ask for the evidence from your own file alongside the provider’s regular status report. <a href="https://csrc.nist.gov/pubs/other/2020/04/24/protecting-data-from-ransomware-and-other-data-los/final">NIST’s guide to maintaining and testing backups</a>.</p>
-<figure class="copy-note">
-<figcaption>One-file restore request</figcaption>
-<div class="copy-body">
-<p>Please restore [test file path] as it stood at [date, time and time zone] from the scheduled backup into [separate test folder]. Leave the current file in place.</p>
-<p>Please tell us the backup timestamp and when the file is ready. [Role] will open the copy with ordinary access, verify the expected value and record when it became usable.</p>
-</div>
-</figure>
+<p>Give your backup provider a price sheet with one item on it. Yesterday that item cost $42. Today it costs $47. You want both prices open on the office manager’s screen at the same time. That’s a much better vendor meeting than looking at a dashboard full of green checks.</p>
+<p>Use a fictional item in a test file inside a folder the business actually backs up. Let the $42 version go through a confirmed backup cycle. Change it to $47 and let the next backup finish. The new price stays in the live folder.</p>
+<h2>Ask for Thursday’s file</h2>
+<p>Use the ordinary support route. Give the provider the path and the time you want to go back to. Ask them to restore the older version to a separate, access-controlled folder and tell you where it came from. Yesterday’s version may still be available in the live application. That’s handy during an ordinary mistake. For this exercise, you’re testing the backup you pay for.</p>
+<p>Start the clock when you open the ticket. Stop it when the office manager opens the file using their usual account and reads $42. If a technician finishes in nine minutes but it takes another forty to grant access, the recovery took 49 minutes for the people doing the work.</p>
+<p>If the file is missing, check the backup scope and retention period. If it’s there but nobody can open it, change who can approve or access a restore and try again. Save the actual times with the ticket. <a href="https://csrc.nist.gov/pubs/other/2020/04/24/protecting-data-from-ransomware-and-other-data-los/final">NIST’s backup guidance for service providers</a>.</p>

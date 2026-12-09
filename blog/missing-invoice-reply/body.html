@@ -4,12 +4,13 @@ description: Trace a missing reply and verify who changed the mailbox rule.
 date: 2026-12-08
 category: Account security
 tags: Microsoft 365, mailbox rules
+modified: 2026-12-09
+photo-alt: A laptop open on a desk
+photo-source: https://www.pexels.com/photo/293333/
 -->
-<p>Your bookkeeper sends payment instructions and the supplier says they replied. The shared inbox shows nothing. Before asking the supplier to resend sensitive details, check whether a rule moved or forwarded the reply.</p><h2>Follow one known message</h2><p>Ask for the sender, subject and approximate arrival time through a trusted channel. Have your Microsoft 365 administrator check whether the message reached the mailbox and which folder contains it. A filing rule written years ago and an unauthorized forwarding rule can produce a similar complaint. The missing message alone tells you little about who changed what.</p><h2>Check the rule and its history</h2><p>Microsoft documents two separate checks for Exchange Online: inspect the mailbox’s current inbox and forwarding rules, then use the Purview audit log to investigate creation, modification and deletion. Record the rule’s destination, conditions and time of change. Compare the audit entry with a change the account owner actually recognizes. <a href="https://learn.microsoft.com/en-us/purview/audit-log-identify-mailbox-rules">Microsoft’s mailbox rule investigation guide</a>.</p><p>An illustrative example: a rule moving supplier invoices into an Accounts Payable folder may be intentional. A rule forwarding the same mail to an unfamiliar external address deserves immediate review. Preserve the rule details, have the administrator contain unauthorized forwarding and investigate related account activity. Confirm payment instructions by calling a number already on file. <a href="https://learn.microsoft.com/en-us/defender-xdr/alert-grading-playbook-inbox-forwarding-rules">Microsoft’s playbook for suspicious forwarding</a>.</p><p>Close the loop with a harmless test reply. Confirm it reaches the intended inbox, then review the affected time window for any payment changes that need independent verification.</p>
-<figure class="copy-note">
-<figcaption>Handoff for the mailbox administrator</figcaption>
-<div class="copy-body">
-<p>We expected a reply from [sender] around [time and time zone] with subject [subject]. Please trace where it landed and whether an inbox or forwarding rule matched it.</p>
-<p>Please preserve the matching rule and check its change history. Let [contact] know whether the change was authorized. We will verify any payment instruction at the supplier number already on file.</p>
-</div>
-</figure>
+<p>Your supplier says their reply was in your inbox at 10:14. Your bookkeeper has refreshed it three times. Before either of them sends another copy of the bank details, call the supplier on the number already in your records and settle one question. Which message are you looking for?</p>
+<p>Give the Microsoft 365 administrator the sender, subject and approximate time. Those details let them trace delivery and look for the message in the mailbox. An invoice tucked into an old Accounts Payable folder looks exactly like a missing invoice from the front desk.</p>
+<h2>Where did the next reply go?</h2>
+<p>The folder tells you where this message landed. It takes a look at the rule to tell whether tomorrow’s will go there too. Your administrator can inspect the current inbox rules and forwarding settings, preserve the details of a suspicious rule, and check the audit history for who changed it and when. <a href="https://learn.microsoft.com/en-us/purview/audit-log-identify-mailbox-rules">Microsoft’s mailbox audit guide</a>.</p>
+<p>A rule your bookkeeper recognizes and an unfamiliar external forwarding address call for different responses. Have the administrator investigate unauthorized forwarding and review other activity over the affected period. Verify any payment changes independently before money moves. <a href="https://learn.microsoft.com/en-us/defender-xdr/alert-grading-playbook-inbox-forwarding-rules">Microsoft’s investigation guide</a>.</p>
+<p>Then send a harmless test reply. The job is done when the person who pays the invoices can find it in the right place.</p>
