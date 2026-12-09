@@ -8,9 +8,9 @@
     <meta name="theme-color" content="#182638">
     <link rel="icon" href="assets/shield.svg" type="image/svg+xml">
     <link rel="canonical" href="https://security.ghostop.ai/">
-    <link rel="stylesheet" href="assets/site.css?v=20261208-plates">
-    <script type="module" src="assets/console.js?v=20261208-recheck"></script>
-    <script type="module" src="assets/scan.js?v=20261207-live"></script>
+    <link rel="stylesheet" href="assets/site.css?v=20261208-plain2">
+    <script type="module" src="assets/console.js?v=20261208-plain2"></script>
+    <script type="module" src="assets/scan.js?v=20261208-plain2"></script>
   <link rel="alternate" type="application/rss+xml" title="GhostOp Security blog" href="https://security.ghostop.ai/feed.xml">
 <link rel="stylesheet" href="/assets/mobile-tabs.css">
 </head>
@@ -50,8 +50,8 @@
           </div>
         </div>
       </div>
-      <section id="site-check">
-        <div class="wrap scan-wrap">
+      <section id="site-check" class="paper">
+        <div class="wrap">
           <div class="kicker">Free website check</div>
           <h2>See what your website shows attackers.</h2>
           <p>Enter a website address. See the website platform, HTTPS settings, security headers, and email spoofing protections. Verified domains can also include software version and login checks. Nothing on the site is tested or changed.</p>
@@ -180,49 +180,49 @@
       <section id="demo">
         <div class="wrap">
           <div class="kicker">Our proprietary platform</div><h2>All-in-one cybersecurity.</h2>
-          <p>See missing patches, risky logins and payment fraud in one place, then track each fix.</p>
-          <p class="fine">Choose a sample business to explore the console. All data and scans are simulated.</p>
+          <p class="fine">Sample dashboard.</p>
           <noscript>Enable JavaScript to explore the simulated security console.</noscript>
-          <div class="bizmap" id="console" data-tone="poor">
-            <div class="bm-head">
-              <label class="bm-biz"><span>Sample business</span>
-                <select id="tenant">
-                  <option value="store">Harbor Retail · ecommerce</option>
-                  <option value="clinic">Bay Imaging · radiology</option>
-                  <option value="agency">Coastal Studio · WordPress</option>
-                </select>
-              </label>
-              <div class="bm-score"><strong id="score">52</strong><span>/100<em id="scoreBand">Elevated risk</em></span></div>
-              <div class="bm-progress"><span id="fixedCount">0 of 8 fixed</span><i><b id="fixedBar"></b></i></div>
-              <div class="bm-actions"><button class="btn primary" id="scan" type="button">Run demo scan</button><button class="btn" id="export" type="button">Export report</button></div>
+          <div class="dash">
+            <div class="dashhead">
+              <strong>Assessment workspace</strong>
             </div>
-            <div class="bm-body">
-              <div class="bm-map" id="map">
-                <svg class="bm-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-                <div class="bm-sweep" aria-hidden="true"></div>
-                <button class="bm-building" type="button" data-view="Overview" aria-label="Whole business overview">
-                  <svg viewBox="0 0 240 200" aria-hidden="true">
-                    <ellipse cx="128" cy="184" rx="106" ry="12" fill="#00000066"/>
-                    <polygon points="40,62 62,48 222,48 200,62" fill="#34507a"/>
-                    <polygon points="200,62 222,48 222,168 200,182" fill="#122036"/>
-                    <rect x="40" y="62" width="160" height="120" fill="#1d3150"/>
-                    <rect x="40" y="62" width="160" height="3" fill="#4a6a98"/>
-                    <rect x="54" y="70" width="132" height="20" rx="3" fill="#0d1a2b"/>
-                    <path class="bm-shield" d="M120 72l9 3.5v5c0 5-9 8.5-9 8.5s-9-3.5-9-8.5v-5z"/>
-                    <g fill="#5aa2ff"><rect x="44" y="96" width="19" height="12"/><rect x="82" y="96" width="19" height="12"/><rect x="120" y="96" width="19" height="12"/><rect x="158" y="96" width="19" height="12"/></g>
-                    <g fill="#dfe8f5"><rect x="63" y="96" width="19" height="12"/><rect x="101" y="96" width="19" height="12"/><rect x="139" y="96" width="19" height="12"/><rect x="177" y="96" width="19" height="12"/></g>
-                    <g class="bm-window"><rect x="54" y="118" width="42" height="34" rx="2"/><rect x="144" y="118" width="42" height="34" rx="2"/></g>
-                    <g stroke="#1d3150" stroke-width="2"><path d="M75 118v34M54 135h42M165 118v34M144 135h42"/></g>
-                    <rect x="106" y="124" width="28" height="58" rx="2" fill="#0d1a2b"/>
-                    <circle cx="129" cy="155" r="1.8" fill="#f4d58d"/>
-                  </svg>
-                </button>
+            <div class="dashbody">
+              <aside id="tabs" aria-label="Console views"></aside>
+              <div class="work" tabindex="0" role="region" aria-label="Scrollable assessment workspace">
+                <div class="toolbar">
+                  <div>
+                    <strong id="viewTitle" class="view-name">Overview</strong>
+                  </div>
+                  <div>
+                    <select id="tenant" aria-label="Sample business">
+                      <option value="store">Harbor Retail · ecommerce</option>
+                      <option value="clinic">Bay Imaging · radiology</option>
+                      <option value="agency">Coastal Studio · WordPress</option>
+                    </select>
+                    <button class="btn primary" id="scan">Run demo scan</button>
+                  </div>
+                </div>
+                <div class="metrics" id="metrics"></div>
+                <div id="detail"></div><div id="controlOverview" class="control-overview"></div>
+                <p class="status" id="status" role="status"></p>
+                <div class="toolbar">
+                  <h3 id="tableTitle">Prioritized findings</h3>
+                </div>
+                <div class="finding-filters"><label><span>Search findings</span><input id="findingSearch" type="search" placeholder="Search finding or platform"></label><label><span>Priority</span><select id="priorityFilter"><option value="">All priorities</option><option>High</option><option>Medium</option></select></label><label><span>Status</span><select id="stateFilter"><option value="">All statuses</option><option>Open</option><option>In progress</option><option>Resolved</option></select></label><span id="filterCount" class="fine" aria-live="polite"></span></div><div class="tablewrap">
+                  <table id="findingTable" aria-labelledby="tableTitle">
+                    <thead>
+                      <tr>
+                        <th scope="col">Finding</th>
+                        <th scope="col">Platform</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Workflow</th>
+                      </tr>
+                    </thead>
+                    <tbody id="findings"></tbody>
+                  </table>
+                </div>
               </div>
-              <div class="bm-panel" id="panel" tabindex="0" role="region" aria-label="Selected area details"></div>
             </div>
-            <p class="bm-status" id="status" role="status"></p>
-          </div>
-          <p class="fine">Fictional business, sample data.</p>
         </div>
       </section>
       <section id="about" aria-labelledby="about-title">
@@ -247,10 +247,6 @@
             <p>Our first question is simple: if one system went down tomorrow, which one would stop you from serving customers?  That tells us what to protect first.</p>
             <!-- LinkedIn link yes, personal name no (owner, 2026-12-06). -->
             <a class="text-link" href="https://www.linkedin.com/in/alexborsody">Our lead engineer on LinkedIn</a>
-            <!-- Free talk offer (owner, 2026-12-06): matches the talk offered to local groups. -->
-            <h3>Need a speaker?</h3>
-            <p>“How small businesses actually get hacked” is a free 20-minute talk for Tampa Bay business groups. Plain English, practical fixes and no sales pitch.</p>
-            <a class="text-link" href="mailto:leads@ghostop.ai?subject=Speaker%20request">Invite us to speak</a>
             
           </div>
         </div>
@@ -258,11 +254,10 @@
       <section id="case-studies" class="paper">
         <div class="wrap">
           <h2>Security in practice</h2>
-          <p>Fictional examples based on common risks, not client results.</p>
           <div class="case-grid">
-            <article class="case-study"><img src="assets/photos/terminal.webp" alt="Payment terminal at a retail business" width="848" height="565" loading="lazy"><div class="case-content"><div class="case-tag">Ecommerce · Fictional example</div><h3>A retailer facing a wave of suspicious $1 charges</h3><dl><dt>Challenge</dt><dd>Unusual small authorizations raise concerns about card-testing fraud and payment processing costs.</dd><dt>Our approach</dt><dd>Review gateway alerts, checkout configuration and account permissions, then coordinate fraud-control improvements with the payment provider.</dd><dt>Target outcome</dt><dd>Earlier visibility into suspicious activity and a documented response plan.</dd></dl><button type="button" class="case-link" data-demo-profile="store">Explore retail dashboard →</button></div></article>
-            <article class="case-study"><img src="assets/photos/clinical.webp" alt="Medical imaging equipment" width="848" height="565" loading="lazy"><div class="case-content"><div class="case-tag">Healthcare · Fictional example</div><h3>A radiology practice preparing for ransomware and insurance renewal</h3><dl><dt>Challenge</dt><dd>Outdated workstations, uncertain backup recovery and access to sensitive patient information.</dd><dt>Our approach</dt><dd>Review patch status, remote access, MFA, backup evidence and staff training with the practice's IT and clinical vendors.</dd><dt>Target outcome</dt><dd>A prioritized risk register and better-documented recovery and insurance readiness.</dd></dl><button type="button" class="case-link" data-demo-profile="clinic">Explore healthcare dashboard →</button></div></article>
-            <article class="case-study"><img src="assets/photos/checkout.webp" alt="Small business counter" width="1363" height="908" loading="lazy"><div class="case-content"><div class="case-tag">Web security · Fictional example</div><h3>A small business worried about a compromised WordPress site</h3><dl><dt>Challenge</dt><dd>Outdated plugins and unfamiliar administrator accounts put business continuity and customer trust at risk.</dd><dt>Our approach</dt><dd>Assess the site within an authorized scope, review software and access, coordinate cleanup and updates, and verify recovery options.</dd><dt>Target outcome</dt><dd>A hardened website and repeatable patch and backup process.</dd></dl><button type="button" class="case-link" data-demo-profile="agency">Explore web security dashboard →</button></div></article>
+            <article class="case-study"><img src="assets/photos/terminal.webp" alt="Payment terminal at a retail business" width="848" height="565" loading="lazy"><div class="case-content"><div class="case-tag">Ecommerce · Example</div><h3>A retailer facing a wave of suspicious $1 charges</h3><dl><dt>Challenge</dt><dd>Unusual small authorizations raise concerns about card-testing fraud and payment processing costs.</dd><dt>Our approach</dt><dd>Review gateway alerts, checkout configuration and account permissions, then coordinate fraud-control improvements with the payment provider.</dd><dt>Target outcome</dt><dd>Earlier visibility into suspicious activity and a documented response plan.</dd></dl><button type="button" class="case-link" data-demo-profile="store">Explore retail dashboard →</button></div></article>
+            <article class="case-study"><img src="assets/photos/clinical.webp" alt="Medical imaging equipment" width="848" height="565" loading="lazy"><div class="case-content"><div class="case-tag">Healthcare · Example</div><h3>A radiology practice preparing for ransomware and insurance renewal</h3><dl><dt>Challenge</dt><dd>Outdated workstations, uncertain backup recovery and access to sensitive patient information.</dd><dt>Our approach</dt><dd>Review patch status, remote access, MFA, backup evidence and staff training with the practice's IT and clinical vendors.</dd><dt>Target outcome</dt><dd>A prioritized risk register and better-documented recovery and insurance readiness.</dd></dl><button type="button" class="case-link" data-demo-profile="clinic">Explore healthcare dashboard →</button></div></article>
+            <article class="case-study"><img src="assets/photos/checkout.webp" alt="Small business counter" width="1363" height="908" loading="lazy"><div class="case-content"><div class="case-tag">Web security · Example</div><h3>A small business worried about a compromised WordPress site</h3><dl><dt>Challenge</dt><dd>Outdated plugins and unfamiliar administrator accounts put business continuity and customer trust at risk.</dd><dt>Our approach</dt><dd>Assess the site within an authorized scope, review software and access, coordinate cleanup and updates, and verify recovery options.</dd><dt>Target outcome</dt><dd>A hardened website and repeatable patch and backup process.</dd></dl><button type="button" class="case-link" data-demo-profile="agency">Explore web security dashboard →</button></div></article>
             
           </div>
         </div>
@@ -284,7 +279,7 @@
             </article>
             <article>
               <h3>All-in-one security platform</h3>
-              <p>Explore the console and download a sample report.</p>
+              <p>Explore the console with sample data.</p>
               <a class="text-link" href="#demo">Open the console</a>
             </article>
           </div>
@@ -307,7 +302,7 @@
           </div>
         </div>
       </section>
-      <section id="faq" class="paper"><div class="wrap"><h2>Frequently asked questions</h2><div class="security-faq"><details><summary>Do we need to replace our existing IT provider?</summary><p>No. We can work alongside your internal team or provider to assess risks and coordinate improvements.</p></details><details><summary>What will we receive after an assessment?</summary><p>An owner briefing and a fix list with evidence, responsible roles and verification steps. <a class="text-link" href="/sample-assessment/">See a sample finding.</a></p></details><details><summary>Can you help with insurance and compliance?</summary><p>We help review controls and organize evidence. Insurers and auditors make their own determinations.</p></details><details><summary>Can we start with just one system?</summary><p>Yes. Start with a WordPress site, payment gateway, Microsoft 365 environment or other agreed scope.</p></details><details><summary>Is the security platform available now?</summary><p>Not yet. The console is a prototype with sample records. Live integrations and automated monitoring are planned.</p></details></div></div></section>
+      <section id="faq" class="paper"><div class="wrap"><h2>Frequently asked questions</h2><div class="security-faq"><details><summary>Do we need to replace our existing IT provider?</summary><p>No. We can work alongside your internal team or provider to assess risks and coordinate improvements.</p></details><details><summary>What will we receive after an assessment?</summary><p>An owner briefing and a fix list with evidence, responsible roles and verification steps. <a class="text-link" href="/sample-assessment/">See a sample finding.</a></p></details><details><summary>Can you help with insurance and compliance?</summary><p>We help review controls and organize evidence. Insurers and auditors make their own determinations.</p></details><details><summary>Can we start with just one system?</summary><p>Yes. Start with a WordPress site, payment gateway, Microsoft 365 environment or other agreed scope.</p></details></div></div></section>
 <section id="contact">
         <div class="wrap contact-layout">
           <div>
