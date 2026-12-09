@@ -1,18 +1,28 @@
-/* Elements are visible by default, including without script or with reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal="title"].reveal-enter {
-    animation: headline-enter 640ms cubic-bezier(.2,.75,.2,1) backwards;
+/* Content is visible before enhancement, in print, and with reduced motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .scroll-waiting { opacity: 0; }
+  .scroll-playing {
+    animation: scroll-fade-up 820ms cubic-bezier(.22,.61,.36,1) var(--reveal-delay, 0ms) backwards;
   }
-  [data-reveal="image"].reveal-enter {
-    animation: image-unveil 780ms cubic-bezier(.2,.8,.25,1) backwards;
+  @keyframes scroll-fade-up {
+    from { opacity: 0; translate: 0 28px; }
+    to { opacity: 1; translate: 0 0; }
   }
-  @keyframes headline-enter {
-    from { clip-path: inset(-.12em -.12em 88%); translate: 0 .36em; }
-    to { clip-path: inset(-.12em); translate: 0 0; }
+  .scroll-playing:is(figure,.studio-art,.hero-photo) { animation-name: scroll-image-in; }
+  @keyframes scroll-image-in {
+    from { opacity: 0; translate: 0 22px; clip-path: inset(9% 0 0); }
+    to { opacity: 1; translate: 0 0; clip-path: inset(0); }
   }
-  @keyframes image-unveil {
-    from { clip-path: inset(0 0 72% 0); opacity: .65; }
-    to { clip-path: inset(0); opacity: 1; }
+  .scroll-waiting:focus-within, .scroll-playing:focus-within {
+    opacity: 1;
+    animation: none;
+  }
+  @supports (animation-timeline: view()) {
+    .module-plate svg {
+      animation: plate-drift linear both;
+      animation-timeline: view();
+    }
+    @keyframes plate-drift { from { translate: 0 6px; } to { translate: 0 -6px; } }
   }
   @media (hover: hover) and (pointer: fine) {
     .tools-view figure img, .module-plate svg, .case-study img {
