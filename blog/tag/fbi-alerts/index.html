@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>FBI alerts | GhostSec Blog</title>
+    <meta name="theme-color" content="#182638">
+    <link rel="icon" href="/assets/shield.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="/assets/site.css?v=20261208-plates">
+
+
+
+<link rel="stylesheet" href="/assets/mobile-tabs.css">
+<link rel="stylesheet" href="/assets/reveal.css?v=section-3">
+<script defer src="/assets/reveal.js?v=section-3"></script>
+<meta name="description" content="FBI alerts articles in GhostSec Blog."><link rel="canonical" href="https://security.ghostop.ai/blog/tag/fbi-alerts/"><link rel="alternate" type="application/rss+xml" title="GhostSec Blog" href="https://security.ghostop.ai/feed.xml"><meta property="og:type" content="website"><meta property="og:site_name" content="GhostSec Blog"><meta property="og:title" content="FBI alerts"><meta property="og:description" content="FBI alerts articles in GhostSec Blog."><meta property="og:url" content="https://security.ghostop.ai/blog/tag/fbi-alerts/"><link rel="stylesheet" href="/blog/journal.css"><script defer src="/blog/journal.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "FBI alerts", "description": "FBI alerts articles in GhostSec Blog.", "url": "https://security.ghostop.ai/blog/tag/fbi-alerts/", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://security.ghostop.ai/blog/thirteen-minutes-internet-facing-list/", "name": "Three servers in 13 minutes: the list the FBI wants you to make"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GhostSec Blog", "item": "https://security.ghostop.ai/blog/"}, {"@type": "ListItem", "position": 2, "name": "FBI alerts", "item": "https://security.ghostop.ai/blog/tag/fbi-alerts/"}]}]}</script><meta name="robots" content="noindex,follow"><meta property="og:image" content="https://security.ghostop.ai/blog/thirteen-minutes-internet-facing-list/cover.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://security.ghostop.ai/blog/thirteen-minutes-internet-facing-list/cover.webp"></head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <nav class="wrap" aria-label="Main navigation">
+        <a class="brand" href="/">
+          <img src="/assets/shield.svg" width="36" height="36" alt="">
+          <span>GhostOp <i>Security</i>
+          </span>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-controls="mainMenu" aria-expanded="false" aria-label="Open navigation"><span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span></button>
+        <div class="navlinks" id="mainMenu"><a href="/blog/">Blog</a>
+          <a href="/#site-check">Free scan</a>
+          <a href="/#platforms">Platforms</a>
+          <a href="/#demo">Security console</a>
+          <a href="/#solutions">Services</a><a href="/#case-studies">Case studies</a><a href="/#engagements">Pricing</a>
+          <a href="/#about">About us</a>
+          <a href="mailto:leads@ghostop.ai?subject=GhostOp%20Security%20assessment">Contact</a>
+        </div>
+      </nav>
+    </header>
+<main id="main" class="journal journal-security"><div class="journal-shell"><nav aria-label="Breadcrumb"><a class="" href="/blog/">GhostSec Blog</a> / FBI alerts</nav><h1 class="journal-mast">FBI alerts</h1><a class="journal-pill" href="/blog/">Search all articles</a><div class="journal-layout"><div><p class="result-note" role="status" hidden></p><div class="journal-cards"><article class="journal-card" data-facets="[&quot;Updates and exposure&quot;, [&quot;FBI alerts&quot;, &quot;internet exposure&quot;, &quot;small business&quot;], &quot;2026-12&quot;]" data-search="The first command was a polite one. Whoever, or whatever, had found a way into the internet provider’s web server began by asking where it was: which account it was running as, which version of Linux, which files belonged to the application. Seven minutes later it was reading subscriber records. Names, addresses, phone numbers. At thirteen minutes it had planted its own remote-control files on three neighboring servers. Microsoft, which published the account on December 1 , says the operation ran a few hours from first contact to containment and ties it to an AI-assisted attack framework called CyberStrikeAI. You do not run an internet provider. Keep reading anyway, because nothing in the story depends on the victim being large. What happened, without the jargon The way in was a custom web application, the kind of thing a business has built once and then forgets is facing the whole internet. Microsoft does not name a specific flaw. It says the intruder got the server to run commands through the application’s own code. What came next is the instructive part. Nobody guessed a password. The intruder read the application’s settings, where the database login was stored so the application could use it, and then ran its queries through the application’s own database helper. The door was open and the keys were on a hook just inside. While that was running, it studied how a sister application accepted file uploads and used the same route to reach the other machines. None of this is new. Intruders have worked this way for a long time. What is new is the clock. A person doing it by hand reads, thinks, mistypes, gets coffee. Microsoft describes an operation that tried something, failed, changed the account or the route and tried again, with none of the pauses. The intrusion by the clock, as Microsoft reported it. Two FBI warnings in three weeks The FBI has now said the same thing twice. A flash alert on November 13 described a similar framework, ARTEX, automating intrusions from first look to data theft, with some reaching privileged access “in under three hours.” A public service announcement on December 5 widened the warning and urged particular attention from anyone running internet-exposed applications, self-service portals, cloud services and partner or supplier systems. CISA put out its own alert in between. As Security Boulevard reported it , the tools do not change what attackers do. They let them do it faster and to more targets at once. One line in the November flash should interest any office that outsources its IT. The FBI describes a supply chain compromise affecting ConnectWise Cloud Backup customers, with sign-in attempts against more than 2,250 downstream tenants. ConnectWise makes software that IT providers use to look after their clients. “Downstream tenants” is a dry way of saying the clients: offices like yours, reached through the company that manages them. If an outside firm runs your Microsoft 365, it is fair to ask them this week whether a ConnectWise application was ever installed in your account, and whether they have reviewed sign-ins going back to October 1, the starting point the FBI suggests. You were never protected by being small For years the comfortable line was “we’re too small for anyone to bother.” It was half true. You were not protected by being small. You were protected by being tedious. Breaking into a ten-person office cost a skilled person an afternoon, and there were better-paying afternoons elsewhere. Thirteen minutes of a machine’s time is not an afternoon. When the labor is nearly free, the tedious targets get done too. That is what these alerts mean for a small business, and it is a reason to act without panic. The fixes have not changed. The grace period for getting around to them has. One page, three columns Both FBI documents open their advice the same way: inventory everything you have that faces the internet, including the peripheral systems that get less attention. For a large company that is a project. For you it is one page, and most of it can be written from your bills. Start with your domain. Sign in wherever its DNS records are kept (if you are not sure where that is, this drill will find it ) and read down the list of names. Each one points at something. The website. The email service. And often a surprise: the old booking page, a “test” copy of the site left over from the redesign, a portal a vendor set up three years ago. Then ask whoever looks after the office network one question. Is anything inside this office reachable from outside? Remote desktop to the front-desk PC, the camera recorder, the storage box in the closet, the router’s own admin page. Give each item a line and three columns. Example entries. The amber cells are where the work is. The first column asks whether the thing needs to be public at all. A website does. The admin login for that website does not have to be reachable from everywhere on earth, and remote access to a desktop should almost never sit open on the internet. The FBI’s wording is to restrict administrative interfaces to trusted networks, and your IT person will know what that means for each line. Anything nobody can explain gets switched off, and you see who complains. The second column is who updates it and when they last did. Not “the web guy.” A name and a date. Website plugins are the classic gap: the agency that built the site considers the job finished, the office assumes the agency is still watching, and the plugin has been asking for an update since spring. If the honest entry is “nobody,” you have found your first fix. The third is whether the login asks for a second factor. Anything with an admin password and no second step goes to the top of the pile. Why the list comes before the shopping It is tempting to skip ahead and buy something. Give it a week. In Microsoft’s account the security software did raise alerts, but several of the first ones came after the operation was already under way. Detection is worth having. It does not replace there being less to attack, and nobody can patch, lock down or switch off a thing they do not know they own. Expect the page to be short. The line to worry about is usually not the website everyone remembers. It is the one somebody adds at the end, starting with “oh, and there’s also.” GhostOp Security is a security consulting practice in St. Petersburg, Florida. Ask for a free 15-minute check and we’ll tell you the three things to fix first, whether you hire us or not. Start here ."><a class="story-photo" href="/blog/thirteen-minutes-internet-facing-list/" aria-hidden="true" tabindex="-1"><img src="/blog/thirteen-minutes-internet-facing-list/thumb.webp" width="480" height="296" alt="" loading="lazy"></a><div class="story-copy"><div class="journal-meta"><a class="journal-pill" href="/blog/category/updates-and-exposure/">Updates and exposure</a><time datetime="2026-12-09">December 9, 2026</time></div><h2><a class="" href="/blog/thirteen-minutes-internet-facing-list/">Three servers in 13 minutes: the list the FBI wants you to make</a></h2><p>Microsoft watched an AI-assisted break-in reach three more servers in 13 minutes. The FBI’s first fix is a list, and a ten-person office can write it.</p></div></article></div><a class="reset-search" href="/blog/" hidden>Clear filters</a></div><aside class="journal-rail"><h2>Recent posts</h2><ul><li><a class="" href="/blog/thirteen-minutes-internet-facing-list/">Three servers in 13 minutes: the list the FBI wants you to make</a></li><li><a class="" href="/blog/who-can-renew-your-domain/">If your web agency closed on Friday, who could renew your domain?</a></li><li><a class="" href="/blog/restore-one-file/">Can your backup provider bring back yesterday’s price sheet?</a></li></ul><h2>Categories</h2><div class="journal-pills"><a class="journal-pill" id="account-security" href="/blog/category/account-security/">Account security</a><a class="journal-pill" id="backup-and-recovery" href="/blog/category/backup-and-recovery/">Backup and recovery</a><a class="journal-pill" id="updates-and-exposure" href="/blog/category/updates-and-exposure/">Updates and exposure</a></div><h2>Archive</h2><div class="journal-months"><a class="" href="/blog/archive/2026-12/">December 2026</a></div></aside></div><div class="journal-foot"><label>Appearance <select data-appearance><option value="edition">Edition</option><option value="paper">Paper</option><option value="night">Night</option></select></label><a class="journal-rss" href="/feed.xml" aria-label="RSS feed" title="RSS feed"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg></a></div></div></main>
+    <footer class="wrap footer">
+      <span>GhostOp Security</span>
+      <a href="https://ghostop.ai">A GhostOp Company</a>
+      <!-- Blog link (owner, 2026-12-08): build_blog.py copies this footer onto every blog page. -->
+      <a href="/blog/">Blog</a>
+    </footer>
+  <script>
+    // Responsive disclosure navigation. Without JS, links remain available.
+    (() => {
+      const nav = document.querySelector("header nav");
+      const toggle = document.getElementById("menuToggle");
+      const menu = document.getElementById("mainMenu");
+      const compact = matchMedia("(max-width: 1100px)");
+      function setOpen(open, restoreFocus = false) {
+        const expanded = compact.matches && open;
+        nav.classList.toggle("menu-open", expanded);
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.setAttribute("aria-label", expanded ? "Close navigation" : "Open navigation");
+        menu.inert = compact.matches && !expanded;
+        if (restoreFocus) toggle.focus();
+      }
+      nav.classList.add("menu-enhanced");
+      setOpen(false);
+      toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+      menu.addEventListener("click", event => { if (event.target.closest("a") && compact.matches) setOpen(false, true); });
+      document.addEventListener("keydown", event => { if (event.key === "Escape" && nav.classList.contains("menu-open")) setOpen(false, true); });
+      document.addEventListener("click", event => { if (!nav.contains(event.target) && nav.classList.contains("menu-open")) setOpen(false); });
+      compact.addEventListener("change", () => setOpen(false));
+    })();
+    // Open the corresponding simulated console view.
+    document.querySelectorAll("[data-demo-view]").forEach(button => button.addEventListener("click", () => {
+      const view = Array.from(document.querySelectorAll("[data-view]")).find(item => item.dataset.view === button.dataset.demoView);
+      if (view?.getAttribute("aria-pressed") !== "true") view?.click();
+      document.getElementById("demo").scrollIntoView();
+    }));
+    // Case studies link to existing fictional dashboard profiles.
+    document.querySelectorAll("[data-demo-profile]").forEach(button => button.addEventListener("click", () => {
+      const select = document.getElementById("tenant");
+      select.value = button.dataset.demoProfile;
+      select.dispatchEvent(new Event("change"));
+      document.querySelector('[data-view="Overview"]')?.click();
+      document.getElementById("demo").scrollIntoView();
+    }));
+    </script>
+  <nav class="mobile-tabs" aria-label="Quick navigation">
+      <a href="/#site-check"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5M8 10.5h5"/></svg>Scan</a>
+      <a href="/#services"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12s3.5-6.5 9-6.5 9 6.5 9 6.5-3.5 6.5-9 6.5S3 12 3 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>Blind spots</a>
+      <a href="/#demo"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 9l2.5 2-2.5 2m5 0h4"/></svg>Console</a>
+      <a href="/#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Contact</a>
+    </nav>
+  <script src="/assets/mobile-tabs.js" defer></script>
+  </body>
+</html>
