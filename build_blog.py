@@ -10,6 +10,7 @@ import subprocess
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
+from urllib.parse import quote, urlencode
 
 ROOT = Path(__file__).resolve().parent
 BLOG = ROOT / "blog"
@@ -55,6 +56,29 @@ def route(kind, value):
 
 def link(url, label, cls=""):
     return f'<a class="{cls}" href="{e(url)}">{e(label)}</a>'
+
+def article_share(path, title):
+    canonical = BASE + path
+
+    def tagged(source, medium):
+        return canonical + "?" + urlencode({"utm_source": source, "utm_medium": medium, "utm_campaign": "article_share"})
+
+    def composer(endpoint, **params):
+        return endpoint + "?" + urlencode(params, quote_via=quote)
+
+    links = [
+        ("LinkedIn", composer("https://www.linkedin.com/sharing/share-offsite/", url=tagged("linkedin", "social"))),
+        ("Facebook", composer("https://www.facebook.com/sharer/sharer.php", u=tagged("facebook", "social"))),
+        ("X", composer("https://x.com/intent/tweet", text=title, url=tagged("x", "social"))),
+        ("Email", composer("mailto:", subject=title, body=tagged("email", "email"))),
+    ]
+    options = "".join(
+        f'<a href="{e(url)}" aria-label="Share by email">Email</a>' if label == "Email"
+        else f'<a href="{e(url)}" aria-label="Share on {label}" target="_blank" rel="noopener noreferrer">{label}</a>'
+        for label, url in links
+    )
+    return f'<nav class="journal-share" aria-label="Share article"><span>Share</span>{options}</nav>'
+
 
 def pill(kind, value):
     return link(route(kind, value), value, "journal-pill")
@@ -188,7 +212,7 @@ for p in posts:
     recs=related(p)
     after = f'<section class="journal-related"><h2>Related posts</h2><div class="journal-cards">{"".join(card(x) for x in recs)}</div></section>' if recs else ""
     action = link("mailto:leads@ghostop.ai?subject=GhostOp%20Security%20check","Ask GhostOp about a security check") if IS_SECURITY else link(CTA,"Book a pilot call","pilot-link")
-    content=heading+f'<div class="journal-read"><article class="journal-body">{body}</article><div class="journal-pills" aria-label="Article tags">{topics}</div><p class="story-action">{action}</p></div>'+after
+    content=heading+f'<div class="journal-read"><article class="journal-body">{body}</article>{article_share(path, p["title"])}<div class="journal-pills" aria-label="Article tags">{topics}</div><p class="story-action">{action}</p></div>'+after
     org={"@type":"Organization","name":PUBLISHER,"url":BASE+"/","logo":{"@type":"ImageObject","url":BASE+LOGO}}
     posting={"@type":"BlogPosting","headline":p["title"],"description":p["desc"],"url":BASE+path,"mainEntityOfPage":BASE+path,"datePublished":p["date"],"dateModified":p["modified"],"image":BASE+path+"cover.webp","author":org,"publisher":org,"articleSection":p["category"],"keywords":p["tags"],"inLanguage":"en-US"}
     page(path,p["title"],p["desc"],content,{"@context":"https://schema.org","@graph":[posting,crumbs([(NAME,"/blog/"),(p["category"],route("category",p["category"])),(p["title"],path)])]},BASE+path+"cover.webp",p)

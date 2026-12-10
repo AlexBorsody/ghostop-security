@@ -78,3 +78,17 @@
 .journal .facet-fields{position:absolute;right:0;top:calc(100% - .5rem);z-index:5;display:flex;flex-wrap:wrap;gap:.7rem;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.85rem;box-shadow:0 6px 18px #0002}
 .journal .journal-facets summary:focus-visible{outline:3px solid var(--accent)}
 @media(max-width:580px){.journal .journal-filter{align-items:end;margin-bottom:1.3rem}.journal .journal-filter .search-box{flex:1 1 8rem}.journal .journal-filter button,.journal .journal-filter .journal-facets{flex:0 0 auto}.journal .journal-filter button{padding-inline:.7rem}.journal .journal-filter summary{padding-inline:.55rem}.journal .facet-fields{left:0}.journal .journal-filter .facet-fields label{flex:1 1 7.5rem}}
+
+.journal .journal-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem .65rem;
+  margin-block: 1.6rem 0;
+  padding-block: .6rem 0;
+  border-top: 1px solid var(--line);
+  font: 600 .85rem/1.35 system-ui, sans-serif;
+}
+.journal .journal-share span { color: var(--muted); margin-right: .2rem; }
+.journal .journal-share a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .3rem; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.journal .journal-share a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
