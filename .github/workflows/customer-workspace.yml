@@ -17,6 +17,8 @@ jobs:
         with: {node-version: 24}
       - name: Test account boundaries and scheduled monitoring
         run: node --test saas/*.test.mjs && node --check saas/public/app.js
+      - name: Exercise disposable Workers runtime
+        run: bash saas/smoke.sh
       - name: Deploy isolated workspace Worker
         working-directory: saas
         env:

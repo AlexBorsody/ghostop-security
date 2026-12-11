@@ -168,7 +168,7 @@ async function start() {
         $('welcome').textContent='Workspace invitation required';
         $('intro').textContent='Contact your workspace administrator to request access.';
         $('user').hidden=false;
-        $('signin').hidden=$('access').hidden=$('invite').hidden=true;
+        $('signin').hidden=$('access').hidden=$('loginHint').hidden=true;
       }
     } else {
       $('message').textContent='Could not load your workspace. ';
