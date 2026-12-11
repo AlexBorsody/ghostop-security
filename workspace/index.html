@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Security workspace | GhostOp</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#10273c;font:16px/1.5 system-ui}header{background:#0c243b;color:white;padding:22px 5%}a{color:inherit}header a{font-weight:750;text-decoration:none}header span{float:right;color:#75e8d5}main{max-width:1050px;margin:auto;padding:32px 5%}h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.045em;line-height:1.05;margin:12px 0}h2{font-size:21px;margin:6px 0}p{margin:8px 0 16px}article,form{background:white;border:1px solid #cad7df;border-radius:14px;padding:20px;margin:16px 0;overflow-wrap:anywhere}.row{display:flex;align-items:end;gap:12px;flex-wrap:wrap}label{display:grid;gap:5px;flex:1 1 150px;font-weight:600;font-size:14px}input,select,button{font:inherit;min-width:0;max-width:100%;padding:11px;border-radius:7px;border:1px solid #abbcc9;background:white;color:inherit}button{background:#104967;color:white;font-weight:650;cursor:pointer;border:none}button:hover{background:#087361}button:disabled{opacity:.5}strong{color:#006854}progress{width:100%;accent-color:#078877}small{color:#456379}#notice{color:#993710}article[data-risk=high]{border-left:5px solid #c24a32}article[data-state=Verified]{border-left:5px solid #098473}#metrics{margin-top:24px} @media print{form,button,.toolbar,small,#notice{display:none}article{break-inside:avoid}}
+</style>
+<header><a href="/">GhostOp Security</a><span>Workspace β</span></header>
+<main><h1>Security workspace</h1>
+<p>Import a <a href="/#site-check">website check</a> or add findings by hand. Assign each fix and record how you verified it.</p>
+<small>This tab keeps your work in memory. Save a project file before leaving. Files are unencrypted. Leave out secrets and personal data.</small>
+<div class="row toolbar"><label>Open project or scan JSON<input id="file" type="file" accept=".json,application/json"></label><button id="save">Save project</button><button id="report">Export report</button></div>
+<p id="notice" role="alert"></p>
+<form id="add" class="row"><label>System<input required maxlength="160" name="system" placeholder="Storefront"></label><label>Finding<input required maxlength="300" name="finding" placeholder="Former vendor has access"></label><label>Priority<select name="risk"><option>High</option><option selected>Medium</option><option>Low</option></select></label><button>Add finding</button></form>
+<div id="metrics" aria-live="polite"></div><progress id="bar" max="1" value="0" aria-label="Verified"></progress>
+<div id="cards"></div></main>
+<script>
+const $=id=>document.getElementById(id), states=['Open','In progress','Ready for review','Verified'], risks=['high','medium','low'];
+let rows=[],dirty=false;
+function note(s){$('notice').textContent=s}
+function metrics(){
+ const done=rows.filter(x=>x.state==='Verified').length;
+ $('metrics').textContent=done+' of '+rows.length+' verified · '+rows.filter(x=>x.risk==='high'&&x.state!=='Verified').length+' high priority open';
+ $('bar').max=rows.length||1;$('bar').value=done;
+ $('save').disabled=$('report').disabled=!rows.length
+}
+function clean(v,max=2000){
+ if(v==null)return '';
+ if(typeof v!=='string'||v.length>max)throw Error('Invalid or oversized field.');
+ return v.trim()
+}
+function read(data){
+ if(!Array.isArray(data.findings)||data.findings.length>500)throw Error('Choose a project or scan with up to 500 findings.');
+ const project=data.format==='ghostop-1';
+ const next=data.findings.filter(f=>project||f.sev!=='info').map(f=>{
+ const x={system:clean(project?f.system:data.host,160),title:clean(f.title,300),risk:clean(project?f.risk:f.sev).toLowerCase(),detail:clean(f.detail),fix:clean(f.fix),owner:project?clean(f.owner,120):'',proof:project?clean(f.proof,500):'',state:project?f.state:'Open'};
+ if(!x.system||!x.title||!risks.includes(x.risk)||!states.includes(x.state)||(x.state==='Verified'&&(!x.proof||!x.owner)))throw Error('Check the project fields and verification records.');
+ return x});
+ if(!next.length)throw Error('No actionable findings in this file.');
+ if(rows.length&&!confirm('Replace this workspace with the selected file?'))return;
+ rows=next;dirty=!project;draw();note('')
+}
+function node(parent,tag,t=''){const n=document.createElement(tag);n.textContent=t;parent.append(n);return n}
+function draw(){
+ $('cards').replaceChildren();metrics();
+ for(const x of rows){
+ const c=node($('cards'),'article');c.dataset.risk=x.risk;c.dataset.state=x.state;
+ node(c,'strong',x.risk.toUpperCase()+' · '+x.system);node(c,'h2',x.title);
+ if(x.detail)node(c,'p',x.detail);if(x.fix)node(c,'p','Suggested fix — '+x.fix);
+ const line=node(c,'div');line.className='row';
+ const state=node(node(line,'label','Status'),'select');for(const s of states)node(state,'option',s);state.value=x.state;
+ for(const [k,t,len] of [['owner','Owner',120],['proof','Verification note',500]]){
+ const e=node(node(line,'label',t),'input');e.value=x[k];e.maxLength=len;
+ e.oninput=()=>{dirty=true;x[k]=e.value.trim();if(x.state==='Verified'){state.value=x.state=c.dataset.state='Ready for review'}metrics();note('')}}
+ state.onchange=()=>{if(state.value==='Verified'&&(!x.owner||!x.proof)){state.value=x.state;note('Enter an owner and verification note before marking a fix verified.');return}
+ dirty=true;x.state=c.dataset.state=state.value;metrics();note('')};
+ const remove=node(line,'button','Remove');remove.onclick=()=>{if(confirm('Remove this finding?')){rows=rows.filter(y=>y!==x);dirty=true;draw()}}
+ }}
+$('add').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),system=d.get('system').trim(),title=d.get('finding').trim();if(!system||!title||rows.length>=500)return note('Enter a system and finding. Limit 500 per project.');
+ rows.unshift({system,title,risk:d.get('risk').toLowerCase(),state:'Open',owner:'',proof:'',detail:'',fix:''});dirty=true;draw();note('');e.target.elements.finding.value=''};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>16000000)throw Error('File exceeds 16 MB.');read(JSON.parse(await f.text()))}catch(err){note(err instanceof SyntaxError?'Invalid JSON.':err.message)}finally{e.target.value=''}};
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('save').onclick=()=>{download('ghostop-project.json',JSON.stringify({format:'ghostop-1',findings:rows},null,2));dirty=false};
+$('report').onclick=()=>download('ghostop-report.txt',['GhostOp Security | '+new Date().toISOString(),$('metrics').textContent,'Verification statuses are user recorded.',...rows.map(x=>[x.system+' — '+x.title,x.risk+' | '+x.state,'Owner: '+(x.owner||'Unassigned'),x.detail,x.fix,'Verification: '+(x.proof||'Pending')].filter(Boolean).join('\n'))].join('\n\n'));
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+draw();
+if(location.hash==='#import')try{const raw=sessionStorage.getItem('ghostop-transfer');sessionStorage.removeItem('ghostop-transfer');history.replaceState(null,'',location.pathname);if(raw)read(JSON.parse(raw));else note('No scan waiting. Open a saved file or run a website check.')}catch(e){note(e.message)}
+</script></html>
