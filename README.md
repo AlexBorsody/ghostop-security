@@ -1,6 +1,14 @@
 # GhostOp Security
 
-Small-business cybersecurity consulting and an interactive preview of a proprietary assessment and monitoring product for businesses and MSPs. The homepage presents both lines of business. The product uses fictional records.
+Preventative cybersecurity for small and midsize businesses and MSPs. The homepage describes the service in three steps. Discover, remediate and verify. The embedded console uses fictional records.
+
+## Security workspace beta
+
+[Open the browser workspace](https://security.ghostop.ai/workspace/). Add a finding or transfer an authorized website check. Assign an owner, document verification and choose a next review date. Filter the queue to see overdue, due today, upcoming and unscheduled items. Dates are local. The queue does not send reminders.
+
+Save a JSON project before leaving the tab. Reopen it to continue. Export a text report for review. Both files are unencrypted. Use sanitized records only. Earlier projects without dates appear as unscheduled.
+
+To check the workflow, add a fictional finding. Choose **In 30 days** and confirm it appears under Upcoming. Mark it verified with an owner and note, save and reopen the project, then check that the report includes both dates.
 
 **Production** [security.ghostop.ai](https://security.ghostop.ai/) · **Parent studio** [ghostop.ai](https://ghostop.ai/)
 
