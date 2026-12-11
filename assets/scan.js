@@ -140,6 +140,18 @@ function report(r) {
     + "&body=" + encodeURIComponent(`Hi GhostOp,\n\nI ran the free check on ${r.host} (grade ${r.grade}, ${r.score}/100). Top items:\n${top}\n\nReport: ${shareUrl}\n\nName:\nPhone:\n`);
   cta.append(el("p", "This free check only sees what's public. A full assessment also covers logins, backups, payments, staff devices and email accounts."), link);
 
+  // Transfer only on request, in the same tab. The workspace consumes the record once.
+  if (r.findings.some(f => f.sev !== "info")) {
+    const track = el("button", "Track fixes in workspace", "btn");
+    track.type = "button";
+    track.onclick = () => {
+      try {
+        sessionStorage.setItem("ghostop-transfer", JSON.stringify({host:r.host, findings:r.findings}));
+        location.assign("/workspace/#import");
+      } catch { track.textContent = "Enable session storage to transfer findings"; }
+    };
+    cta.append(track);
+  }
   out.dataset.tone = r.grade <= "B" ? "good" : r.grade === "C" ? "fair" : "poor";
   out.replaceChildren(head, board, el("h4", "Built with"), stack, cta);
 }
