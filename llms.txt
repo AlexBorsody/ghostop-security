@@ -1,0 +1,15 @@
+# GhostOp Security
+
+> Practical cybersecurity assessments, patch auditing, payment fraud prevention and managed security for growing businesses.
+
+## GhostSec Blog
+
+- [Sixteen days in the network. The $100,000 was for the paperwork](https://security.ghostop.ai/blog/sixteen-days-risk-analysis/): A Tampa medical device company just paid $100,000 after ransomware. The only issue cited was its HIPAA risk analysis. Here is what that document is.
+- [What ARTEX means for AI penetration testing at small and midsize businesses](https://security.ghostop.ai/blog/artex-ai-penetration-testing/): ARTEX was built for authorized security testing. Its misuse shows business owners what to ask about vendor access, alerts and evidence that a fix worked.
+- [The copier lease is up. Who gets the hard drive?](https://security.ghostop.ai/blog/returning-a-leased-copier/): A pickup receipt tells you where the copier went. Before it leaves, find out which documents it kept and who will verify the drive was erased.
+- [Microsoft 365 is retiring text codes. Who in your office still needs one?](https://security.ghostop.ai/blog/microsoft-365-text-code-retirement/): Microsoft starts phasing out its own sign-in texts in February 2027. Find who depends on them and test a replacement on the computer they use for work.
+- [Three servers in 13 minutes: the list the FBI wants you to make](https://security.ghostop.ai/blog/thirteen-minutes-internet-facing-list/): Microsoft watched an AI-assisted break-in reach three more servers in 13 minutes. The FBI’s first fix is a list, and a ten-person office can write it.
+- [If your web agency closed on Friday, who could renew your domain?](https://security.ghostop.ai/blog/who-can-renew-your-domain/): Run a read-only handoff drill to find your registrar, verify who controls renewal and spot recovery email that depends on the domain itself.
+- [Can your backup provider bring back yesterday’s price sheet?](https://security.ghostop.ai/blog/restore-one-file/): A harmless two-version file gives a business owner a way to verify what a backup can recover, how long it takes and who can authorize the restore.
+- [An invoice reply disappeared. Check the mailbox rules.](https://security.ghostop.ai/blog/missing-invoice-reply/): Trace a missing reply and verify who changed the mailbox rule.
+- [Who still has access to your business Google account?](https://security.ghostop.ai/blog/google-account-connections/): A five-minute access review for the owner who has changed agencies, tools or staff.
