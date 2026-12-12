@@ -32,6 +32,8 @@ async function testViewport(width, height) {
     control.value = value;
     control.dispatchEvent(new win.Event("change",{bubbles:true}));
   }
+  const strip=doc.querySelector('.platform-strip a[href="/platform/"]');
+  check(strip && strip.getBoundingClientRect().height >= 44 && strip.getBoundingClientRect().right <= width && strip.scrollWidth <= strip.clientWidth+1, "Product callout missing or overflowing");
   const menuToggle = byId("menuToggle"), mainMenu = byId("mainMenu");
   const mobileMenu = win.matchMedia("(max-width: 1100px)").matches;
   if (mobileMenu) {

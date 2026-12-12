@@ -477,3 +477,10 @@ header .navlinks a { white-space:nowrap; }
 .hero-copy .kicker{margin-bottom:15px}
 @media(max-width:850px){.hero-copy h1{font-size:clamp(32px,10.6vw,54px)}}
 @media(max-width:530px){.hero-copy .actions{display:grid;gap:10px}.hero-copy .btn{width:100%;justify-content:center}.hero-copy .lead{line-height:1.5}.hero-copy{padding-block:30px}}
+
+.platform-strip{background:#e2f5f2;color:#102638}
+.platform-strip a{display:flex;align-items:center;gap:10px 24px;padding:17px 0;font-size:15px;line-height:1.4;flex-wrap:wrap}
+.platform-strip strong{font-size:17px;letter-spacing:-.025em}
+.platform-strip b{color:#075d54;margin-left:auto}
+.platform-strip a:hover b,.platform-strip a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:960px){.platform-strip a{display:grid;gap:5px;padding:15px 0}.platform-strip b{margin-left:0}}
