@@ -92,3 +92,14 @@
 .journal .journal-share span { color: var(--muted); margin-right: .2rem; }
 .journal .journal-share a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .3rem; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
 .journal .journal-share a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Link actions retain their native navigation and keyboard behavior. */
+a[href],a[href]:hover,a[href]:focus-visible{ text-decoration:none!important }
+:where(p,figcaption,aside,footer,article li,main td,.pub-dialog) a[href]:not(:has(img,svg)):not([class]),
+a.source,a.text-link,.pub-tools button,.pub-tools [data-follow],.pub-dialog p a,.inline-button{
+ border:1px solid currentColor;border-radius:.22em;padding:.12em .42em;
+ box-decoration-break:clone;-webkit-box-decoration-break:clone
+}
+a[href]:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+footer .feed-icon,.journal-foot .journal-rss{display:inline-flex;min-width:30px;min-height:30px;padding:5px;align-items:center;justify-content:center;border:0;background:transparent}
+footer .feed-icon svg,.journal-foot .journal-rss svg{width:14px;height:14px}

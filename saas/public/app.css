@@ -133,3 +133,14 @@ body:has(#desk[hidden]) main{width:100%}
 #loginHint a{color:var(--muted);text-underline-offset:3px}
 #switch:hover{text-decoration:underline}
 @media(max-width:800px){#login{grid-template-columns:1fr}#login aside{display:none}.credentials{padding:28px 0}.wordmark{margin-bottom:32px}}
+
+/* Link actions retain their native navigation and keyboard behavior. */
+a[href],a[href]:hover,a[href]:focus-visible{ text-decoration:none!important }
+:where(p,figcaption,aside,footer,article li,main td,.pub-dialog) a[href]:not(:has(img,svg)):not([class]),
+a.source,a.text-link,.pub-tools button,.pub-tools [data-follow],.pub-dialog p a,.inline-button{
+ border:1px solid currentColor;border-radius:.22em;padding:.12em .42em;
+ box-decoration-break:clone;-webkit-box-decoration-break:clone
+}
+a[href]:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+footer .feed-icon,.journal-foot .journal-rss{display:inline-flex;min-width:30px;min-height:30px;padding:5px;align-items:center;justify-content:center;border:0;background:transparent}
+footer .feed-icon svg,.journal-foot .journal-rss svg{width:14px;height:14px}
