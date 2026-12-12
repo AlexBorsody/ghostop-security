@@ -19,6 +19,7 @@
 .remove{background:transparent;color:#873926;font-size:14px}.remove:hover{background:#fff3ef}
 @media(max-width:790px){#filters{grid-template-columns:repeat(2,minmax(0,1fr))}article,form{padding:15px}.review label{max-width:none}label{flex-basis:100%}header{font-size:14px}}
 @media print{#filters,.review-head{display:none}article[hidden]{display:block}}
+.guide{padding:16px;margin:16px 0;background:#f1f7fa;border-left:3px solid #098473}.guide p{font-size:14px}.guide label{min-width:0;flex-basis:280px}.guide input{width:100%}
 </style>
 <header><a href="/">GhostOp Security</a><span>Workspace β</span></header>
 <main><h1>Security workspace</h1>
@@ -96,6 +97,8 @@ function read(data){
  const project=data.format==='ghostop-1';
  const next=data.findings.filter(f=>project||f.sev!=='info').map(f=>{
  const x={system:clean(project?f.system:data.host,160),title:clean(f.title,300),risk:clean(project?f.risk:f.sev).toLowerCase(),detail:clean(f.detail),fix:clean(f.fix),owner:project?clean(f.owner,120):'',proof:project?clean(f.proof,500):'',state:project?f.state:'Open'};
+ x.impact=project?clean(f.impact,300):'';
+ x.retest=project?clean(f.retest,300):'';
  x.nextReview=project?checkedDay(f.nextReview):'';
  x.verifiedOn=project?checkedDay(f.verifiedOn):'';
  if(!x.system||!x.title||!risks.includes(x.risk)||!states.includes(x.state)||(x.state==='Verified'&&(!x.proof||!x.owner)))throw Error('Check the project fields and verification records.');
@@ -111,6 +114,10 @@ function draw(){
  const c=node($('cards'),'article');c.dataset.risk=x.risk;c.dataset.state=x.state;
  node(c,'strong',x.risk.toUpperCase()+' · '+x.system);node(c,'h2',x.title);
  if(x.detail)node(c,'p',x.detail);if(x.fix)node(c,'p','Suggested fix — '+x.fix);
+ const guide=node(c,'div');guide.className='guide';
+ node(guide,'strong','Plan the retest');
+ node(guide,'p','What could stop someone from doing their job? Check both the protection and the everyday task. Record what happened in the verification note.');
+ const plan=node(guide,'div');plan.className='row';
  const line=node(c,'div');line.className='row';
  const state=node(node(line,'label','Status'),'select');for(const s of states)node(state,'option',s);state.value=x.state;
  for(const [k,t,len] of [['owner','Owner',120],['proof','Verification note',500]]){
@@ -119,6 +126,20 @@ function draw(){
  state.onchange=()=>{if(state.value==='Verified'&&(!x.owner||!x.proof)){state.value=x.state;note('Enter an owner and verification note before marking a fix verified.');return}
  if(state.value==='Verified')x.verifiedOn=localDay();
  dirty=true;x.state=c.dataset.state=state.value;metrics();note('')};
+ for(const [key,label,example] of [
+   ['impact','Business impact','Staff could lose access to bookings'],
+   ['retest','What should happen after the fix?','Second factor required, then bookings open']
+ ]){
+   const input=node(node(plan,'label',label),'input');
+   input.value=x[key]||'';input.placeholder=example;input.maxLength=300;
+   input.oninput=()=>{
+     dirty=true;x[key]=input.value.trim();
+     if(key==='retest'&&x.state==='Verified'){
+       state.value=x.state=c.dataset.state='Ready for review';
+       note('Retest plan changed. Review the evidence again before verifying.');metrics();
+     }
+   };
+ }
  const review=node(c,'div');review.className='row review';
  const date=node(node(review,'label','Next review'),'input');date.type='date';date.min='1000-01-01';date.max='9999-12-31';date.value=x.nextReview;
  const schedule=(v)=>{
@@ -138,7 +159,7 @@ $('add').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),system=d
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>16000000)throw Error('File exceeds 16 MB.');read(JSON.parse(await f.text()))}catch(err){note(err instanceof SyntaxError?'Invalid JSON.':err.message)}finally{e.target.value=''}};
 function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('save').onclick=()=>{download('ghostop-project.json',JSON.stringify({format:'ghostop-1',findings:rows},null,2));dirty=false};
-$('report').onclick=()=>{metrics();download('ghostop-report.txt',['GhostOp Security | '+new Date().toISOString(),$('metrics').textContent,'Verification statuses are user recorded.',...rows.map(x=>[x.system+' — '+x.title,x.risk+' | '+x.state,'Owner: '+(x.owner||'Unassigned'),x.detail,x.fix,'Verification note: '+(x.proof||'Pending'),'Last verified: '+(x.verifiedOn||'No date recorded'),'Next review: '+(x.nextReview||'Unscheduled')+' · '+groups[due(x,localDay())]].filter(Boolean).join('\n'))].join('\n\n'))};
+$('report').onclick=()=>{metrics();download('ghostop-report.txt',['GhostOp Security | '+new Date().toISOString(),$('metrics').textContent,'Verification statuses are user recorded.',...rows.map(x=>[x.system+' — '+x.title,x.risk+' | '+x.state,'Owner: '+(x.owner||'Unassigned'),x.detail,x.fix,x.impact&&'Business impact: '+x.impact,x.retest&&'Expected result: '+x.retest,'Verification note: '+(x.proof||'Pending'),'Last verified: '+(x.verifiedOn||'No date recorded'),'Next review: '+(x.nextReview||'Unscheduled')+' · '+groups[due(x,localDay())]].filter(Boolean).join('\n'))].join('\n\n'))};
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
 draw();
 if(location.hash==='#import')try{const raw=sessionStorage.getItem('ghostop-transfer');sessionStorage.removeItem('ghostop-transfer');history.replaceState(null,'',location.pathname);if(raw)read(JSON.parse(raw));else note('No scan waiting. Open a saved file or run a website check.')}catch(e){note(e.message)}
