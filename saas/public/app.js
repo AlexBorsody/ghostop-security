@@ -7,7 +7,7 @@ const alertNames = {review_due:'Review due', review_overdue:'Review overdue', hi
 let findings = [], alerts = [], view = 'all', editing = null, activating = false;
 // Refresh stale tabs when another tab switches customers. Never broadcast account data.
 const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('ghostop-auth') : null;
-if (channel) channel.onmessage=()=>location.reload();
+if (channel) channel.onmessage=()=>{dialog.close();$('desk').hidden=true;location.reload()};
 const sessionChanged=()=>{ channel?.postMessage('changed'); location.reload(); };
 const day = () => new Date().toISOString().slice(0,10);
 
@@ -18,7 +18,7 @@ async function api(url, method='GET', data) {
   });
   const value = await res.json().catch(()=> ({}));
   if(!res.ok) {
-    if(url.startsWith('/api/') && url !== '/api/me' && [401,403].includes(res.status)) location.reload();
+    if(url.startsWith('/api/') && url !== '/api/me' && [401,403].includes(res.status)){dialog.close();$('desk').hidden=true;location.reload()}
     throw Object.assign(new Error(value.error || 'Request failed. Please try again.'), {status:res.status, value});
   }
   return value;
@@ -33,6 +33,11 @@ function node(parent, tag, text, style='') {
   el.className = style;
   parent.append(el);
   return el;
+}
+// ISO dates sort chronologically. Missing dates come last in every browser locale.
+function reviewOrder(a,b){
+  const x=a.nextReview||'9999-99-99',y=b.nextReview||'9999-99-99';
+  return x===y?0:x<y?-1:1;
 }
 function render() {
   const match = {
@@ -49,7 +54,7 @@ function render() {
   const box = $('list'), q = $('search').value.trim().toLowerCase();
   box.replaceChildren();
   const priority=x=>x.nextReview && x.nextReview<=day()?0:x.state==='Verified'?4:({high:1,medium:2,low:3})[x.risk];
-  const visible=findings.filter(match[view]).sort((a,b)=>priority(a)-priority(b)||(a.nextReview||'~').localeCompare(b.nextReview||'~'));
+  const visible=findings.filter(match[view]).sort((a,b)=>priority(a)-priority(b)||reviewOrder(a,b));
   for(const x of visible) {
     if(![x.system,x.title,x.owner].join(' ').toLowerCase().includes(q)) continue;
     const row = node(box,'button','','entry');
@@ -80,7 +85,7 @@ function render() {
     if(previous && a.kind==='high_priority'){previous.high=true;continue}
     grouped.set(a.id,{...a,high:a.kind==='high_priority'||!!previous});
   }
-  for(const a of [...grouped.values()].sort((x,y)=>(x.nextReview||'~').localeCompare(y.nextReview||'~'))) {
+  for(const a of [...grouped.values()].sort(reviewOrder)) {
     const row = node(feed,'button','','entry');
     const record=records.get(a.id);
     row.disabled=!record;
@@ -129,6 +134,7 @@ function openFinding(x) {
   $('error').textContent='';
   if(x) for(const field of form.elements) if(field.name) field.value=x[field.name] || '';
   $('reviewHint').hidden=true;
+  form.dataset.saved=JSON.stringify([...new FormData(form)]);
   dialog.showModal();
   dialog.scrollTop=0;
 }
@@ -141,8 +147,16 @@ form.oninput=()=>{
     $('reviewHint').hidden=false;
   }
 };
-$('cancel').onclick=()=>dialog.close();
-dialog.oncancel=e=>{ if($('save').disabled)e.preventDefault(); };
+function discard(){
+  return !$('save').disabled && (form.dataset.saved===JSON.stringify([...new FormData(form)]) || confirm('Discard your unsaved changes?'));
+}
+$('cancel').onclick=()=>{if(discard())dialog.close()};
+dialog.oncancel=e=>{if(!discard())e.preventDefault()};
+window.addEventListener('beforeunload',e=>{
+  if(dialog.open && !$('save').disabled && form.dataset.saved!==JSON.stringify([...new FormData(form)])){
+    e.preventDefault();e.returnValue=true;
+  }
+});
 form.onsubmit=async e=>{
   e.preventDefault();
   const data=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
