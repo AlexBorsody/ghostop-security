@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="/assets/mobile-tabs.css">
 <link rel="stylesheet" href="/assets/reveal.css?v=section-3">
 <script defer src="/assets/reveal.js?v=section-3"></script>
+<link rel="stylesheet" href="/assets/video/player.css?v=1">
+<script defer src="/assets/video/player.js?v=1"></script>
 </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -47,6 +49,10 @@
               <a class="btn primary" href="mailto:leads@ghostop.ai?subject=GhostOp%20Security%20assessment">Request an assessment</a>
               <a class="btn secondary" href="#partners">For MSPs &amp; agencies</a>
             </div>
+            <a class="watch-link" href="/assets/video/security-intro.mp4" aria-controls="video-player">
+              <span class="watch-art" aria-hidden="true"><svg viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="14.5" fill="#0a243f" fill-opacity=".66" stroke="currentColor" stroke-width="1.5"/><path d="M13 9.8 23 16l-10 6.2z"/></svg></span>
+              <span class="watch-title">Watch the overview</span><span class="watch-time">0:20</span>
+            </a>
           </div>
           <div class="hero-photo">
             <img src="assets/illustrations/business-cutaway.webp?v=2" width="1170" height="780" fetchpriority="high" alt="Cutaway of a shop showing how the checkout, office door and server connect">
@@ -384,5 +390,13 @@
       <a href="/#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Contact</a>
     </nav>
   <script src="/assets/mobile-tabs.js" defer></script>
-  </body>
+  <dialog id="video-player" class="watch-player portrait" aria-labelledby="video-title">
+  <div class="watch-bar"><span id="video-title">Security overview</span>
+    <button class="watch-close" type="button" aria-label="Close video" autofocus><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <video controls playsinline preload="none" width="720" height="1280" aria-label="Security overview with captions" poster="/assets/video/security-intro.webp" src="/assets/video/security-intro.mp4">
+    <a href="/assets/video/security-intro.mp4">Open the captioned video</a>
+  </video>
+</dialog>
+</body>
 </html>
