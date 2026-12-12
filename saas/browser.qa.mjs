@@ -10,6 +10,15 @@ export async function qa({email,password}){
  p.on('pageerror',e=>errors.push(e.message))
  p.setDefaultTimeout(6500)
  await p.goto('http://127.0.0.1:8787/')
+ await loc('#login').waitFor()
+ assert.equal(await loc('#welcome').innerText(),'Sign in')
+ for(const width of [320,390,820,1440]){
+  await p.setViewportSize({width,height:844})
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  assert.equal(await loc('#code').isVisible(),false)
+  assert.equal(await loc('#login aside').isVisible(),width>800)
+ }
+ await p.setViewportSize({width:390,height:844})
  await loc('#switch').click()
  await loc('#code').waitFor()
  await loc('#showPassword').click()

@@ -62,7 +62,7 @@ export async function identity(request, env) {
 }
 export async function auth(request, env) {
   const {origin, pathname, searchParams} = new URL(request.url);
-  if (!['/auth/login','/auth/callback','/auth/logout'].includes(pathname)) return null;
+  if (!['/auth/connect','/auth/login','/auth/callback','/auth/logout'].includes(pathname)) return null;
   if (origin !== env.APP_ORIGIN || !origin.startsWith('https://')) return reply(403, 'Unexpected origin');
   if (pathname === '/auth/logout') {
     if (request.method !== 'POST' || request.headers.get('Origin') !== origin) return reply(403, 'Invalid logout');
@@ -70,18 +70,26 @@ export async function auth(request, env) {
     if (id) await env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(id).run();
     return reply(303, null, '/', cookie(SESSION), cookie(FLOW));
   }
-  if (request.method !== 'GET') return reply(405, 'GET required');
+  const connecting = pathname === '/auth/connect';
+  if (connecting && (request.method !== 'POST' || request.headers.get('Origin') !== origin || !await identity(request,env))) return reply(403,'Sign in first');
+  if (!connecting && request.method !== 'GET') return reply(405, 'GET required');
   const client_id = env.GOOGLE_CLIENT_ID, client_secret = env.GOOGLE_CLIENT_SECRET;
   if (!client_id || !client_secret || !env.DB) return reply(503, 'Sign-in is unavailable');
   const redirect_uri = origin + '/auth/callback';
-  if (pathname === '/auth/login') {
+  if (connecting || pathname === '/auth/login') {
     const verifier = random(), nonce = random(), state = random();
     const params = new URLSearchParams({response_type:'code', scope:'openid email',
       client_id, redirect_uri, nonce, state, code_challenge_method:'S256', code_challenge:await hash(verifier)});
-    return reply(303, null, 'https://accounts.google.com/o/oauth2/v2/auth?' + params,
+    const target='https://accounts.google.com/o/oauth2/v2/auth?' + params;
+    if(connecting) {
+      const response=Response.json({target});
+      response.headers.append('Set-Cookie',cookie(FLOW,[state,verifier,nonce,now(),await sessionHash(request)].join('.'),LOGIN_TTL));
+      return response;
+    }
+    return reply(303, null, target,
       cookie(FLOW, [state, verifier, nonce, now()].join('.'), LOGIN_TTL));
   }
-  const [state, verifier, nonce, issued] = (read(request,FLOW) || '').split('.');
+  const [state, verifier, nonce, issued, linkSession] = (read(request,FLOW) || '').split('.');
   const code = searchParams.get('code');
   const denied = () => reply(401, 'Sign-in failed. Return to the homepage and try again.', null, cookie(FLOW));
   if (!code || !state || searchParams.get('state') !== state || !verifier || !nonce ||
@@ -93,7 +101,14 @@ export async function auth(request, env) {
         client_secret, redirect_uri, code_verifier:verifier})});
     user = await verify(tokens.id_token, client_id, nonce);
   } catch { return denied(); }
-  return reply(303, null, '/', cookie(FLOW), await createSession(env, user.sub, user.email, request));
+  if(linkSession){
+    const current=await identity(request,env);
+    if(!current || linkSession!==await sessionHash(request) || current.email!==user.email) return denied();
+    await env.DB.prepare('INSERT OR IGNORE INTO google_links SELECT ?,a.sub FROM accounts a JOIN tenants t ON t.id=a.tenant WHERE a.sub=? AND a.email=? AND t.active=1').bind(user.sub,current.sub,user.email).run();
+  }
+  const account=await env.DB.prepare('SELECT a.sub FROM google_links g JOIN accounts a ON a.sub=g.account_id JOIN tenants t ON t.id=a.tenant WHERE g.google_id=? AND a.email=? AND t.active=1').bind(user.sub,user.email).first();
+  if(!account || (linkSession && account.sub!==(await identity(request,env))?.sub)) return reply(303,null,'/?google=unlinked',cookie(FLOW));
+  return reply(303, null, '/', cookie(FLOW), await createSession(env, account.sub, user.email, request));
 }
 export async function createSession(env, sub, email, request) {
   const token = random(), previous = request ? await sessionHash(request) : null;

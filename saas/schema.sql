@@ -9,3 +9,4 @@ CREATE TABLE IF NOT EXISTS events(tenant TEXT,actor TEXT,finding_id TEXT,version
 CREATE TABLE IF NOT EXISTS health(name TEXT PRIMARY KEY,stamp TEXT);
 CREATE TABLE IF NOT EXISTS assessments(tenant TEXT NOT NULL REFERENCES tenants(id),id TEXT NOT NULL,source TEXT NOT NULL,reference TEXT NOT NULL,asset TEXT NOT NULL,assessed TEXT NOT NULL,PRIMARY KEY(tenant,id),UNIQUE(tenant,source,reference));
 CREATE TABLE IF NOT EXISTS assessment_items(tenant TEXT NOT NULL,report TEXT NOT NULL,finding TEXT NOT NULL,PRIMARY KEY(tenant,report,finding),FOREIGN KEY(tenant,report) REFERENCES assessments(tenant,id),FOREIGN KEY(tenant,finding) REFERENCES findings(tenant,id));
+CREATE TABLE IF NOT EXISTS google_links(google_id TEXT PRIMARY KEY,account_id TEXT UNIQUE NOT NULL REFERENCES accounts(sub) ON DELETE CASCADE);

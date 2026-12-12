@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
@@ -7,7 +8,7 @@ const req=(path, cookie='', opts={})=>new Request(origin+path,{method:opts.metho
 const b64=v=>Buffer.from(JSON.stringify(v)).toString('base64url');
 function setup(){
   const db=new DatabaseSync(':memory:');
-  db.exec('CREATE TABLE sessions(token_hash TEXT PRIMARY KEY,sub TEXT,email TEXT,expires INTEGER)');
+  db.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
   const DB={prepare(sql){const s=db.prepare(sql);return {bind(...a){return {first:()=>s.get(...a)??null,run:()=>s.run(...a)}}}},batch(writes){writes.forEach(s=>s.run())}};
   return {db,env:{APP_ORIGIN:origin, GOOGLE_CLIENT_ID:'client',GOOGLE_CLIENT_SECRET:'secret',DB}};
 }
@@ -49,6 +50,18 @@ test('Google code flow with simulated token endpoint, PKCE, signed ID token and 
   edits={};corrupt=true;
   assert.equal((await auth(req(callback,cookie),env)).status,401);
   corrupt=false;
+  db.exec("INSERT INTO tenants VALUES('a','A',1); INSERT INTO accounts VALUES('user@example.test','local:123','a',NULL,NULL)");
+  assert.equal((await auth(req(callback,cookie),env)).headers.get('location'),'/?google=unlinked');
+  assert.equal((await auth(req('/auth/connect','',{method:'POST'}),env)).status,403);
+  const local=(await createSession(env,'local:123','user@example.test')).split(';')[0];
+  const link=await auth(req('/auth/connect',local,{method:'POST'}),env);
+  const flow=link.headers.get('set-cookie').split(';')[0];
+  const next=new URL((await link.json()).target).searchParams;
+  edits={nonce:next.get('nonce')};
+  const finish='/auth/callback?state='+next.get('state')+'&code=abc';
+  assert.equal((await auth(req(finish,flow),env)).status,401);
+  assert.equal((await auth(req(finish,flow+'; '+local),env)).headers.get('location'),'/');
+  edits={};
   const signed=await auth(req(callback,cookie),env);
   assert.equal(signed.status,303);
   assert.ok(pkce);
@@ -56,7 +69,7 @@ test('Google code flow with simulated token endpoint, PKCE, signed ID token and 
   assert.match(header,/Secure; HttpOnly; SameSite=Lax/);
   const session=header.split(';')[0];
   assert.notEqual(db.prepare('SELECT token_hash FROM sessions').get().token_hash,session.split('=')[1]);
-  assert.deepEqual({...await identity(req('/',session),env)},{sub:'google:123',email:'user@example.test'});
+  assert.deepEqual({...await identity(req('/',session),env)},{sub:'local:123',email:'user@example.test'});
   const post={method:'POST'};
   assert.equal((await auth(req('/auth/logout',session,{...post,origin:'https://other.example.test'}),env)).status,403);
   assert.equal((await auth(req('/auth/logout',session,post),env)).status,303);

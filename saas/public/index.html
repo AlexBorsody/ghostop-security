@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow">
-  <title>GhostOp Security | Customer workspace</title>
+  <title>Shield | Admin panel</title>
   <link rel="stylesheet" href="/app.css">
   <script defer src="/app.js"></script>
 </head>
@@ -13,26 +13,62 @@
 <header><div class="shell bar">
   <a href="https://security.ghostop.ai/" class="brand" aria-label="GhostOp Security home">
     <svg aria-hidden="true" width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="currentColor" stroke-width="3"><path d="M17 2 32 8v10q0 10-15 18Q2 28 2 18V8Z"/><path d="m10 18 5 5 10-11"/></svg>
-    GhostOp <span>Security</span>
+    Shield
   </a>
-  <div class="user" hidden id="user"><span id="email"></span><button id="logout">Sign out</button></div>
+  <div class="user" hidden id="user"><span id="email"></span><button hidden id="connect">Connect Google</button><button id="logout">Sign out</button></div>
 </div></header>
 <main class="shell">
   <noscript>Enable JavaScript to access your workspace.</noscript>
   <p id="message" role="status">Checking your access…</p>
-  <section id="login" class="panel" hidden>
-    <p class="tag">Customer workspace</p>
-    <h1 id="welcome">Sign in to GhostOp</h1>
-    <p id="intro">Use the email address on your invitation.</p>
+  <section id="login" hidden>
+    <aside aria-hidden="true">
+      <svg viewBox="0 0 600 680" fill="none" stroke="currentColor">
+        <path transform="translate(300 330) scale(1.0)" opacity="0.95" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(1.1)" opacity="0.91" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(1.2)" opacity="0.87" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(1.3)" opacity="0.82" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(1.4)" opacity="0.78" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(1.5)" opacity="0.74" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(1.6)" opacity="0.70" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(1.7)" opacity="0.66" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(1.8)" opacity="0.61" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(1.9)" opacity="0.57" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(2.0)" opacity="0.53" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(2.1)" opacity="0.49" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(2.2)" opacity="0.45" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(2.3)" opacity="0.40" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(2.4)" opacity="0.36" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(2.5)" opacity="0.32" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(2.6)" opacity="0.28" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(2.7)" opacity="0.24" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(2.8)" opacity="0.19" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(2.9)" opacity="0.15" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(3.0)" opacity="0.13" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(3.1)" opacity="0.13" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(3.2)" opacity="0.13" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(3.3)" opacity="0.13" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(3.4)" opacity="0.13" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(3.5)" opacity="0.13" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(3.6)" opacity="0.13" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(3.7)" opacity="0.13" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+<path transform="translate(300 330) scale(3.8)" opacity="0.13" d="M0 -167 Q60 -124 146 -114 V-18 Q146 113 0 184 Q-146 113 -146 -18 V-114 Q-60 -124 0 -167Z"/>
+        <path d="m240 330 40 40 87-94" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </aside>
+    <div class="credentials">
+    <div class="wordmark"><svg width="29" height="33" viewBox="0 0 34 38" fill="none" stroke="currentColor" stroke-width="3"><path d="M17 2 32 8v10q0 10-15 18Q2 28 2 18V8Z"/><path d="m10 18 5 5 10-11"/></svg>Shield</div>
+    <h1 id="welcome">Sign in</h1>
+    <p id="intro">Access your security admin panel.</p>
+    <div id="sso" hidden><a class="button" id="signin" href="/auth/login">Sign in with Google</a><div class="divider">or</div></div>
     <form id="access">
-      <label>Email<input type="email" name="email" autocomplete="username" required maxlength="254"></label>
+      <label>Email address<input type="email" name="email" autocomplete="username" required maxlength="254"></label>
       <label id="code" hidden>Invitation code<input name="code" autocomplete="off" disabled></label>
-      <label><span id="passwordLabel">Password</span><span class="passwordField"><input name="password" type="password" autocomplete="current-password" maxlength="128" required></span></label><button type="button" id="showPassword" aria-pressed="false">Show password</button>
+      <div class="pass"><label for="pw" id="passwordLabel">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" maxlength="128" required><button type="button" id="showPassword" aria-pressed="false">Show</button></div>
       <p id="accessError" role="alert"></p>
-      <div class="actions"><button class="primary" id="enter">Sign in</button><button type="button" id="switch">Use invitation</button></div>
+      <div class="actions"><button class="primary" id="enter">Sign in</button><button type="button" id="switch">Activate an invitation</button></div>
     </form>
-    <a hidden class="button" id="signin" href="/auth/login">Continue with Google <span aria-hidden="true">→</span></a>
-    <small id="loginHint">Need help? <a href="mailto:leads@ghostop.ai?subject=Workspace%20access">Contact GhostOp</a></small>
+    <small id="loginHint"><a href="mailto:leads@ghostop.ai?subject=Shield%20access">Get help signing in</a></small>
+    </div>
   </section>
   <section id="desk" hidden>
     <div class="bar hero">

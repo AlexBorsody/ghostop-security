@@ -182,15 +182,16 @@ form.onsubmit=async e=>{
 };
 function showPassword(show){
   access.elements.password.type=show?'text':'password';
-  $('showPassword').textContent=show?'Hide password':'Show password';
+  $('showPassword').textContent=show?'Hide':'Show';
   $('showPassword').setAttribute('aria-pressed',String(show));
 }
 $('showPassword').onclick=()=>showPassword(access.elements.password.type==='password');
 $('switch').onclick=()=>{
   activating=!activating;
+  $('sso').hidden=activating || !googleEnabled;
   showPassword(false);
-  $('welcome').textContent=activating?'Activate your account':'Sign in to GhostOp';
-  $('intro').textContent=activating?'Enter the email and code from your invitation, then choose a password.':'Use the email address on your invitation.';
+  $('welcome').textContent=activating?'Activate your account':'Sign in';
+  $('intro').textContent=activating?'Enter the email and code from your invitation, then choose a password.':'Access your security admin panel.';
   $('accessError').textContent='';
   $('code').hidden=access.elements.code.disabled=!activating;
   access.elements.code.required=activating;
@@ -198,7 +199,7 @@ $('switch').onclick=()=>{
   access.elements.password.minLength=activating?14:1;
   $('passwordLabel').textContent=activating?'New password (14–128 characters)':'Password';
   $('enter').textContent=activating?'Activate account':'Sign in';
-  $('switch').textContent=activating?'Back to sign in':'Use invitation';
+  $('switch').textContent=activating?'Back to sign in':'Activate an invitation';
   $('accessError').textContent='';
   access.elements.password.value='';
   access.elements.code.value='';
@@ -227,9 +228,19 @@ $('logout').onclick=async()=>{
   }
   catch { $('message').textContent='Could not sign out. Please retry.'; }
 };
+$('connect').onclick=async()=>{
+  $('connect').disabled=true;
+  try {
+    const {target}=await api('/auth/connect','POST',{});
+    if(new URL(target).origin!=='https://accounts.google.com')throw Error();
+    location.assign(target);
+  } catch {flash('Could not connect Google. Try again.');$('connect').disabled=false;}
+};
+let googleEnabled=false;
 async function start() {
   try {
     const me=await api('/api/me');
+    $('connect').hidden=!me.canConnect;
     scope=me.scope; $('operator').hidden=!me.operator;
     $('email').textContent=me.email;
     $('customer').textContent=me.workspace.name || me.workspace;
@@ -241,7 +252,12 @@ async function start() {
     if(e.status===401 || e.status===403) {
       $('message').textContent='';
       $('login').hidden=false;
-      $('signin').hidden=e.value.google!==true;
+      googleEnabled=e.status===401 && e.value.google===true;
+      $('sso').hidden=!googleEnabled;
+      if(googleEnabled && location.search==='?google=unlinked'){
+        $('accessError').textContent='Sign in with your password first, then select Connect Google.';
+        history.replaceState(null,'','/');
+      }
       if(e.status===403) {
         $('welcome').textContent='Workspace invitation required';
         $('intro').textContent='Contact your workspace administrator to request access.';

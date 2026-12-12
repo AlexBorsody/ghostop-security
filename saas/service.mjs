@@ -29,7 +29,7 @@ export async function service(r,env){
  if(path==='/api/me'){
   const response=await api(r,env,user)
   if(!response.ok)return response
-  return json({...await response.json(),scope,operator:!!db.prepare("SELECT 1 FROM accounts WHERE sub=? AND tenant='operator'").bind(user.sub).first()})
+  return json({...await response.json(),scope,canConnect:!!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && !db.prepare('SELECT 1 FROM google_links WHERE account_id=?').bind(user.sub).first()),operator:!!db.prepare("SELECT 1 FROM accounts WHERE sub=? AND tenant='operator'").bind(user.sub).first()})
  }
  if(r.headers.get('X-Workspace-Scope')!==scope)return fail('Account changed. Refresh the page.',403)
  if(path==='/api/invites'&&r.method==='POST'){
