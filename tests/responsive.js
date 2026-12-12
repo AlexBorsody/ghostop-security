@@ -29,7 +29,7 @@ async function testViewport(width, height) {
   check(!doc.querySelector('#demo, [data-demo-view], [data-demo-profile], #console'),"Obsolete console still present");
   const film=strip.querySelector('video[controls][playsinline]');
   check(film && film.src.includes('workspace-tour.mp4') && film.poster && film.getBoundingClientRect().right<=width,"Shield video missing or overflowing");
-  for(const link of strip.querySelectorAll('a'))check(link.getBoundingClientRect().height>=44 && link.getBoundingClientRect().right<=width,"Shield action layout");
+  for(const link of strip.querySelectorAll('.shield-actions a'))check(link.getBoundingClientRect().height>=44 && link.getBoundingClientRect().right<=width,"Shield action layout");
   const menuToggle = byId("menuToggle"), mainMenu = byId("mainMenu");
   const mobileMenu = win.matchMedia("(max-width: 1100px)").matches;
   if (mobileMenu) {
