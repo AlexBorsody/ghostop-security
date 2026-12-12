@@ -116,7 +116,7 @@ async function testViewport(width, height) {
   }
   const quick = doc.querySelector(".mobile-tabs");
   check(quick.getBoundingClientRect().height > 0 === (width <= 760), "Quick navigation breakpoint");
-  const login = "https://ghostop-workspace.asborsody.workers.dev/";
+  const login = "https://shield.ghostop.ai/";
   const links = [...quick.querySelectorAll("a")];
   check(links.length === 4 && links.filter(a => a.href === login).length === 1 &&
     links.every(a => a.href === login || (a.origin === doc.location.origin && byId(a.hash.slice(1)))),
