@@ -75,3 +75,45 @@ form .actions{justify-content:flex-end;margin-top:18px}
 #artex summary{padding-block:12px}
 dialog{max-height:90dvh;overflow:auto}
 @media(max-width:480px){.shell{width:94%}#login{margin:5vh auto}.user{gap:6px}#email{overflow-wrap:anywhere}button{min-height:44px}.stats{gap:10px}}
+
+/* Account entry and review queue */
+#login{max-width:462px;margin:clamp(32px,9vh,110px) auto;padding:clamp(23px,4vw,38px);box-shadow:0 12px 42px #10293c0c}
+#login h1{font-size:clamp(27px,5vw,35px);line-height:1.16}
+#login #intro{font-size:15px;margin:10px 0 22px}
+#login a,#showPassword,#clearFilter{color:#006b60}
+#showPassword,#clearFilter{font-size:14px;padding:6px 0;border:0;background:transparent;min-height:38px}
+#access .actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+#access .actions button{min-height:46px}
+#loginHint{text-align:center}
+#operator{background:white;border:1px solid var(--border);border-radius:12px;margin-bottom:16px;padding:12px 16px}
+#operator summary{font-weight:650;cursor:pointer}
+#invite{margin:10px 0;padding:0;border:0}
+#artex{margin:16px 0 0;padding:0 20px;border-radius:12px}
+#artex>summary{font-size:16px;padding:15px 0}
+#artex[open]{padding-bottom:16px}
+#artex>summary span{float:right;font-weight:500;margin:3px 0 0}
+#sync{margin-bottom:8px}
+#resultCount{display:inline-block;margin:0 10px 10px 0;font-size:14px}
+#message:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);border-radius:10px;background:#10293c;color:white;padding:12px 20px;box-shadow:0 2px 12px #0002;z-index:4;max-width:94vw;width:max-content}
+#message button{color:var(--ink)}
+.empty{padding:12px 0;text-align:left}
+#list .entry strong{font-size:17px}
+.entry small{line-height:1.6}
+#alerts .entry .badge{margin-bottom:4px}
+@media(max-width:760px){
+  header .bar{gap:5px;padding:12px 0}
+  header .brand{font-size:19px}
+  header .brand svg{width:26px;height:30px}
+  .user{font-size:13px}
+  #logout{font-size:13px;min-height:38px;border:0;padding-right:0}
+  .hero{padding:20px 0 16px}
+  .hero h1{font-size:27px}
+  .hero .actions{width:100%;display:grid;grid-template-columns:2fr 3fr}
+  .stats button{border-radius:10px;flex-direction:row;align-items:center;padding:12px}
+  .stats b{font-size:23px}
+  .grid{margin-top:12px}
+  #artex{padding-inline:12px;margin-top:12px}
+  #artex>summary{font-size:15px}
+  #artex>summary span{font-size:13px}
+}
+@media(max-width:359px){#artex>summary span{display:block;float:none;margin-left:16px}}

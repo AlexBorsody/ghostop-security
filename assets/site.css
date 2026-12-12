@@ -471,3 +471,9 @@ header .navlinks a { white-space:nowrap; }
   .security-module p { font-size: .81rem; line-height: 1.4; }
   .module-plate { height: clamp(105px,30vw,150px); }
 }
+
+/* Keep each sentence together on phones and beside the illustration. */
+.hero-copy h1{max-width:none;font-size:clamp(34px,4.55vw,70px);line-height:1.04;letter-spacing:-.05em}
+.hero-copy .kicker{margin-bottom:15px}
+@media(max-width:850px){.hero-copy h1{font-size:clamp(32px,10.6vw,54px)}}
+@media(max-width:530px){.hero-copy .actions{display:grid;gap:10px}.hero-copy .btn{width:100%;justify-content:center}.hero-copy .lead{line-height:1.5}.hero-copy{padding-block:30px}}

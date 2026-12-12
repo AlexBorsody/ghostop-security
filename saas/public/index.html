@@ -11,7 +11,7 @@
 </head>
 <body>
 <header><div class="shell bar">
-  <a href="/" class="brand" aria-label="GhostOp Security home">
+  <a href="https://security.ghostop.ai/" class="brand" aria-label="GhostOp Security home">
     <svg aria-hidden="true" width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="currentColor" stroke-width="3"><path d="M17 2 32 8v10q0 10-15 18Q2 28 2 18V8Z"/><path d="m10 18 5 5 10-11"/></svg>
     GhostOp <span>Security</span>
   </a>
@@ -22,28 +22,28 @@
   <p id="message" role="status">Checking your access…</p>
   <section id="login" class="panel" hidden>
     <p class="tag">Customer workspace</p>
-    <h1 id="welcome">Stay ahead of your next security review.</h1>
-    <p id="intro">Track findings, assign fixes and keep verification records in one place.</p>
+    <h1 id="welcome">Sign in to GhostOp</h1>
+    <p id="intro">Use the email address on your invitation.</p>
     <form id="access">
       <label>Email<input type="email" name="email" autocomplete="username" required maxlength="254"></label>
       <label id="code" hidden>Invitation code<input name="code" autocomplete="off" disabled></label>
-      <label><span id="passwordLabel">Password</span><input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+      <label><span id="passwordLabel">Password</span><span class="passwordField"><input name="password" type="password" autocomplete="current-password" maxlength="128" required></span></label><button type="button" id="showPassword" aria-pressed="false">Show password</button>
       <p id="accessError" role="alert"></p>
       <div class="actions"><button class="primary" id="enter">Sign in</button><button type="button" id="switch">Use invitation</button></div>
     </form>
     <a hidden class="button" id="signin" href="/auth/login">Continue with Google <span aria-hidden="true">→</span></a>
-    <small id="loginHint">Sign in with the account invited by your team.</small>
+    <small id="loginHint">Need help? <a href="mailto:leads@ghostop.ai?subject=Workspace%20access">Contact GhostOp</a></small>
   </section>
   <section id="desk" hidden>
     <div class="bar hero">
       <div><p class="tag" id="customer"></p><h1>Security overview</h1></div>
       <div class="actions"><button id="refresh">Refresh</button><button class="primary" id="new">+ Add finding</button></div>
     </div>
-    <form hidden id="invite"><h2>Invite a new customer</h2><p>Creates a separate workspace. A replacement code invalidates any earlier pending invitation for this email.</p><label>Business name<input name="business" maxlength="100" required></label><label>Customer email<input type="email" name="address" required></label><button>Create invitation</button><p id="issued" role="status"></p></form>
-    <p id="sync" role="status"></p>
+    <details hidden id="operator"><summary>Invite a new customer</summary><form id="invite"><p>Creates a separate workspace. A replacement code invalidates any earlier pending invitation for this email.</p><label>Business name<input name="business" maxlength="100" required></label><label>Customer email<input type="email" name="address" required></label><button>Create invitation</button><p id="issued" role="status"></p></form></details>
+    
     <div class="stats" aria-label="Filter by status">
       <button data-view="all" aria-pressed="true">All findings<b></b></button>
-      <button data-view="high" aria-pressed="false">High priority open<b></b></button>
+      <button data-view="high" aria-pressed="false">High priority<b></b></button>
       <button data-view="due" aria-pressed="false">Reviews due<b></b></button>
       <button data-view="done" aria-pressed="false">Verified<b></b></button>
     </div>
@@ -65,13 +65,13 @@
     </details>
     <div class="grid">
       <section class="panel">
-        <h2>Findings</h2><p id="resultCount" role="status"></p>
-        <input type="search" id="search" aria-label="Search by system, finding or owner" placeholder="Search by system, finding or owner">
+        <h2>Findings</h2><p id="resultCount" role="status"></p><button type="button" id="clearFilter" hidden>Reset filters</button>
+        <input type="search" id="search" aria-label="Search findings, systems or owners" placeholder="Search findings, systems or owners">
         <div id="list"></div>
       </section>
       <section class="panel">
-        <h2>Daily monitoring</h2>
-        <p>In-app alerts for high priority open findings and reviews due or overdue. Dates use UTC.</p>
+        <h2>Alerts</h2><p id="sync" role="status"></p>
+        <p>Open an alert to update the finding. Dates use UTC.</p>
         <div id="alerts"></div>
       </section>
     </div>

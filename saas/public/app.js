@@ -23,6 +23,10 @@ async function api(url, method='GET', data) {
   }
   return value;
 }
+function flash(message){
+  $('message').textContent=message;
+  setTimeout(()=>{if($('message').textContent===message)$('message').textContent=''},3200);
+}
 function node(parent, tag, text, style='') {
   const el = document.createElement(tag);
   el.textContent = text;
@@ -58,22 +62,35 @@ function render() {
     node(row,'small',review+(x.verifiedOn ? ' · Verified '+x.verifiedOn : ''));
     row.onclick = ()=>openFinding(x);
   }
-  $('resultCount').textContent=box.children.length+' of '+findings.length+' shown · Due reviews first';
-  if(!box.children.length) node(box,'p',findings.length?'No matching findings.':'Add your first finding to start tracking fixes.','empty');
+  $('clearFilter').hidden=!q && view==='all';
+  $('search').hidden=!findings.length;
+  $('resultCount').textContent=!findings.length?'':q||view!=='all'?box.children.length+' of '+findings.length+' shown':'Due reviews first';
+  if(!findings.length){
+    node(box,'p','Start with one issue from your assessment. Assign it to the person responsible and choose a review date.','empty');
+    const first=node(box,'button','Add your first finding','primary');
+    first.onclick=()=>openFinding(null);
+  }else if(!box.children.length)node(box,'p','No findings match these filters.','empty');
   const feed = $('alerts');
   feed.replaceChildren();
   if(!alerts){node(feed,'small','Alerts unavailable. Refresh to retry.');return}
   const records=new Map(findings.map(x=>[x.id,x]));
-  for(const a of alerts) {
+  const grouped=new Map();
+  for(const a of alerts){
+    const previous=grouped.get(a.id);
+    if(previous && a.kind==='high_priority'){previous.high=true;continue}
+    grouped.set(a.id,{...a,high:a.kind==='high_priority'||!!previous});
+  }
+  for(const a of [...grouped.values()].sort((x,y)=>(x.nextReview||'~').localeCompare(y.nextReview||'~'))) {
     const row = node(feed,'button','','entry');
     const record=records.get(a.id);
     row.disabled=!record;
     row.onclick=()=>openFinding(record);
     node(row,'span',alertNames[a.kind] || 'Review alert','badge '+(a.kind==='review_due'?'medium':'high'));
+    if(a.high && a.kind!=='high_priority')node(row,'span','High priority','badge high');
     node(row,'strong',a.title);
     node(row,'small',a.system+(a.kind==='high_priority'?' · Flagged '+a.created.slice(0,10):' · Due '+a.nextReview));
   }
-  if(!alerts.length) node(feed,'small','No monitoring alerts yet.');
+  if(!alerts.length) node(feed,'small','No open alerts.');
 }
 let revision=0;
 async function load() {
@@ -104,6 +121,7 @@ $('refresh').onclick=async()=>{
 };
 for(const btn of filters) btn.onclick=()=>{ view=btn.dataset.view; render(); };
 $('search').oninput=render;
+$('clearFilter').onclick=()=>{view='all';$('search').value='';render();$('search').focus()};
 function openFinding(x) {
   editing=x;
   form.reset();
@@ -112,6 +130,7 @@ function openFinding(x) {
   if(x) for(const field of form.elements) if(field.name) field.value=x[field.name] || '';
   $('reviewHint').hidden=true;
   dialog.showModal();
+  dialog.scrollTop=0;
 }
 $('new').onclick=()=>openFinding(null);
 form.oninput=()=>{
@@ -141,14 +160,24 @@ form.onsubmit=async e=>{
     dialog.close();
     view='all';
     $('search').value='';
-    $('message').textContent='Finding saved.';
+    flash('Finding saved.');
     try { await load(); } catch { $('message').textContent='Saved. Refresh to load the latest records.'; }
   } catch(err) {
     $('error').textContent=err.status===409?'A newer version exists. Cancel, refresh and reopen this finding.':err.message;
   } finally { $('save').disabled=$('cancel').disabled=false; }
 };
+function showPassword(show){
+  access.elements.password.type=show?'text':'password';
+  $('showPassword').textContent=show?'Hide password':'Show password';
+  $('showPassword').setAttribute('aria-pressed',String(show));
+}
+$('showPassword').onclick=()=>showPassword(access.elements.password.type==='password');
 $('switch').onclick=()=>{
   activating=!activating;
+  showPassword(false);
+  $('welcome').textContent=activating?'Activate your account':'Sign in to GhostOp';
+  $('intro').textContent=activating?'Enter the email and code from your invitation, then choose a password.':'Use the email address on your invitation.';
+  $('accessError').textContent='';
   $('code').hidden=access.elements.code.disabled=!activating;
   access.elements.code.required=activating;
   access.elements.password.autocomplete=activating?'new-password':'current-password';
@@ -187,7 +216,7 @@ $('logout').onclick=async()=>{
 async function start() {
   try {
     const me=await api('/api/me');
-    scope=me.scope; document.getElementById('invite').hidden=!me.operator;
+    scope=me.scope; $('operator').hidden=!me.operator;
     $('email').textContent=me.email;
     $('customer').textContent=me.workspace.name || me.workspace;
     $('user').hidden=false;
@@ -234,7 +263,8 @@ function renderReports(items){
   }
   const history=$('history'), expanded=new Set([...history.querySelectorAll('details[open]')].map(el=>el.dataset.id));
   history.replaceChildren();
-  $('reportCount').textContent=groups.size+' reports · '+items.filter(i=>byId.get(i.finding)?.state!=='Verified').length+' open findings';
+  const open=items.filter(i=>byId.get(i.finding)?.state!=='Verified').length;
+  $('reportCount').textContent=groups.size?groups.size+(groups.size===1?' report':' reports')+' · '+open+' open':'Import a summary';
   for(const g of groups.values()){
     const box=node(history,'details','');
     box.dataset.id=g.id;
