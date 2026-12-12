@@ -42,6 +42,14 @@ test('separate customer sessions, edits, alerts, account suspension and operator
  assert.equal((await call(a,path,fix,'PUT')).status,200)
  assert.equal((await call(a,path,fix,'PUT')).status,409)
  assert.deepEqual(await (await call(a,'/api/alerts')).json(),{alerts:[]})
+ for(const field of ['system','risk','title','owner']){
+  const edit={...fix,version:2,[field]:field==='risk'?'low':'Updated'}
+  assert.equal((await call(a,path,edit,'PUT')).status,422)
+ }
+ for(const nextReview of ['2026-02-29','2026-04-31','0001-01-01']){
+  assert.equal((await call(a,path,{...fix,version:2,nextReview},'PUT')).status,400)
+ }
+ assert.equal((await call(a,path,{...fix,version:2,system:'Updated',proof:'New evidence'},'PUT')).status,200)
  const endpoint='/api/reports/artex', report={reference:'Example',asset:'Shop',assessed:'2025-01-01',findings:[{title:'Vendor access',risk:'high'}]}
  assert.equal((await call(a,endpoint,report)).status,201)
  assert.equal((await call(a,endpoint,report)).status,409)

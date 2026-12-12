@@ -67,3 +67,11 @@ form .actions{justify-content:flex-end;margin-top:18px}
 #accessError:empty{display:none}
 #invite{padding:20px;margin:20px 0;border:1px solid #9cabbc;border-radius:14px}#issued{overflow-wrap:anywhere;user-select:all}#invite input{margin-bottom:12px} [hidden]{display:none!important}
 #artex{margin:16px 0}#artex summary{font-weight:650;cursor:pointer;padding:6px 0;color:var(--sea)}#artex>summary{font-size:20px;color:var(--ink)}#reportCount{font-size:14px;color:var(--muted);margin-left:8px}#artex details{border-top:1px solid var(--border);padding:10px 0}#artex a{color:var(--sea)}#artex input{min-width:0;max-width:100%}#artex form{display:grid;gap:14px}
+#sync{font-size:14px}#sync.warn,#reviewHint{color:#834200;background:#fff4d8;padding:10px;border-radius:8px}
+#preview ul{max-height:14rem;overflow:auto;padding-left:22px}
+#preview:empty{display:none}
+#alerts .entry{cursor:pointer}
+#list .entry small+small{margin-top:4px}
+#artex summary{padding-block:12px}
+dialog{max-height:90dvh;overflow:auto}
+@media(max-width:480px){.shell{width:94%}#login{margin:5vh auto}.user{gap:6px}#email{overflow-wrap:anywhere}button{min-height:44px}.stats{gap:10px}}

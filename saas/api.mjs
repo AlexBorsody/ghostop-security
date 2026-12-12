@@ -15,7 +15,7 @@ function validate(body){
  const {system,title,risk,state,owner,proof,nextReview:d}=out
  if(!system||!title||!states.includes(state)||!['low','medium','high'].includes(risk))return
  if(state==='Verified'&&(!owner||!proof))return
- if(d&&(!/^\d{4}-\d\d-\d\d$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d))return
+ if(d&&(!/^\d{4}-\d\d-\d\d$/.test(d)||d<'1000-01-01'||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d))return
  return out
 }
 export async function api(request,env,user){
@@ -30,7 +30,7 @@ export async function api(request,env,user){
  if(method==='GET'){
   if(path==='/api/me')return json({email:user.email,workspace:name})
   if(path==='/api/findings')return json({findings:await list('SELECT '+columns+' FROM findings WHERE tenant=? ORDER BY rowid DESC')})
-  if(path==='/api/alerts')return json({alerts:await list('SELECT f.title,f.system,a.kind,a.created FROM alerts a JOIN findings f ON f.tenant=a.tenant AND f.id=a.finding_id WHERE a.tenant=? ORDER BY a.created DESC')})
+  if(path==='/api/alerts')return json({alerts:await list('SELECT f.id,f.title,f.system,f.next_review AS nextReview,a.kind,a.created FROM alerts a JOIN findings f ON f.tenant=a.tenant AND f.id=a.finding_id WHERE a.tenant=? ORDER BY a.created DESC')})
  }
  const create=method==='POST'&&path==='/api/findings'
  const id=create?crypto.randomUUID():method==='PUT'&&path.match(/^\/api\/findings\/([0-9a-f-]{36})$/)?.[1]
@@ -38,6 +38,13 @@ export async function api(request,env,user){
  const b=await request.json().catch(()=>null),v=validate(b)
  if(!v||(!create&&!Number.isSafeInteger(b.version)))return error('Check the fields, review date and verification details.',400)
  const {system,title,risk,owner,proof,state,nextReview}=v
+ // A previous check cannot certify a different issue, owner or risk classification.
+ if(!create && state==='Verified'){
+  const old=await db.prepare('SELECT * FROM findings WHERE tenant=? AND id=? AND version=?').bind(tenant,id,b.version).first()
+  if(!old)return error('Record unavailable or changed. Refresh and try again.',409)
+  if(old.proof && proof===old.proof && (old.state!=='Verified'||old.system!==system||old.title!==title||old.risk!==risk||old.owner!==owner))
+   return error('Add a fresh verification note or choose Ready for review.',422)
+ }
  const verified=state==='Verified'?new Date().toISOString().slice(0,10):''
  const fields=[system,title,risk,owner,proof,state,nextReview,verified]
  const write=create?db.prepare('INSERT INTO findings(system,title,risk,owner,proof,state,next_review,verified_on,tenant,id) VALUES(?,?,?,?,?,?,?,?,?,?) RETURNING '+columns).bind(...fields,tenant,id):

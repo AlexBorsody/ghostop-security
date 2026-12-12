@@ -28,5 +28,5 @@ jobs:
       - name: Verify storage and anonymous access controls
         run: |
           base=https://ghostop-workspace.asborsody.workers.dev
-          curl -fsS --retry 6 --retry-all-errors "$base/api/health" | grep '"ok":true'
+          curl -fsS --retry 6 --retry-all-errors "$base/api/health" | tee /dev/stderr | grep '"ok":true'
           test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/api/findings")" = 401

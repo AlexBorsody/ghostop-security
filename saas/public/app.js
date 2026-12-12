@@ -44,7 +44,9 @@ function render() {
   }
   const box = $('list'), q = $('search').value.trim().toLowerCase();
   box.replaceChildren();
-  for(const x of findings.filter(match[view])) {
+  const priority=x=>x.nextReview && x.nextReview<=day()?0:x.state==='Verified'?4:({high:1,medium:2,low:3})[x.risk];
+  const visible=findings.filter(match[view]).sort((a,b)=>priority(a)-priority(b)||(a.nextReview||'~').localeCompare(b.nextReview||'~'));
+  for(const x of visible) {
     if(![x.system,x.title,x.owner].join(' ').toLowerCase().includes(q)) continue;
     const row = node(box,'button','','entry');
     node(row,'span',x.risk,'badge '+x.risk);
@@ -56,26 +58,44 @@ function render() {
     node(row,'small',review+(x.verifiedOn ? ' · Verified '+x.verifiedOn : ''));
     row.onclick = ()=>openFinding(x);
   }
+  $('resultCount').textContent=box.children.length+' of '+findings.length+' shown · Due reviews first';
   if(!box.children.length) node(box,'p',findings.length?'No matching findings.':'Add your first finding to start tracking fixes.','empty');
   const feed = $('alerts');
   feed.replaceChildren();
+  if(!alerts){node(feed,'small','Alerts unavailable. Refresh to retry.');return}
+  const records=new Map(findings.map(x=>[x.id,x]));
   for(const a of alerts) {
-    const row = node(feed,'article','');
+    const row = node(feed,'button','','entry');
+    const record=records.get(a.id);
+    row.disabled=!record;
+    row.onclick=()=>openFinding(record);
     node(row,'span',alertNames[a.kind] || 'Review alert','badge '+(a.kind==='review_due'?'medium':'high'));
     node(row,'strong',a.title);
-    node(row,'small',a.system+' · '+a.created.slice(0,10));
+    node(row,'small',a.system+(a.kind==='high_priority'?' · Flagged '+a.created.slice(0,10):' · Due '+a.nextReview));
   }
   if(!alerts.length) node(feed,'small','No monitoring alerts yet.');
 }
+let revision=0;
 async function load() {
+  const ticket=++revision;
   $('refresh').disabled=true;
   try {
-    const [f,a,reports] = await Promise.all([api("/api/findings"),api("/api/alerts"),api("/api/reports/artex")]);
+    const [f,a,reports,health] = await Promise.all([api('/api/findings'),api('/api/alerts').catch(()=>null),
+      api('/api/reports/artex').catch(()=>null),api('/api/health').catch(()=>null)]);
+    if(ticket!==revision)return;
     findings=f.findings;
-    alerts=a.alerts;
-    renderReports(reports.items);
+    alerts=a?.alerts;
+    if(reports)renderReports(reports.items);
+    else {
+      $('history').replaceChildren();
+      $('reportCount').textContent='Report history unavailable. Refresh to retry.';
+    }
+    const time=Date.parse(health?.lastRun);
+    const stale=!Number.isFinite(time)||Date.now()-time>26*3600000;
+    $('sync').textContent=stale?'Daily check unconfirmed. Review dates manually.':'Last daily check · '+new Date(time).toLocaleString();
+    $('sync').classList.toggle('warn',stale);
     render();
-  } finally { $('refresh').disabled=false; }
+  } finally { if(ticket===revision)$('refresh').disabled=false; }
 }
 $('refresh').onclick=async()=>{
   $('message').textContent='Refreshing…';
@@ -90,9 +110,18 @@ function openFinding(x) {
   $('heading').textContent=x?'Edit finding':'Add finding';
   $('error').textContent='';
   if(x) for(const field of form.elements) if(field.name) field.value=x[field.name] || '';
+  $('reviewHint').hidden=true;
   dialog.showModal();
 }
 $('new').onclick=()=>openFinding(null);
+form.oninput=()=>{
+  if(!editing || editing.state!=='Verified')return;
+  const changed=['title','system','owner','risk'].some(k=>form.elements[k].value.trim()!==editing[k]);
+  if(changed && form.elements.state.value==='Verified' && form.elements.proof.value.trim()===editing.proof){
+    form.elements.state.value='Ready for review';
+    $('reviewHint').hidden=false;
+  }
+};
 $('cancel').onclick=()=>dialog.close();
 dialog.oncancel=e=>{ if($('save').disabled)e.preventDefault(); };
 form.onsubmit=async e=>{
@@ -102,6 +131,7 @@ form.onsubmit=async e=>{
     $('error').textContent='Enter an owner and verification note first.';
     return;
   }
+  if($('save').disabled)return;
   if(editing) data.version=editing.version;
   $('save').disabled=$('cancel').disabled=true;
   $('error').textContent='';
@@ -147,7 +177,11 @@ access.onsubmit=async e=>{
   }
 };
 $('logout').onclick=async()=>{
-  try { await api('/auth/logout','POST',{}); sessionChanged(); }
+  try {
+    const response=await fetch('/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',redirect:'manual'});
+    if(response.type!=='opaqueredirect'&&!response.ok)throw Error('Sign out failed');
+    sessionChanged();
+  }
   catch { $('message').textContent='Could not sign out. Please retry.'; }
 };
 async function start() {
@@ -216,6 +250,14 @@ function renderReports(items){
     }
   }
 }
+let reviewed='';
+function resetPreview(){
+  reviewed='';
+  $('preview').replaceChildren();
+  $('importBtn').textContent='Review summary';
+}
+$('reportForm').oninput=resetPreview;
+$('reportForm').onchange=resetPreview;
 $('reportForm').onsubmit=async e=>{
   e.preventDefault();
   const f=e.currentTarget, fields=new FormData(f), file=fields.get('summary'), btn=f.querySelector('button');
@@ -228,7 +270,21 @@ $('reportForm').onsubmit=async e=>{
     if(!Array.isArray(data?.findings)||Object.keys(data).length!==1||data.findings.some(x=>!x||Object.keys(x).some(k=>!['title','risk'].includes(k))))throw Error('Use the summary template. Only title and risk are accepted.');
     const body={reference:fields.get('reference'),asset:fields.get('asset'),assessed:fields.get('assessed'),findings:data.findings};
     if(new Blob([JSON.stringify(body)]).size>16384)throw Error('Shorten the summary to fit 16 KB.');
+    const rows=data.findings;
+    if(!rows.length||rows.length>25||rows.some(x=>typeof x.title!=='string'||!x.title.trim()||x.title.length>300||!['low','medium','high'].includes(x.risk)))throw Error('Include 1–25 titled findings with low, medium or high risk.');
+    if(body.assessed>day())throw Error('Use the date of a completed assessment.');
+    if(reviewed!==JSON.stringify(body)){
+      resetPreview();
+      node($('preview'),'strong',body.reference+' · '+body.asset+' · '+body.assessed);
+      const list=node($('preview'),'ul','');
+      for(const x of rows)node(list,'li',x.risk+' · '+x.title);
+      reviewed=JSON.stringify(body);
+      btn.textContent='Confirm import ('+rows.length+')';
+      status.textContent='Check these items before adding them to the workspace.';
+      return;
+    }
     await api('/api/reports/artex','POST',body);
+    resetPreview();
     f.reset();
     status.textContent='Report imported. Select a finding below to assign or verify it.';
     try{await load()}catch{status.textContent='Report saved. Refresh to see it.'}

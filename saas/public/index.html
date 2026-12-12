@@ -40,6 +40,7 @@
       <div class="actions"><button id="refresh">Refresh</button><button class="primary" id="new">+ Add finding</button></div>
     </div>
     <form hidden id="invite"><h2>Invite a new customer</h2><p>Creates a separate workspace. A replacement code invalidates any earlier pending invitation for this email.</p><label>Business name<input name="business" maxlength="100" required></label><label>Customer email<input type="email" name="address" required></label><button>Create invitation</button><p id="issued" role="status"></p></form>
+    <p id="sync" role="status"></p>
     <div class="stats" aria-label="Filter by status">
       <button data-view="all" aria-pressed="true">All findings<b></b></button>
       <button data-view="high" aria-pressed="false">High priority open<b></b></button>
@@ -56,7 +57,7 @@
           <label>Website or system<input name="asset" maxlength="160" required></label></div>
           <div class="pair"><label>Assessment date<input name="assessed" type="date" required></label>
           <label>Summary JSON<input type="file" name="summary" accept=".json" required></label></div>
-          <button class="primary">Import findings</button>
+          <div id="preview" aria-live="polite"></div><button class="primary" id="importBtn">Review summary</button>
         </form>
       </details>
       <p role="status" id="reportStatus"></p>
@@ -64,7 +65,7 @@
     </details>
     <div class="grid">
       <section class="panel">
-        <h2>Findings</h2>
+        <h2>Findings</h2><p id="resultCount" role="status"></p>
         <input type="search" id="search" aria-label="Search by system, finding or owner" placeholder="Search by system, finding or owner">
         <div id="list"></div>
       </section>
@@ -91,7 +92,7 @@
     </div>
     <label>Verification note<textarea name="proof" rows="3" maxlength="500"></textarea></label>
     <small>Verification requires an owner and a note. Leave out credentials and sensitive data.</small>
-    <p role="alert" id="error"></p>
+    <p id="reviewHint" hidden>Details changed. Verify again with fresh evidence before closing.</p><p role="alert" id="error"></p>
     <div class="actions"><button id="cancel" type="button">Cancel</button><button id="save" class="primary">Save finding</button></div>
   </form>
 </dialog>
