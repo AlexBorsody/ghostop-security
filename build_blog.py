@@ -238,4 +238,8 @@ for path in sorted(other | set(dates)):
     lastmod=f"<lastmod>{dates[path]}</lastmod>" if path in dates else ""
     urls.append(f"<url><loc>{e(BASE+path)}</loc>{lastmod}</url>")
 (ROOT/"sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{"".join(urls)}</urlset>\n')
+# llms.txt (llmstxt.org, also published by Trail of Bits): a plain list AI assistants read to find and cite the articles.
+summary=re.search(r'<meta name="description" content="([^"]*)"',home)[1]
+guide="".join(f"- [{p['title']}]({BASE}{p['path']}): {p['desc']}\n" for p in posts)
+(ROOT/"llms.txt").write_text(f"# {PUBLISHER}\n\n> {html.unescape(summary)}\n\n## {NAME}\n\n{guide}")
 print(f"{NAME}: {len(posts)} articles, {len(urls)} sitemap entries")
