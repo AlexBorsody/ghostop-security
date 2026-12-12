@@ -9,6 +9,16 @@ export async function qa({email,password}){
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  p.setDefaultTimeout(6500)
+ const shot=async(label,w,h=820)=>{
+   await p.setViewportSize({width:w,height:h})
+   await p.evaluate(()=>document.fonts.ready)
+   await p.waitForTimeout(700)
+   const jpg=await p.screenshot({type:'jpeg',quality:66})
+   for(const part of jpg.toString('base64').match(/.{1,3600}/g))console.log('VIEW'+label+' '+part)
+ }
+ await p.goto('https://security.ghostop.ai/',{waitUntil:'domcontentloaded'})
+ await shot('home',1320)
+ await shot('phone',390)
  await p.goto('http://127.0.0.1:8787/')
  await loc('#switch').click()
  await loc('#code').waitFor()
@@ -16,6 +26,7 @@ export async function qa({email,password}){
  assert.equal(await loc('#access [name=password]').getAttribute('type'),'text')
  await loc('#switch').click()
  assert.equal(await loc('#access [name=password]').getAttribute('type'),'password')
+ await loc('#access').waitFor(); await shot('login',390);await shot('signin',1320);await p.setViewportSize({width:390,height:844})
  await loc('#access [name=email]').fill(email)
  await loc('#access [name=password]').fill(password)
  await loc('#enter').click()
@@ -31,6 +42,7 @@ export async function qa({email,password}){
  await loc('#error').waitFor()
  await loc('#record [name=state]').selectOption('Open')
  await loc('#save').click()
+ await loc('#alerts button').filter({hasText:'Review overdue'}).waitFor();await shot('desk',1320);await shot('mobile',390,1150)
  await loc('#alerts button').filter({hasText:'Review overdue'}).click()
  assert.equal(await loc('#alerts button').count(),2)
  await loc('#record [name=owner]').fill('IT')
