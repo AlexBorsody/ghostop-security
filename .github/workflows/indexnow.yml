@@ -12,6 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           sleep 180  # let GitHub Pages publish first
-          urls=$(grep -o '<loc>[^<]*/blog/[^<]*' sitemap.xml | sed 's/<loc>//' | jq -R . | jq -sc .)
+          # Marketing, 2026-12-12: send every sitemap URL, not only /blog/, so the homepage,
+          # /platform/ and /sample-assessment/ also reach Bing and other IndexNow engines.
+          urls=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | jq -R . | jq -sc .)
           curl -sS --fail-with-body -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' \
             -d "{\"host\":\"$(cat CNAME)\",\"key\":\"509870fb311c807d8824e8b6f26773ba\",\"urlList\":$urls}"
