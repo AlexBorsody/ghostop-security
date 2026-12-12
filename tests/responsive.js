@@ -43,7 +43,10 @@ async function testViewport(width, height) {
     doc.dispatchEvent(new win.KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
     check(menuToggle.getAttribute("aria-expanded") === "false" && mainMenu.inert, "Escape did not close menu.");
     menuToggle.click();
-    mainMenu.querySelector('a[href="#platforms"]').click();
+    check(mainMenu.querySelector('a[href="/platform/"]'),"Missing product page link.");
+    const services=mainMenu.querySelector('a[href="#solutions"]');
+    check(services && byId('solutions'),"Missing services link or destination.");
+    services.click();
     check(menuToggle.getAttribute("aria-expanded") === "false" && mainMenu.inert, "Navigation did not close menu.");
   } else {
     check(menuToggle.getBoundingClientRect().width === 0 && !mainMenu.inert, "Desktop navigation hidden.");
