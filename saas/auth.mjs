@@ -75,7 +75,8 @@ export async function auth(request, env) {
   if (!connecting && request.method !== 'GET') return reply(405, 'GET required');
   const client_id = env.GOOGLE_CLIENT_ID, client_secret = env.GOOGLE_CLIENT_SECRET;
   if (!client_id || !client_secret || !env.DB) return reply(503, 'Sign-in is unavailable');
-  const redirect_uri = origin + '/auth/callback';
+  // The Pages proxy forwards to the Worker. OAuth must return to the host that owns the flow cookie.
+  const redirect_uri = (env.OAUTH_ORIGIN || origin) + '/auth/callback';
   if (connecting || pathname === '/auth/login') {
     const verifier = random(), nonce = random(), state = random();
     const params = new URLSearchParams({response_type:'code', scope:'openid email',

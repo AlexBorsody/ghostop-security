@@ -236,11 +236,12 @@ $('connect').onclick=async()=>{
     location.assign(target);
   } catch {flash('Could not connect Google. Try again.');$('connect').disabled=false;}
 };
+const googleHost=location.origin==='https://shield.ghostop.ai';
 let googleEnabled=false;
 async function start() {
   try {
     const me=await api('/api/me');
-    $('connect').hidden=!me.canConnect;
+    $('connect').hidden=!googleHost || !me.canConnect;
     scope=me.scope; $('operator').hidden=!me.operator;
     $('email').textContent=me.email;
     $('customer').textContent=me.workspace.name || me.workspace;
@@ -252,7 +253,7 @@ async function start() {
     if(e.status===401 || e.status===403) {
       $('message').textContent='';
       $('login').hidden=false;
-      googleEnabled=e.status===401 && e.value.google===true;
+      googleEnabled=googleHost && e.status===401 && e.value.google===true;
       $('sso').hidden=!googleEnabled;
       if(googleEnabled && location.search==='?google=unlinked'){
         $('accessError').textContent='Sign in with your password first, then select Connect Google.';

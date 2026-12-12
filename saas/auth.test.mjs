@@ -21,11 +21,12 @@ test('No credentials, wrong state or origin fail closed before token exchange',a
 });
 test('Google code flow with simulated token endpoint, PKCE, signed ID token and D1',async t=>{
   const {env,db}=setup();
+  env.OAUTH_ORIGIN='https://shield.ghostop.ai';
   const login=await auth(req('/auth/login'),env);
   const url=new URL(login.headers.get('location'));
   const params=url.searchParams;
   assert.equal(url.origin,'https://accounts.google.com');
-  assert.equal(params.get('redirect_uri'),origin+'/auth/callback');
+  assert.equal(params.get('redirect_uri'),env.OAUTH_ORIGIN+'/auth/callback');
   assert.equal(params.get('code_challenge_method'),'S256');
   const cookie=login.headers.get('set-cookie').split(';')[0];
   const callback='/auth/callback?state='+params.get('state')+'&code=abc';
@@ -39,6 +40,7 @@ test('Google code flow with simulated token endpoint, PKCE, signed ID token and 
   t.mock.method(globalThis,'fetch',async (endpoint,init)=>{
     if(endpoint==='https://www.googleapis.com/oauth2/v3/certs')return Response.json({keys:[key]});
     assert.equal(endpoint,'https://oauth2.googleapis.com/token');
+    assert.equal(init.body.get('redirect_uri'),env.OAUTH_ORIGIN+'/auth/callback');
     const digest=await crypto.subtle.digest('SHA-256',Buffer.from(init.body.get('code_verifier')));
     pkce=Buffer.from(digest).toString('base64url')===params.get('code_challenge');
     const data=b64({alg:'RS256',kid:'abc'})+'.'+b64({...claims,...edits});
