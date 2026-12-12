@@ -1,70 +1,34 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GhostOp Security Platform | Assessment reports and verified fixes</title>
+<title>Shield by GhostOp | Assessment reports and verified fixes</title>
 <meta name="description" content="Track security findings, assign fixes and record verification in a private GhostOp workspace. Import ARTEX summaries and review daily alerts.">
 <link rel="canonical" href="https://security.ghostop.ai/platform/"><link rel="icon" href="/assets/shield.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#162a43}a{color:inherit;text-underline-offset:4px}a:hover{text-decoration:underline}nav a,.btn,.brand{text-decoration:none}nav,.brand,.row,footer,.actions{display:flex;align-items:center;gap:24px}nav,.row,footer{justify-content:space-between}.wrap{width:min(1180px,90%);margin:auto}header,.hero,.end{background:#142539;color:white}header{border-bottom:1px solid #34475d}nav{min-height:78px;font-size:14px}.brand{gap:9px;letter-spacing:-1px;font-size:22px;margin-right:auto}.brand span{color:#c1d0e0;margin-left:-4px}.hero{background:radial-gradient(ellipse at 80% 55%,#224869,transparent 55%),#142539}.split{display:grid;grid-template-columns:1fr 1.12fr;gap:6%;align-items:center;padding:clamp(62px,7vw,112px) 0}.label,small{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.4px}.label{color:#2665a2}.hero .label,.end .label{color:#89efd1}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.055em;line-height:1.04;text-wrap:balance}h1{font-size:clamp(48px,5.25vw,78px);margin:22px 0}h2{font-size:clamp(34px,3.5vw,52px);margin:14px 0 22px}p{color:#455c75}.intro{color:#c6d6e7;font-size:clamp(17px,1.4vw,20px);max-width:48ch}.actions{flex-wrap:wrap;margin-top:32px;font-size:15px;font-weight:650}.btn{display:inline-block;background:#88f0cf;color:#10283a;padding:14px 21px;border-radius:6px;font-weight:700}.btn:hover{background:#affbe4;text-decoration:none}
-.preview{background:#fff;color:#172c45;border-radius:14px;box-shadow:0 28px 65px #06152766;border:1px solid #ffffff45;overflow:hidden;font-size:14px;min-width:0}.bar{background:#0c1c30;color:#fff;padding:16px 5%;gap:6px}.bar small{color:#9dc0db;font-size:10px}.screen{padding:5%}.screen h3{font-size:22px;letter-spacing:-.7px}.screen small{color:#49627d;font-size:10px}.pill{background:#d6faef;color:#11614f;border-radius:30px;padding:5px 11px;font-size:12px;font-weight:650}.chart{width:100%;display:block;margin:14px 0 6px}.axis{color:#526981;font:11px monospace}.switch{display:flex;gap:4px;background:#edf2f8;padding:4px;border-radius:8px;margin:22px 0 17px}button{flex:1;border:0;border-radius:5px;cursor:pointer;background:transparent;padding:10px 2px;color:#3e546b;font:600 14px system-ui}button[aria-pressed=true]{background:#fff;color:#164d90;box-shadow:0 1px 5px #13284325}button:hover{color:#0064ae}.detail{min-height:104px}.detail b{font-size:17px}.detail p{margin-top:6px}.screen .row{gap:6px}
+
 section{padding:82px 0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:44px}.steps article{border-top:1px solid #bdcddd;padding-top:24px}.steps h3{margin:12px 0 8px;font-size:22px;letter-spacing:-.7px}.soft{background:#eff5fa;padding:0}.soft p{font-size:18px}.settings{background:white;padding:8px 6%;border:1px solid #cfdeeb;border-radius:12px;box-shadow:0 12px 32px #1835550c}.settings .row{padding:17px 0;font-size:14px;gap:10px}.settings .row+.row{border-top:1px solid #e0e9f2}.settings b{text-align:right}.settings small{font-size:10px;color:#456282}.end .row{flex-wrap:wrap}.end h2{margin-bottom:0}footer{padding:30px 0;font-size:14px;flex-wrap:wrap}
 @media(max-width:920px){.split,.steps{grid-template-columns:1fr;gap:36px}.wrap{max-width:650px}.split,section{padding:54px 0}nav>a:nth-child(2){display:none}.detail{min-height:0}.intro{max-width:100%}}
 @media(max-width:540px){nav{gap:10px;min-height:64px;font-size:13px}nav>a:nth-child(3){display:none}.brand{font-size:18px}.brand img{width:28px}.actions{gap:16px;font-size:14px}.btn{padding:13px 15px}.bar{font-size:12px}.screen h3{font-size:18px}.bar small,.settings small{letter-spacing:.5px}.settings .row,button{font-size:13px}.detail{min-height:140px}h1{font-size:clamp(40px,11vw,54px)}.screen small{letter-spacing:.6px}.pill{font-size:11px}}
 .field{display:flex;gap:32px;align-items:center;padding:36px 0 64px;border-top:1px solid #bdcddd}.field img{object-fit:cover;border-radius:12px}.field p{max-width:77ch;margin:8px 0 14px}.field h3{font-size:25px;letter-spacing:-.04em;margin-top:6px}.field a{font-weight:650;color:#205896}@media(max-width:620px){.field{display:block}.field img{width:90px;height:90px;margin-bottom:12px}}
-</style><link rel="stylesheet" href="/assets/video/player.css?v=2">
-<script defer src="/assets/video/player.js?v=1"></script>
+</style><style>.shield-tour{margin:0;min-width:0;scroll-margin-top:32px}.shield-tour video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:#091928}.shield-tour figcaption{margin-top:12px;color:#c7d8e9;font-size:14px}</style>
 </head>
 <body><header><nav class="wrap"><a class="brand" href="/"><img src="/assets/shield.svg" width="35" alt=""><strong>GhostOp</strong><span>Security</span></a><a href="#artex">ARTEX reports</a><a href="/#site-check">Free scan</a><a href="https://shield.ghostop.ai/">Customer login</a></nav></header>
 <main><div class="hero"><div class="wrap split"><div>
-<div class="label">GhostOp platform · Customer beta</div>
-<h1>An engineer’s playbook, built into GhostOp.</h1>
-<p class="intro">Our founder built GhostOp around a question from two decades in software engineering. How do you know a fix worked? Give each finding an owner, record the evidence and set the next review. GhostOp checks for high-priority issues and missed reviews every day.</p>
-<div class="actions"><a class="btn" href="mailto:leads@ghostop.ai?subject=GhostOp%20platform%20early%20access">Request early access ↗</a><a href="/#demo">Explore the demo →</a></div>
-            <a class="watch-link watch-wide" href="/assets/video/workspace-tour.mp4?v=shield2" aria-controls="video-player">
-              <span class="watch-art" aria-hidden="true"><svg viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="14.5" fill="#0a243f" fill-opacity=".66" stroke="currentColor" stroke-width="1.5"/><path d="M13 9.8 23 16l-10 6.2z"/></svg></span>
-              <span class="watch-title">Watch the product demo</span><span class="watch-time">1:05</span>
-            </a>
-          </div>
-<div class="preview" role="group" aria-label="Interactive example with fictional data">
-<div class="row bar"><strong>Northline Dental / Overview</strong><small>Concept preview · Sample data</small></div>
-<div class="screen"><div class="row"><div><small>Website monitoring</small><h3>northline.example</h3></div><span class="pill">● Monitoring</span></div>
-<svg class="chart" viewBox="0 0 480 102" role="img" aria-label="One issue opened at 9 AM, assigned at 10 AM and verified fixed at noon">
-<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#579df5" stop-opacity=".32"/><stop offset="1" stop-color="#579df5" stop-opacity=".02"/></linearGradient></defs>
-<path stroke="#dce6ee" d="M0 20H480M0 55H480M0 90H480"/>
-<path fill="url(#fade)" d="M0 90H120V20H360V90H480V101H0Z"/>
-<path fill="none" stroke="#3477ca" stroke-width="3" d="M0 90H120V20H360V90H480"/>
-<g stroke="#fff" stroke-width="3"><circle cx="120" cy="20" r="7" fill="#c56b0b"/><circle cx="200" cy="20" r="7" fill="#3477ca"/><circle cx="360" cy="90" r="7" fill="#118265"/></g>
-<circle id="marker" cx="120" cy="20" r="12" fill="none" stroke="#173f71" stroke-width="2"/></svg>
-<div class="row axis"><span>07:30</span><span>09:00</span><span>10:30</span><span>12:00</span><span>13:30</span></div>
-<div class="switch" aria-label="Follow the finding" role="group"><button aria-pressed="true">1. Detected</button><button aria-pressed="false">2. Assigned</button><button aria-pressed="false">3. Verified</button></div>
-<div aria-live="polite" class="detail">
-<div><b>09:00 · Login protection changed</b><p>After a site update, the staff portal stopped asking for a second sign-in factor. GhostOp reopened the original finding.</p></div>
-<div hidden><b>10:00 · Sent to the IT provider</b><p>The assigned engineer can see the affected portal, the last successful check and the change that triggered the alert.</p></div>
-<div hidden><b>12:00 · Retest passed</b><p>The engineer restored the policy. An approved test account encountered the second sign-in step again. GhostOp saved the result and resumed monitoring.</p></div>
-</div></div></div></div></div>
+<div class="label">Shield · Customer beta</div>
+<h1>Know which fixes actually worked.</h1>
+<p class="intro">Shield keeps your assessment findings, owners and retest results together. Daily alerts flag high-priority issues and reviews that need attention.</p>
+<div class="actions"><a class="btn" href="https://shield.ghostop.ai/">Sign in to Shield →</a><a class="btn" href="mailto:leads@ghostop.ai?subject=Shield%20early%20access">Request access</a></div></div>
+<figure class="shield-tour" id="watch"><video controls playsinline preload="none" width="1600" height="900" aria-label="Shield product walkthrough with captions" poster="/assets/video/workspace-tour.webp?v=shield2" src="/assets/video/workspace-tour.mp4?v=shield2"><a href="/assets/video/workspace-tour.mp4?v=shield2">Watch the Shield walkthrough</a></video><figcaption>Shield product walkthrough · 1:05</figcaption></figure></div></div>
 <section class="wrap"><div class="label">Planned website monitoring</div><h2>Know when a security fix stops working.</h2>
 <div class="steps"><article><div class="label">01 / Detect</div><h3>Catch a change</h3><p>Set a baseline for each website. When a certificate expires, a login policy changes or a protective setting disappears, see the difference alongside the last good result.</p></article>
 <article><div class="label">02 / Resolve</div><h3>Give the fix an owner</h3><p>Send your developer or IT provider a finding with the affected site, the business impact and a recommended fix. Track who owns it and when it’s due.</p></article>
 <article><div class="label">03 / Verify</div><h3>Get proof it worked</h3><p>Run the same check again after the repair. Keep the before-and-after evidence for your next client review and get an alert if the issue returns.</p></article></div></section>
-<aside class="wrap field"><img loading="lazy" src="/assets/photos/founder-lectern.webp" alt="GhostOp’s founder speaking at a conference" width="152" height="152"><div><div class="label">How our engineer reviews a fix</div><h3>Can the right people still get in?</h3><p>When a staff portal loses its second sign-in step, switching the setting back on is only part of the job. Check that the portal asks for the second factor and that an authorized employee can still sign in. Save both results so the next person knows what to retest.</p><a href="/workspace/">Try the review workflow in the browser workspace →</a></div></aside>
+<aside class="wrap field"><img loading="lazy" src="/assets/photos/founder-lectern.webp" alt="GhostOp’s founder speaking at a conference" width="152" height="152"><div><div class="label">How our engineer reviews a fix</div><h3>Can the right people still get in?</h3><p>When a staff portal loses its second sign-in step, switching the setting back on is only part of the job. Check that the portal asks for the second factor and that an authorized employee can still sign in. Save both results so the next person knows what to retest.</p><a href="https://shield.ghostop.ai/">Open Shield →</a></div></aside>
 <section id="artex" class="soft"><div class="wrap split"><div><div class="label">ARTEX reports</div><h2>Turn an assessment into a list of fixes.</h2><p>Use the GhostOp template to import a summary of a completed assessment. Preview the findings, assign each fix and record the result. The report shows how many fixes your team has verified.</p></div>
 <div class="settings"><div class="row"><strong>ARTEX / Assessment</strong><small>Example report</small></div><div class="row">System<b>Staff portal</b></div><div class="row">Finding<b>Former vendor access</b></div><div class="row">Priority<b>High</b></div><div class="row">Owner<b>IT manager</b></div><div class="row">Status<b>Ready for review</b></div></div></div></section>
 <section class="wrap"><div class="label">For MSPs and agencies</div><h2>A private workspace for each client.</h2><p style="max-width:72ch;font-size:18px">Give each client a place to track their own findings. At the next review, walk through what changed, which fixes have supporting evidence and who owns the remaining work.</p></section>
-<section class="end"><div class="wrap row"><div><div class="label">Customer beta</div><h2>Bring your first site to GhostOp.</h2></div><a class="btn" href="mailto:leads@ghostop.ai?subject=GhostOp%20platform%20early%20access">Request early access ↗</a></div></section></main>
+<section class="end"><div class="wrap row"><div><div class="label">Customer beta</div><h2>Bring your first assessment to Shield.</h2></div><a class="btn" href="mailto:leads@ghostop.ai?subject=GhostOp%20platform%20early%20access">Request early access ↗</a></div></section></main>
 <footer class="wrap"><a href="/">GhostOp Security</a><a href="/#platforms">Supported platforms</a><a href="mailto:leads@ghostop.ai">leads@ghostop.ai</a></footer>
-<script>
-const buttons=document.querySelectorAll('.switch button'),marker=document.querySelector('#marker');
-buttons.forEach((button,i)=>button.onclick=()=>{
- buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
- document.querySelectorAll('.detail>div').forEach((panel,j)=>panel.hidden=i!==j);
- marker.setAttribute('cx',[120,200,360][i]);marker.setAttribute('cy',i===2?90:20);
-});
-</script><dialog id="video-player" class="watch-player" aria-labelledby="video-title">
-  <div class="watch-bar"><span id="video-title">Product demo</span>
-    <button class="watch-close" type="button" aria-label="Close video" autofocus><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  </div>
-  <video controls playsinline preload="none" width="1600" height="900" aria-label="Product demo with captions" poster="/assets/video/workspace-tour.webp?v=shield2" src="/assets/video/workspace-tour.mp4?v=shield2">
-    <a href="/assets/video/workspace-tour.mp4?v=shield2">Open the captioned video</a>
-  </video>
-</dialog>
+
 </body></html>
