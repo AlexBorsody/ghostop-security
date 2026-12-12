@@ -16,6 +16,7 @@ export async function qa({email,password}){
   await p.setViewportSize({width,height:844})
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   assert.equal(await loc('#code').isVisible(),false)
+  assert.equal((await loc("#enter").boundingBox()).width,(await loc("#pw").boundingBox()).width)
   assert.equal(await loc('#login aside').isVisible(),width>800)
  }
  await p.setViewportSize({width:390,height:844})

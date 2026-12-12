@@ -111,7 +111,7 @@ body:has(#user[hidden]) header{display:none}
 body:has(#desk[hidden]) main{width:100%}
 #login{display:grid;grid-template-columns:1fr 1fr;min-height:100svh}
 #login aside{position:relative;overflow:hidden;background:radial-gradient(ellipse at 35% 25%,#116864,#073344 57%,#081c32);color:#80f1d7}
-#login aside svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100%,72vh)}
+#login aside svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);overflow:visible;width:max(100%,72vh)}
 .credentials{margin:auto;width:min(390px,84%);padding:42px 0}
 .wordmark{display:flex;align-items:center;gap:9px;font-size:25px;font-weight:750;letter-spacing:-1px;margin-bottom:40px}
 .wordmark svg{color:var(--sea)}
@@ -123,7 +123,7 @@ body:has(#desk[hidden]) main{width:100%}
 #pw{padding-right:72px}
 #showPassword{position:absolute;right:2px;bottom:2px;height:44px;padding:0 12px}
 #accessError:empty{display:none}
-#access .actions{display:grid;gap:10px;margin-top:24px}
+#access .actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:24px}
 #enter,#login #signin{border-radius:6px;font-size:16px;width:100%;text-align:center;height:48px}
 #login #signin{color:var(--ink);border-color:#adbdc8}
 .divider{display:flex;align-items:center;gap:14px;margin:16px 0;color:var(--muted);font-size:14px}
