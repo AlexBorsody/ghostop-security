@@ -46,6 +46,22 @@
       <button data-view="due" aria-pressed="false">Reviews due<b></b></button>
       <button data-view="done" aria-pressed="false">Verified<b></b></button>
     </div>
+    <details class="panel" id="artex">
+      <summary>ARTEX reports <span id="reportCount"></span></summary>
+      <p>Track fixes from completed assessments. This panel imports summaries and does not run ARTEX.</p>
+      <details><summary>Import a report</summary>
+        <p>Use the <a href="/summary.json" download>GhostOp JSON template</a>. Include only titles and risk levels for up to 25 findings. Omit credentials and raw evidence.</p>
+        <form id="reportForm">
+          <div class="pair"><label>Report reference<input name="reference" maxlength="80" required></label>
+          <label>Website or system<input name="asset" maxlength="160" required></label></div>
+          <div class="pair"><label>Assessment date<input name="assessed" type="date" required></label>
+          <label>Summary JSON<input type="file" name="summary" accept=".json" required></label></div>
+          <button class="primary">Import findings</button>
+        </form>
+      </details>
+      <p role="status" id="reportStatus"></p>
+      <div id="history"></div>
+    </details>
     <div class="grid">
       <section class="panel">
         <h2>Findings</h2>

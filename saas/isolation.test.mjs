@@ -42,6 +42,16 @@ test('separate customer sessions, edits, alerts, account suspension and operator
  assert.equal((await call(a,path,fix,'PUT')).status,200)
  assert.equal((await call(a,path,fix,'PUT')).status,409)
  assert.deepEqual(await (await call(a,'/api/alerts')).json(),{alerts:[]})
+ const endpoint='/api/reports/artex', report={reference:'Example',asset:'Shop',assessed:'2025-01-01',findings:[{title:'Vendor access',risk:'high'}]}
+ assert.equal((await call(a,endpoint,report)).status,201)
+ assert.equal((await call(a,endpoint,report)).status,409)
+ assert.equal((await call(a,endpoint,{...report,reference:'Bad',findings:[...report.findings,{}]})).status,400)
+ assert.deepEqual((await (await call(b,endpoint)).json()).items,[])
+ const imported=(await (await call(a,endpoint)).json()).items
+ assert.equal(imported.length,1)
+ assert.equal((await call(b,'/api/findings/'+imported[0].finding,{...fix},'PUT')).status,409)
+ assert.equal((await call(a,'/api/findings/'+imported[0].finding,{...fix},'PUT')).status,200)
+ assert.equal((await (await call(a,'/api/alerts')).json()).alerts.length,0)
  s.exec("UPDATE tenants SET active=0 WHERE id='one'")
  assert.equal((await call(a,'/api/findings')).status,403)
  assert.equal((await call({},'/api/findings')).status,401)

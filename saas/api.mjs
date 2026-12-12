@@ -1,3 +1,4 @@
+import {reports} from './reports.mjs'
 export const json=(data,status=200)=>Response.json(data,{status})
 const error=(message,status)=>json({error:message},status)
 const columns='id,system,title,risk,owner,proof,state,next_review AS nextReview,verified_on AS verifiedOn,version'
@@ -24,6 +25,7 @@ export async function api(request,env,user){
  const membership=await db.prepare('SELECT t.id AS tenant,t.name FROM accounts a JOIN tenants t ON a.tenant=t.id WHERE a.sub=? AND t.active=1').bind(user.sub).first()
  if(!membership)return error('Workspace access unavailable',403)
  const {tenant,name}=membership
+ if(path==='/api/reports/artex')return reports(request,db,tenant,user.sub)
  const list=async sql=>(await db.prepare(sql).bind(tenant).all()).results
  if(method==='GET'){
   if(path==='/api/me')return json({email:user.email,workspace:name})

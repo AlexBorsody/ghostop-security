@@ -7,3 +7,5 @@ CREATE TABLE IF NOT EXISTS findings(id TEXT PRIMARY KEY,tenant TEXT NOT NULL REF
 CREATE TABLE IF NOT EXISTS alerts(tenant TEXT NOT NULL,finding_id TEXT NOT NULL,kind TEXT NOT NULL,created TEXT NOT NULL,PRIMARY KEY(tenant,finding_id,kind),FOREIGN KEY(tenant,finding_id) REFERENCES findings(tenant,id) ON DELETE CASCADE);
 CREATE TABLE IF NOT EXISTS events(tenant TEXT,actor TEXT,finding_id TEXT,version INTEGER,action TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS health(name TEXT PRIMARY KEY,stamp TEXT);
+CREATE TABLE IF NOT EXISTS assessments(tenant TEXT NOT NULL REFERENCES tenants(id),id TEXT NOT NULL,source TEXT NOT NULL,reference TEXT NOT NULL,asset TEXT NOT NULL,assessed TEXT NOT NULL,PRIMARY KEY(tenant,id),UNIQUE(tenant,source,reference));
+CREATE TABLE IF NOT EXISTS assessment_items(tenant TEXT NOT NULL,report TEXT NOT NULL,finding TEXT NOT NULL,PRIMARY KEY(tenant,report,finding),FOREIGN KEY(tenant,report) REFERENCES assessments(tenant,id),FOREIGN KEY(tenant,finding) REFERENCES findings(tenant,id));

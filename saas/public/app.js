@@ -70,9 +70,10 @@ function render() {
 async function load() {
   $('refresh').disabled=true;
   try {
-    const [f,a] = await Promise.all([api('/api/findings'),api('/api/alerts')]);
+    const [f,a,reports] = await Promise.all([api("/api/findings"),api("/api/alerts"),api("/api/reports/artex")]);
     findings=f.findings;
     alerts=a.alerts;
+    renderReports(reports.items);
     render();
   } finally { $('refresh').disabled=false; }
 }
@@ -189,4 +190,48 @@ $('invite').onsubmit=async e=>{
     f.reset();
   }catch(err){$('issued').textContent=err.message}
   finally{f.querySelector('button').disabled=false}
+};
+
+function renderReports(items){
+  const byId=new Map(findings.map(x=>[x.id,x])), groups=new Map();
+  for(const item of items){
+    if(!groups.has(item.id))groups.set(item.id,{...item,rows:[]});
+    if(byId.has(item.finding))groups.get(item.id).rows.push(byId.get(item.finding));
+  }
+  const history=$('history'), expanded=new Set([...history.querySelectorAll('details[open]')].map(el=>el.dataset.id));
+  history.replaceChildren();
+  $('reportCount').textContent=groups.size+' reports · '+items.filter(i=>byId.get(i.finding)?.state!=='Verified').length+' open findings';
+  for(const g of groups.values()){
+    const box=node(history,'details','');
+    box.dataset.id=g.id;
+    box.open=expanded.has(g.id);
+    const done=g.rows.filter(x=>x.state==='Verified').length;
+    node(box,'summary',g.asset+' · '+g.reference+' · '+g.assessed+' · '+done+'/'+g.rows.length+' verified');
+    for(const x of g.rows){
+      const row=node(box,'button','','entry');
+      node(row,'span',x.risk,'badge '+x.risk);
+      node(row,'strong',x.title);
+      node(row,'small',x.state+' · '+(x.owner||'Unassigned'));
+      row.onclick=()=>openFinding(x);
+    }
+  }
+}
+$('reportForm').onsubmit=async e=>{
+  e.preventDefault();
+  const f=e.currentTarget, fields=new FormData(f), file=fields.get('summary'), btn=f.querySelector('button');
+  btn.disabled=true;
+  const status=$('reportStatus');
+  status.textContent='';
+  try{
+    if(file.size>16000)throw Error('Use a summary under 16 KB.');
+    const data=JSON.parse(await file.text());
+    if(!Array.isArray(data?.findings)||Object.keys(data).length!==1||data.findings.some(x=>!x||Object.keys(x).some(k=>!['title','risk'].includes(k))))throw Error('Use the summary template. Only title and risk are accepted.');
+    const body={reference:fields.get('reference'),asset:fields.get('asset'),assessed:fields.get('assessed'),findings:data.findings};
+    if(new Blob([JSON.stringify(body)]).size>16384)throw Error('Shorten the summary to fit 16 KB.');
+    await api('/api/reports/artex','POST',body);
+    f.reset();
+    status.textContent='Report imported. Select a finding below to assign or verify it.';
+    try{await load()}catch{status.textContent='Report saved. Refresh to see it.'}
+  }catch(err){status.textContent=err instanceof SyntaxError?'Invalid JSON. Use the summary template.':err.message}
+  finally{btn.disabled=false}
 };
