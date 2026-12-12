@@ -471,3 +471,27 @@ header .navlinks a { white-space:nowrap; }
   .security-module p { font-size: .81rem; line-height: 1.4; }
   .module-plate { height: clamp(105px,30vw,150px); }
 }
+
+/* Keep each sentence together on phones and beside the illustration. */
+.hero-copy h1{max-width:none;font-size:clamp(34px,4.55vw,70px);line-height:1.04;letter-spacing:-.05em}
+.hero-copy .kicker{margin-bottom:15px}
+@media(max-width:850px){.hero-copy h1{font-size:clamp(32px,10.6vw,54px)}}
+@media(max-width:530px){.hero-copy .actions{display:grid;gap:10px}.hero-copy .btn{width:100%;justify-content:center}.hero-copy .lead{line-height:1.5}.hero-copy{padding-block:30px}}
+
+.platform-strip{background:#e2f5f2;color:#102638}
+.platform-strip a{display:flex;align-items:center;gap:10px 24px;padding:17px 0;font-size:15px;line-height:1.4;flex-wrap:wrap}
+.platform-strip strong{font-size:17px;letter-spacing:-.025em}
+.platform-strip b{color:#075d54;margin-left:auto}
+.platform-strip a:hover b,.platform-strip a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:960px){.platform-strip a{display:grid;gap:5px;padding:15px 0}.platform-strip b{margin-left:0}}
+
+/* Link actions retain their native navigation and keyboard behavior. */
+a[href],a[href]:hover,a[href]:focus-visible{ text-decoration:none!important }
+:where(p,figcaption,aside,footer,article li,main td,.pub-dialog) a[href]:not(:has(img,svg)):not([class]),
+a.source,a.text-link,.pub-tools button,.pub-tools [data-follow],.pub-dialog p a,.inline-button{
+ border:1px solid currentColor;border-radius:.22em;padding:.12em .42em;
+ box-decoration-break:clone;-webkit-box-decoration-break:clone
+}
+a[href]:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+footer .feed-icon,.journal-foot .journal-rss{display:inline-flex;min-width:30px;min-height:30px;padding:5px;align-items:center;justify-content:center;border:0;background:transparent}
+footer .feed-icon svg,.journal-foot .journal-rss svg{width:14px;height:14px}

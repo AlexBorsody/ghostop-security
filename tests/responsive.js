@@ -32,6 +32,8 @@ async function testViewport(width, height) {
     control.value = value;
     control.dispatchEvent(new win.Event("change",{bubbles:true}));
   }
+  const strip=doc.querySelector('.platform-strip a[href="/platform/"]');
+  check(strip && strip.getBoundingClientRect().height >= 44 && strip.getBoundingClientRect().right <= width && strip.scrollWidth <= strip.clientWidth+1, "Product callout missing or overflowing");
   const menuToggle = byId("menuToggle"), mainMenu = byId("mainMenu");
   const mobileMenu = win.matchMedia("(max-width: 1100px)").matches;
   if (mobileMenu) {
@@ -43,7 +45,10 @@ async function testViewport(width, height) {
     doc.dispatchEvent(new win.KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
     check(menuToggle.getAttribute("aria-expanded") === "false" && mainMenu.inert, "Escape did not close menu.");
     menuToggle.click();
-    mainMenu.querySelector('a[href="#platforms"]').click();
+    check(mainMenu.querySelector('a[href="/platform/"]'),"Missing product page link.");
+    const services=mainMenu.querySelector('a[href="#solutions"]');
+    check(services && byId('solutions'),"Missing services link or destination.");
+    services.click();
     check(menuToggle.getAttribute("aria-expanded") === "false" && mainMenu.inert, "Navigation did not close menu.");
   } else {
     check(menuToggle.getBoundingClientRect().width === 0 && !mainMenu.inert, "Desktop navigation hidden.");
@@ -111,7 +116,12 @@ async function testViewport(width, height) {
   }
   const quick = doc.querySelector(".mobile-tabs");
   check(quick.getBoundingClientRect().height > 0 === (width <= 760), "Quick navigation breakpoint");
-  check(quick.querySelectorAll("a").length === 4 && [...quick.querySelectorAll("a")].every(a => byId(a.hash.slice(1))), "Quick navigation destinations");
+  const login = "https://ghostop-workspace.asborsody.workers.dev/";
+  const links = [...quick.querySelectorAll("a")];
+  check(links.length === 4 && links.filter(a => a.href === login).length === 1 &&
+    links.every(a => a.href === login || (a.origin === doc.location.origin && byId(a.hash.slice(1)))),
+    "Expected customer login and three local quick navigation destinations");
+  check(doc.querySelector('#mainMenu a[href="' + login + '"]'), "Missing desktop login");
   check(doc.querySelectorAll(".module-plate use").length === 9, "Service illustrations missing");
   const address = doc.querySelector("#contact .contact-email").textContent.trim();
   const mailLinks = [...doc.querySelectorAll('a[href^="mailto:"]')];

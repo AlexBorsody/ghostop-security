@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS tenants(id TEXT PRIMARY KEY, name TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS accounts(email TEXT PRIMARY KEY, sub TEXT UNIQUE NOT NULL, tenant TEXT NOT NULL REFERENCES tenants(id), salt TEXT, digest TEXT);
+CREATE TABLE IF NOT EXISTS invites(code_hash TEXT PRIMARY KEY,email TEXT NOT NULL,tenant TEXT NOT NULL REFERENCES tenants(id),expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,sub TEXT NOT NULL,email TEXT NOT NULL,expires INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires);
+CREATE TABLE IF NOT EXISTS findings(id TEXT PRIMARY KEY,tenant TEXT NOT NULL REFERENCES tenants(id),system TEXT NOT NULL,title TEXT NOT NULL,risk TEXT NOT NULL,owner TEXT NOT NULL,proof TEXT NOT NULL,state TEXT NOT NULL,next_review TEXT NOT NULL,verified_on TEXT NOT NULL,version INTEGER DEFAULT 1 NOT NULL, UNIQUE(tenant,id));
+CREATE TABLE IF NOT EXISTS alerts(tenant TEXT NOT NULL,finding_id TEXT NOT NULL,kind TEXT NOT NULL,created TEXT NOT NULL,PRIMARY KEY(tenant,finding_id,kind),FOREIGN KEY(tenant,finding_id) REFERENCES findings(tenant,id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS events(tenant TEXT,actor TEXT,finding_id TEXT,version INTEGER,action TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS health(name TEXT PRIMARY KEY,stamp TEXT);
+CREATE TABLE IF NOT EXISTS assessments(tenant TEXT NOT NULL REFERENCES tenants(id),id TEXT NOT NULL,source TEXT NOT NULL,reference TEXT NOT NULL,asset TEXT NOT NULL,assessed TEXT NOT NULL,PRIMARY KEY(tenant,id),UNIQUE(tenant,source,reference));
+CREATE TABLE IF NOT EXISTS assessment_items(tenant TEXT NOT NULL,report TEXT NOT NULL,finding TEXT NOT NULL,PRIMARY KEY(tenant,report,finding),FOREIGN KEY(tenant,report) REFERENCES assessments(tenant,id),FOREIGN KEY(tenant,finding) REFERENCES findings(tenant,id));
+CREATE TABLE IF NOT EXISTS google_links(google_id TEXT PRIMARY KEY,account_id TEXT UNIQUE NOT NULL REFERENCES accounts(sub) ON DELETE CASCADE);
