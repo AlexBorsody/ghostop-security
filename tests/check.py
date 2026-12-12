@@ -57,9 +57,28 @@ def check():
                 raise RuntimeError(result)
             if "All browser checks passed." in result:
                 print(result)
-                return
+                break
             time.sleep(1)
-        raise TimeoutError(result)
+        else:
+            raise TimeoutError(result)
+
+        # Exercise the native player on both pages. A poster alone is not playback.
+        for page in ('/', '/platform/'):
+            request(path + "/url", {"url": f"http://127.0.0.1:{server.server_port}" + page})
+            script("""
+              const video = document.querySelector('#shield video, .shield-tour video');
+              if (!video || document.querySelector('#demo, .preview, [data-demo-view]'))
+                throw Error('Missing walkthrough or obsolete demo on ' + location.pathname);
+              video.muted = true;
+              video.play();
+            """)
+            for _ in range(60):
+                if script("const v=document.querySelector('#shield video, .shield-tour video');return v.videoWidth>0 && v.currentTime>0.1"):
+                    print("PASS Shield video playback",page)
+                    break
+                time.sleep(.2)
+            else:
+                raise RuntimeError('Video did not start on ' + page)
 
 
 if __name__ == "__main__":
